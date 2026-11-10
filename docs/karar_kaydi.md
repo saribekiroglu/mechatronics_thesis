@@ -5,7 +5,7 @@ Tasarım kararları burada tutulur. Kayıt bir izin süreci değildir; herkes ka
 | # | Tarih | Karar | Gerekçe | Karar veren | Durum |
 |---|---|---|---|---|---|
 | 1 | 09.2026 | Paletli yürüyüş (HTD 5M 25 mm, C = 520 mm) | Ağırlığı geniş şeride yayar, modül boşluklarını geçer; tekerlekte ıslak camda kayma bildirilmiş | Ekip | Geçerli – palet genişliği Faz-1 testine bağlı (40–60 mm) |
-| 2 | 09.2026 | 12 V 60 rpm 16 kgf·cm sonsuz vidalı motor (sürüş + fırça aynı model) | Bataryayla doğrudan çalışır, enerjisizken kendinden kilitli, tek tip yedek | Ekip | Geçerli – tork payı ≈1,1; 24 V seçeneği açık |
+| 2 | 09.2026 | 12 V 60 rpm 16 kgf·cm sonsuz vidalı motor (sürüş + fırça aynı model) | Bataryayla doğrudan çalışır, enerjisizken kendinden kilitli, tek tip yedek | Ekip | Geçerli – tork payı ≈1,1; 24 V seçeneği açık. 10.11.2026: üretici sitesinde 31ZY-EN tork tablosu çelişkili (12 V ~60 rpm'de sürekli ≈5 kgf·cm); 5840-555-EN (12 V, 108:1, 15 kgf·cm) aday, yeni boyutla hesap yenilenince karar verilecek |
 | 3 | 09.2026 | Tek beyin ESP32-S3 + Arduino Nano harici watchdog + donanım E-stop | Kamera kalkınca Pi gereksiz; güvenlik yazılımdan bağımsız | Ekip | Geçerli |
 | 4 | 10.2026 | Temizlik: su + rulo fırça | Nem/çiy tozu cama yapıştırır, kuru temizlik yetersiz | Ekip | Geçerli |
 | 5 | 10.2026 | Kamera yok; kir tespiti sensörle | Maliyet, işlem gücü, güneşte görüntü sorunları | Ekip | Geçerli |
@@ -23,3 +23,4 @@ Tasarım kararları burada tutulur. Kayıt bir izin süreci değildir; herkes ka
 | 17 | 18.10.2026 | Veritabanı Firebase Realtime Database; istasyon ESP32 köprü | ESP32 desteği kolay, canlı veri, ücretsiz plan yeterli | Ekip | Geçerli |
 | 18 | 18.10.2026 | Prototipte bağlantı telefon hotspot'u (2,4 GHz, sabit kanal); modem/4G yok | Okul ağı ESP32 için sorunlu; tanıtım için yeterli | Ekip | Geçerli – sahada 4G modem gerekebilir |
 | 19 | 18.10.2026 | Su seviyesi damacana tartısıyla (yük hücresi + HX711); isteğe bağlı akış sensörü | Litre cinsinden doğrudan ölçüm | Ekip | Geçerli |
+| 20 | 10.11.2026 | Robot boyutu 500 × 600 mm (önceki 700 × 500 mm), tek rulo fırça | Ekip kararı | Ekip | Geçerli – kütle, çekiş, tork, enerji hesapları ve fırça boyu yeni boyuta göre yenilenecek |

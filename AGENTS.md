@@ -32,10 +32,10 @@ Güncel tasarım (Rev. 3) – başlangıç noktasıdır, ekip üyeleri değişti
 
 | Konu | Karar |
 |---|---|
-| Boyut / kütle | 700 × 500 × 190 mm, ≈8,45 kg (hedef ≤ 10 kg) |
+| Boyut / kütle | 500 × 600 mm (karar #20, 10.11.2026), hedef ≤ 10 kg; kütle bütçesi yeni boyutla yenilenecek |
 | Panel eğimi | 20° |
 | Yürüyüş | 2 × HTD 5M 25 mm palet, kasnak ekseni 520 mm; 12 V 60 rpm 16 kgf·cm sonsuz vidalı motor (NFP-5840) |
-| Temizlik | Ø90 × 470 mm rulo fırça, ≈120 rpm, aynı motor; su + fırça ("kuru tırman, ıslak in") |
+| Temizlik | Tek rulo fırça (Ø90 mm, boyu yeni gövdeye göre belirlenecek), ≈120 rpm, aynı motor; su + fırça ("kuru tırman, ıslak in") |
 | Su | Pompa robotta **değil**, depo (prototipte 19 L damacana) yanında; basınç şalterli 12 V diyafram pompa. Robotta yalnız NC selenoid vana + 4 yassı fan nozul. 0,3–0,6 L/m² |
 | Enerji | 12,8 V 12 Ah LiFePO4; ≈2,75 saat çalışma (hesap) |
 | Beyin | Tek ESP32-S3; Arduino Nano harici watchdog; donanım E-stop rölesi |
@@ -93,6 +93,8 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 
 ## Açık riskler (bilgi amaçlı)
 
+- Boyut 500 × 600 mm'ye değişti: Rev3 hesapları (kütle 8,45 kg, Ftop 49,7 N, tork 14,2 kgf·cm, 2,75 saat) eski boyuta ait, yenilenmeli.
+- Motor tork tablosu çelişkili (karar #2 notu); hesap yenilenmeden motor siparişi verilmemeli.
 - Tork payı ≈1,1 ve kuru çekiş oranı sınırda; ıslak camda tırmanılamıyor → Faz-1 rampa testi bekleniyor (palet 40–60 mm, 12/24 V kararı).
 - Hortum çekme yükü yönetilmezse motor yetersiz kalıyor.
 - BNO055 üreticide "yeni tasarımlarda önerilmez" durumunda.
