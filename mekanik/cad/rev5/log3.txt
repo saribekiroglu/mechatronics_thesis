@@ -1,0 +1,7 @@
+R5-01_ic_yan_plaka kayit=0
+R5-02_10_dis_plaka_firca_kolu kayit=0
+R5-08_tabla kayit=0
+R5-06_07_11_bukum_parcalari kayit=0
+R5-SASI_montaj kayit=0
+R5-GENEL_yerlesim kayit=0
+bitti

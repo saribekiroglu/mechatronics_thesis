@@ -1,0 +1,182 @@
+' GES robotu Rev5 sasi - 2/3: montaj, kutle, girisim, gorseller
+Dim swApp As Object
+Dim doc As Object
+Dim fLog As Integer
+Const KOK = "C:\Users\yusuf\Desktop\TEZ\GitHub\mechatronics_thesis\mekanik\cad\rev5\"
+
+Function Donme(k)
+  Select Case k
+    Case 0: Donme = Array(1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Case 1: Donme = Array(0, 0, 1, 0, 1, 0, -1, 0, 0)     ' x->Z y->Y z->-X
+    Case 2: Donme = Array(0, 0, -1, 0, 1, 0, 1, 0, 0)     ' x->-Z y->Y z->X
+    Case 3: Donme = Array(1, 0, 0, 0, 0, -1, 0, 1, 0)     ' x->X y->-Z z->Y
+    Case 4: Donme = Array(-1, 0, 0, 0, 1, 0, 0, 0, -1)    ' Y etrafinda 180
+    Case 5: Donme = Array(-1, 0, 0, 0, -1, 0, 0, 0, 1)    ' Z etrafinda 180
+    Case 6: Donme = Array(1, 0, 0, 0, -1, 0, 0, 0, -1)    ' X etrafinda 180
+  End Select
+End Function
+
+Sub Ekle(dosya, k, x, y, z)
+  Dim vd As Variant, mu As Object, ok, c As Object, d(15) As Double, r, i, t As Object, yol, e As Long, w As Long, pd As Object
+  If Right(dosya, 3) = "ASM" Then
+    yol = KOK & "montaj\" & dosya
+    Set pd = swApp.OpenDoc6(yol, 2, 1, "", e, w)
+  Else
+    yol = KOK & "parcalar\" & dosya & ".SLDPRT"
+    swApp.DocumentVisible False, 1
+    Set pd = swApp.OpenDoc6(yol, 1, 1, "", e, w)
+    swApp.DocumentVisible True, 1
+  End If
+  swApp.ActivateDoc3 doc.GetTitle, False, 0, e
+  Set c = doc.AddComponent5(yol, 0, "", False, "", x / 1000#, y / 1000#, z / 1000#)
+  If c Is Nothing Then
+    Print #fLog, "HATA ekle " & dosya
+    Exit Sub
+  End If
+  r = Donme(k)
+  For i = 0 To 8: d(i) = r(i): Next
+  d(9) = x / 1000#: d(10) = y / 1000#: d(11) = z / 1000#: d(12) = 1
+  vd = d
+  Set mu = swApp.GetMathUtility
+  Set t = mu.CreateTransform((vd))
+  c.Select4 False, Nothing, False
+  doc.UnfixComponent
+  ok = c.SetTransformAndSolve2(t)
+  If Not ok Then Print #fLog, "HATA donusum " & dosya
+  c.Select4 False, Nothing, False
+  doc.FixComponent
+  doc.ClearSelection2 True
+End Sub
+
+Sub Olcum(ad)
+  Dim mp As Object, c, b
+  doc.ForceRebuild3 False
+  Set mp = doc.Extension.CreateMassProperty
+  c = mp.CenterOfMass
+  Print #fLog, ad & " kutle=" & Str(mp.Mass) & " kg; AM X=" & Str(c(0) * 1000) & " Y=" & Str(c(1) * 1000) & " Z=" & Str(c(2) * 1000)
+  b = doc.GetBox(0)
+  Print #fLog, ad & " zarf X " & Str(b(0) * 1000) & ".." & Str(b(3) * 1000) & " Y " & Str(b(1) * 1000) & ".." & Str(b(4) * 1000) & " Z " & Str(b(2) * 1000) & ".." & Str(b(5) * 1000)
+End Sub
+
+Sub Girisim(ad)
+  Dim m As Object, v, i, cc, j, s
+  Set m = doc.InterferenceDetectionManager
+  m.TreatCoincidenceAsInterference = False
+  m.TreatSubAssembliesAsComponents = False
+  v = m.GetInterferences
+  Print #fLog, ad & " girisim sayisi=" & m.GetInterferenceCount
+  If Not IsEmpty(v) Then
+    For i = 0 To UBound(v)
+      cc = v(i).Components
+      s = ""
+      For j = 0 To UBound(cc): s = s & cc(j).Name2 & " | ": Next
+      Print #fLog, "  " & s & Str(v(i).Volume * 1000000000#) & " mm3"
+    Next
+  End If
+  m.Done
+End Sub
+
+Sub Goruntu(ad, v)
+  doc.ClearSelection2 True
+  doc.ShowNamedView2 "", v
+  doc.ViewZoomtofit2
+  doc.GraphicsRedraw2
+  doc.SaveAs3 KOK & "gorsel\" & ad & ".jpg", 0, 1
+End Sub
+
+Sub YeniMontaj()
+  Set doc = swApp.NewDocument(swApp.GetUserPreferenceStringValue(9), 0, 0, 0)
+End Sub
+
+Sub main()
+  Dim s, z
+  Set swApp = Application.SldWorks
+  swApp.CloseAllDocuments True
+  fLog = FreeFile
+  Open KOK & "log2.txt" For Output As #fLog
+  On Error GoTo Hata
+  YeniMontaj
+  Ekle "R5-01_ic_yan_plaka", 1, 202, 0, 0
+  Ekle "R5-01_ic_yan_plaka", 1, -199, 0, 0
+  Ekle "R5-02_dis_yan_plaka", 1, 240, 0, 0
+  Ekle "R5-02_dis_yan_plaka", 1, -237, 0, 0
+  Ekle "R5-03_yan_kiris_480", 0, 189, 70, -300
+  Ekle "R5-03_yan_kiris_480", 0, -189, 70, -300
+  For Each z In Array(-290, -105, 170)
+    Ekle "R5-04_travers_358", 2, -179, 70, z
+  Next
+  Ekle "R5-05_on_bar_398", 2, -199, 126, 288
+  Ekle "R5-06_aku_tepsisi", 1, 68, 0, 0
+  Ekle "R5-07_motor_braketi", 0, 160, 14, -270
+  Ekle "R5-07_motor_braketi", 4, -160, 14, -212
+  Ekle "R5-08_tabla", 3, 0, 80, 0
+  For Each z In Array(-170, -54, 62)
+    Ekle "R5-09_ara_boru_35", 2, 202, 36, z
+    Ekle "R5-09_ara_boru_35", 2, -237, 36, z
+  Next
+  Ekle "R5-10_firca_kolu", 1, 232, 126, 190
+  Ekle "R5-10_firca_kolu", 1, -227, 126, 190
+  Ekle "R5-11_sensor_braketi", 0, 202, 120, 283
+  Ekle "R5-11_sensor_braketi", 4, -202, 120, 299
+  Olcum "SASI"
+  Girisim "SASI"
+  doc.SaveAs3 KOK & "montaj\SASI_REV5.SLDASM", 0, 1
+  Goruntu "sasi_izometrik", 7
+  Goruntu "sasi_ust", 5
+  Goruntu "sasi_yan", 4
+  Goruntu "sasi_on", 1
+  doc.ShowNamedView2 "", 7
+  doc.ViewZoomtofit2
+  doc.SaveAs3 KOK & "montaj\SASI_REV5.step", 0, 1
+  doc.SaveAs3 KOK & "montaj\SASI_REV5.SLDASM", 0, 1
+
+  YeniMontaj
+  Ekle "SASI_REV5.SLDASM", 0, 0, 0, 0
+  For Each s In Array(204, -235)
+    Ekle "REF_kasnak_5M_40T", 2, s, 36, -254
+    Ekle "REF_kasnak_5M_40T", 2, s, 36, 146
+  Next
+  Ekle "REF_palet_kayisi_1000_5M", 1, 232, 0, 0
+  Ekle "REF_palet_kayisi_1000_5M", 1, -207, 0, 0
+  Ekle "REF_motor_5840", 0, 160, 36, -270
+  Ekle "REF_motor_5840", 5, -160, 36, -270
+  Ekle "REF_motor_5840", 6, 194, 126, 206
+  Ekle "REF_KFL08", 2, 185, 36, -254
+  Ekle "REF_KFL08", 2, -199, 36, -254
+  Ekle "REF_kaplin_8x8", 2, 164, 36, -254
+  Ekle "REF_kaplin_8x8", 2, -184, 36, -254
+  Ekle "REF_mil_8x64", 2, 176, 36, -254
+  Ekle "REF_mil_8x64", 2, -240, 36, -254
+  Ekle "REF_mil_8x46", 2, 194, 36, 146
+  Ekle "REF_mil_8x46", 2, -240, 36, 146
+  Ekle "REF_mil_8x31", 2, 209, 126, 190
+  Ekle "REF_mil_8x46", 2, -240, 126, 190
+  Ekle "REF_mil_8x472", 2, -232, 45, 235
+  Ekle "REF_firca_90x450", 2, -225, 45, 235
+  Ekle "REF_firca_kasnagi_40", 2, 233.5, 126, 190
+  Ekle "REF_firca_kasnagi_20", 2, 233.5, 45, 235
+  Ekle "REF_nozul_cubugu", 2, -190, 108, 288
+  Ekle "REF_aku_12V7Ah", 0, 33, 24, -273
+  Ekle "REF_aku_12V7Ah", 0, -33, 24, -273
+  Ekle "REF_pano", 0, 0, 81.5, -80
+  Ekle "REF_estop", 3, -90, 171.5, -50
+  Ekle "REF_kenar_sensoru", 0, 224, 120, 284
+  Ekle "REF_kenar_sensoru", 0, -224, 120, 284
+  Olcum "ROBOT"
+  Girisim "ROBOT"
+  doc.SaveAs3 KOK & "montaj\ROBOT_YERLESIM_REV5.SLDASM", 0, 1
+  Goruntu "robot_izometrik", 7
+  Goruntu "robot_ust", 5
+  Goruntu "robot_yan", 4
+  Goruntu "robot_on", 1
+  Goruntu "robot_alt", 6
+  doc.ShowNamedView2 "", 7
+  doc.ViewZoomtofit2
+  doc.SaveAs3 KOK & "montaj\ROBOT_YERLESIM_REV5.SLDASM", 0, 1
+  Print #fLog, "bitti"
+  Close #fLog
+  Exit Sub
+Hata:
+  Print #fLog, "HATA " & Err.Number & " " & Err.Description
+  Close #fLog
+End Sub

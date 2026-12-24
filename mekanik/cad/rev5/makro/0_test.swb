@@ -1,0 +1,57 @@
+Sub main()
+  Dim swApp As Object, d As Object, e As Long, w As Long, i, f, v, mp As Object, r
+  Const KOK = "C:\Users\yusuf\Desktop\TEZ\GitHub\mechatronics_thesis\mekanik\cad\rev5\"
+  Set swApp = Application.SldWorks
+  swApp.CloseAllDocuments True
+  f = FreeFile
+  Open KOK & "log0.txt" For Output As #f
+  Set d = swApp.OpenDoc6(KOK & "parcalar\R5-02_dis_yan_plaka.SLDPRT", 1, 1, "", e, w)
+  On Error Resume Next
+  For i = 0 To 60
+    v = d.GetUserPreferenceDoubleValue(i)
+    Print #f, i & " " & Str(v)
+  Next
+  Print #f, "db: " & swApp.GetMaterialDatabases()(0)
+  r = d.Extension.SetUserPreferenceDouble(7, 0, 2700)
+  Print #f, "ext7 " & r & " " & Err.Number: Err.Clear
+  Print #f, "ext oku " & Str(d.Extension.GetUserPreferenceDouble(7, 0))
+  Set mp = d.Extension.CreateMassProperty
+  Print #f, "yogunluk " & Str(mp.Density) & " kutle " & Str(mp.Mass)
+  Set mp = d.Extension.CreateMassProperty2
+  Print #f, "mp2 " & Str(mp.Density) & " " & Str(mp.Mass) & " err " & Err.Number: Err.Clear
+  v = d.GetMassProperties
+  Print #f, "eski " & Str(v(5)) & " V " & Str(v(3))
+  Print #f, "const " & swMaterialPropertyDensity
+  Err.Clear
+  Dim a As Object, c As Object, t As Object, mu As Object, vd As Variant, q, k
+  Dim dd(15) As Double
+  Set a = swApp.NewDocument(swApp.GetUserPreferenceStringValue(9), 0, 0, 0)
+  Set c = a.AddComponent5(KOK & "parcalar\R5-02_dis_yan_plaka.SLDPRT", 0, "", False, "", 0.24, 0, 0)
+  Print #f, "ekle " & (c Is Nothing) & " " & Err.Description: Err.Clear
+  q = c.Transform2.ArrayData
+  Print #f, "ilk " & Str(q(0)) & Str(q(2)) & Str(q(9)) & Str(q(10)) & Str(q(11))
+  dd(2) = 1: dd(4) = 1: dd(6) = -1: dd(9) = 0.24: dd(12) = 1
+  Set mu = swApp.GetMathUtility
+  Print #f, "mu " & (mu Is Nothing) & " " & Err.Description: Err.Clear
+  vd = dd
+  Set t = mu.CreateTransform((vd))
+  Print #f, "t " & (t Is Nothing) & " " & Err.Description: Err.Clear
+  q = t.ArrayData
+  Print #f, "t0 " & Str(q(0)) & Str(q(2)) & Str(q(6)) & Str(q(9)) & " " & Err.Description: Err.Clear
+  Print #f, "sec " & c.Select2(False, 0) & " sabit " & c.IsFixed & " " & Err.Description: Err.Clear
+  a.UnfixComponent
+  Print #f, "sabit " & c.IsFixed & " " & Err.Description: Err.Clear
+  c.Transform2 = t
+  q = c.Transform2.ArrayData
+  Print #f, "A " & Str(q(0)) & Str(q(2)) & Str(q(9)) & " " & Err.Description: Err.Clear
+  Set c.Transform2 = t
+  q = c.Transform2.ArrayData
+  Print #f, "B " & Str(q(0)) & Str(q(2)) & Str(q(9)) & " " & Err.Description: Err.Clear
+  k = c.SetTransformAndSolve2(t)
+  q = c.Transform2.ArrayData
+  Print #f, "C " & k & Str(q(0)) & Str(q(2)) & Str(q(9)) & " " & Err.Description: Err.Clear
+  k = c.SetTransformAndSolve3(t, True)
+  q = c.Transform2.ArrayData
+  Print #f, "D " & k & Str(q(0)) & Str(q(2)) & Str(q(9)) & " " & Err.Description: Err.Clear
+  Close #f
+End Sub

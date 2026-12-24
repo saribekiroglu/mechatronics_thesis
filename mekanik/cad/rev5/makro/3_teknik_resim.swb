@@ -1,0 +1,410 @@
+' GES robotu Rev5 sasi - 3/3: teknik resimler
+Dim swApp As Object
+Dim doc As Object
+Dim vw As Object
+Dim prt As Object
+Dim fLog As Integer
+Dim OLC
+Dim PB
+Dim PP
+Dim RR
+Dim VT() As Object, VX() As Double, VY() As Double, VZ() As Double, NV
+Dim CT() As Object, CX() As Double, CY() As Double, CZ() As Double, CR() As Double, NC
+Const KOK = "C:\Users\yusuf\Desktop\TEZ\GitHub\mechatronics_thesis\mekanik\cad\rev5\"
+
+Function MM(v)
+  MM = v / 1000#
+End Function
+
+Sub YeniResim(p1, p2, baslik, no, malz)
+  Dim sk As Object
+  Set doc = swApp.NewDocument(swApp.GetUserPreferenceStringValue(10), 8, 0.42, 0.297)
+  doc.SetupSheet5 doc.GetCurrentSheet.GetName, 8, 13, p1, p2, True, "", 0.42, 0.297, "", True
+  Set sk = doc.SketchManager
+  OLC = p2 / p1: PB = p1: PP = p2: RR = 0
+  sk.AddToDB = True
+  Cerceve sk, 10, 10, 410, 287
+  Cerceve sk, 250, 10, 410, 46
+  sk.CreateLine MM(250) * OLC, MM(28) * OLC, 0, MM(410) * OLC, MM(28) * OLC, 0
+  sk.CreateLine MM(330) * OLC, MM(10) * OLC, 0, MM(330) * OLC, MM(28) * OLC, 0
+  sk.CreateLine MM(370) * OLC, MM(10) * OLC, 0, MM(370) * OLC, MM(28) * OLC, 0
+  sk.AddToDB = False
+  Notum 253, 42, "KOCAEL{I} {U}N{I}VERS{I}TES{I} - MEKATRON{I}K M{U}HEND{I}SL{I}{G}{I} / MKT403", 2.5
+  Notum 253, 35, baslik, 4
+  Notum 253, 25, malz, 2.5
+  Notum 253, 18, "Tol. ISO 2768-m   {O}l{c}{u}ler mm   1. a{c}{i} izd{u}{s}{u}m", 2.5
+  Notum 333, 25, "{O}l{c}ek " & p1 & ":" & p2, 3
+  Notum 333, 18, "22.12.2026", 3
+  Notum 373, 25, no, 3.5
+  Notum 373, 18, "Rev 5", 3
+End Sub
+
+Sub Cerceve(sk, a, b, c, d)
+  sk.CreateLine MM(a) * OLC, MM(b) * OLC, 0, MM(c) * OLC, MM(b) * OLC, 0
+  sk.CreateLine MM(c) * OLC, MM(b) * OLC, 0, MM(c) * OLC, MM(d) * OLC, 0
+  sk.CreateLine MM(c) * OLC, MM(d) * OLC, 0, MM(a) * OLC, MM(d) * OLC, 0
+  sk.CreateLine MM(a) * OLC, MM(d) * OLC, 0, MM(a) * OLC, MM(b) * OLC, 0
+End Sub
+
+Function TR(t)
+  Dim k, i
+  k = Array("{I}", 304, "{i}", 305, "{g}", 287, "{G}", 286, "{s}", 351, "{S}", 350, "{u}", 252, "{U}", 220, "{o}", 246, "{O}", 214, "{c}", 231, "{C}", 199, "{+}", 177, "{d}", 176)
+  TR = t
+  For i = 0 To UBound(k) Step 2
+    TR = Replace(TR, k(i), ChrW(k(i + 1)))
+  Next
+End Function
+
+Sub Notum(x, y, t, h)
+  Dim n As Object
+  doc.ClearSelection2 True
+  Set n = doc.CreateText2(TR(t), MM(x), MM(y), 0, MM(h), 0)
+End Sub
+
+Function Gorunus(dosya, ad, x, y, golge)
+  Dim gad
+  Select Case ad
+    Case "*Front": gad = "*" & ChrW(214) & "n"
+    Case "*Top": gad = "*" & ChrW(220) & "st"
+    Case "*Right": gad = "*Sa" & ChrW(287)
+    Case "*Left": gad = "*Sol"
+    Case "*Isometric": gad = "*" & ChrW(304) & "zometrik"
+  End Select
+  Set vw = doc.CreateDrawViewFromModelView3(dosya, gad, MM(x), MM(y), 0)
+  If vw Is Nothing Then Set vw = doc.CreateDrawViewFromModelView3(dosya, ad, MM(x), MM(y), 0)
+  If vw Is Nothing Then
+    Print #fLog, "HATA gorunus " & dosya & " " & ad
+  Else
+    vw.UseSheetScale = 0
+    vw.ScaleDecimal = PB / PP
+    doc.GetCurrentSheet.SetScale PB, PP, False, False
+    If golge Then vw.SetDisplayMode3 False, 3, False, True Else vw.SetDisplayMode3 False, 2, False, True
+  End If
+  doc.ClearSelection2 True
+End Function
+
+Sub Topla(body, tr)
+  Dim v, i, p, e, cu As Object, q
+  v = body.GetVertices
+  If Not IsEmpty(v) Then
+    For i = 0 To UBound(v)
+      p = Cevir(v(i).GetPoint, tr)
+      ReDim Preserve VT(NV): ReDim Preserve VX(NV): ReDim Preserve VY(NV): ReDim Preserve VZ(NV)
+      Set VT(NV) = v(i): VX(NV) = p(0) * 1000: VY(NV) = p(1) * 1000: VZ(NV) = p(2) * 1000
+      NV = NV + 1
+    Next
+  End If
+  e = body.GetEdges
+  For i = 0 To UBound(e)
+    Set cu = e(i).GetCurve
+    If cu.IsCircle Then
+      q = cu.CircleParams
+      p = Cevir(Array(q(0), q(1), q(2)), tr)
+      ReDim Preserve CT(NC): ReDim Preserve CX(NC): ReDim Preserve CY(NC): ReDim Preserve CZ(NC): ReDim Preserve CR(NC)
+      Set CT(NC) = e(i): CX(NC) = p(0) * 1000: CY(NC) = p(1) * 1000: CZ(NC) = p(2) * 1000: CR(NC) = q(6) * 1000
+      NC = NC + 1
+    End If
+  Next
+End Sub
+
+Function Cevir(p, tr)
+  Dim a, r(2)
+  If tr Is Nothing Then
+    Cevir = p
+  Else
+    a = tr.ArrayData
+    r(0) = p(0) * a(0) + p(1) * a(3) + p(2) * a(6) + a(9)
+    r(1) = p(0) * a(1) + p(1) * a(4) + p(2) * a(7) + a(10)
+    r(2) = p(0) * a(2) + p(1) * a(5) + p(2) * a(8) + a(11)
+    Cevir = r
+  End If
+End Function
+
+Sub Oku()
+  Dim b, i, c, j
+  NV = 0: NC = 0
+  Set prt = vw.ReferencedDocument
+  If prt.GetType = 1 Then
+    b = prt.GetBodies2(0, True)
+    For i = 0 To UBound(b): Topla b(i), Nothing: Next
+  Else
+    c = prt.GetComponents(False)
+    For i = 0 To UBound(c)
+      b = c(i).GetBodies2(0)
+      If Not IsEmpty(b) Then
+        For j = 0 To UBound(b): Topla b(j), c(i).Transform2: Next
+      End If
+    Next
+  End If
+End Sub
+
+Function Sec(k, x, y, z, ek)
+  ' k=0 kose, k=1 daire merkezi
+  Dim i, d, m, n
+  m = 1E+30: n = -1
+  If k = 0 Then
+    For i = 0 To NV - 1
+      d = (VX(i) - x) ^ 2 + (VY(i) - y) ^ 2 + (VZ(i) - z) ^ 2
+      If d < m Then m = d: n = i
+    Next
+    Sec = vw.SelectEntity(VT(n), ek)
+  Else
+    For i = 0 To NC - 1
+      d = (CX(i) - x) ^ 2 + (CY(i) - y) ^ 2 + (CZ(i) - z) ^ 2
+      If RR > 0 Then d = d + (CR(i) - RR) ^ 2
+      If d < m Then m = d: n = i
+    Next
+    Sec = vw.SelectEntity(CT(n), ek)
+  End If
+  If m > 0.1 Then Print #fLog, "UYARI uzak nokta " & x & "," & y & "," & z & " d=" & Sqr(m)
+End Function
+
+Function Kagit(x, y, z)
+  ' donusum olceksiz geliyor: orijin etrafinda gorunus olcegini uygula
+  Dim o, k, i, s(2)
+  o = Cevir(Array(0#, 0#, 0#), vw.ModelToViewTransform)
+  k = Cevir(Array(MM(x), MM(y), MM(z)), vw.ModelToViewTransform)
+  For i = 0 To 2: s(i) = o(i) + (k(i) - o(i)) * vw.ScaleDecimal: Next
+  Kagit = s
+End Function
+
+Sub Hane(dd)
+  Dim v
+  v = dd.GetDimension2(0).GetSystemValue2("") * 1000
+  If Abs(v - Round(v)) < 0.01 Then dd.SetPrecision3 0, 0, 0, 0 Else dd.SetPrecision3 1, 1, 0, 0
+End Sub
+
+Sub Boy(yon, k1, x1, y1, z1, k2, x2, y2, z2, ox, oy)
+  ' yon "H"/"V"; ox,oy: 2. noktadan kagit uzerinde mm kayma
+  Dim a, b, p, q, dd As Object
+  doc.ClearSelection2 True
+  a = Sec(k1, x1, y1, z1, False)
+  b = Sec(k2, x2, y2, z2, True)
+  p = Kagit(x1, y1, z1): q = Kagit(x2, y2, z2)
+  If yon = "H" Then
+    Set dd = doc.AddHorizontalDimension2((p(0) + q(0)) / 2 + MM(ox), q(1) + MM(oy), 0)
+  Else
+    Set dd = doc.AddVerticalDimension2(q(0) + MM(ox), (p(1) + q(1)) / 2 + MM(oy), 0)
+  End If
+  If dd Is Nothing Then Print #fLog, "HATA olcu " & yon & " " & x1 & "," & y1 & " - " & x2 & "," & y2 & " sec " & a & b Else Hane dd
+  doc.ClearSelection2 True
+End Sub
+
+Sub Cap(x, y, z, onek, ox, oy)
+  Dim q, dd As Object
+  doc.ClearSelection2 True
+  Sec 1, x, y, z, False
+  q = Kagit(x, y, z)
+  Set dd = doc.AddDiameterDimension2(q(0) + MM(ox), q(1) + MM(oy), 0)
+  If dd Is Nothing Then
+    Print #fLog, "HATA cap " & x & "," & y
+  Else
+    Hane dd
+    If onek <> "" Then dd.SetText 1, onek & " <MOD-DIAM>"
+  End If
+  doc.ClearSelection2 True
+End Sub
+
+Sub Kaydet(ad)
+  Dim e
+  doc.ForceRebuild3 False
+  doc.ViewZoomtofit2
+  e = doc.SaveAs3(KOK & "teknik_resim\" & ad & ".SLDDRW", 0, 1)
+  doc.SaveAs3 KOK & "teknik_resim\" & ad & ".pdf", 0, 1
+  Print #fLog, ad & " kayit=" & e
+End Sub
+
+Sub main()
+  Dim f
+  Set swApp = Application.SldWorks
+  swApp.CloseAllDocuments True
+  fLog = FreeFile
+  Open KOK & "log3.txt" For Output As #fLog
+  On Error GoTo Hata
+  Dim er As Long, wa As Long, P
+  P = KOK & "parcalar\"
+  For Each f In Array("R5-01_ic_yan_plaka", "R5-02_dis_yan_plaka", "R5-10_firca_kolu", "R5-06_aku_tepsisi", "R5-07_motor_braketi", "R5-08_tabla", "R5-11_sensor_braketi")
+    swApp.OpenDoc6 P & f & ".SLDPRT", 1, 1, "", er, wa
+  Next
+
+  ' 1 ic yan plaka
+  f = P & "R5-01_ic_yan_plaka.SLDPRT"
+  YeniResim 1, 2, "{I}{c} yan plaka (burunlu) - 2 adet", "R5-01", "Al 5754, 3 mm, lazer kesim"
+  Gorunus f, "*Front", 200, 150, False
+  Oku
+  Boy "H", 0, -296, 14, 3, 0, 300, 146, 3, 0, 30
+  Boy "V", 0, -296, 14, 3, 0, -296, 80, 3, -24, 0
+  Boy "V", 0, -296, 14, 3, 1, -254, 36, 3, -34, 0
+  Boy "V", 0, 300, 106, 3, 0, 300, 146, 3, 12, 0
+  Boy "V", 0, 180, 14, 3, 0, 300, 106, 3, 24, 0
+  Boy "H", 0, -296, 14, 3, 1, -254, 36, 3, 0, -22
+  Boy "H", 1, -254, 36, 3, 1, -170, 36, 3, 0, -22
+  Boy "H", 1, -170, 36, 3, 1, -54, 36, 3, 0, -22
+  Boy "H", 1, -54, 36, 3, 1, 62, 36, 3, 0, -22
+  Boy "H", 1, 62, 36, 3, 1, 138, 36, 3, 0, -22
+  Boy "H", 1, 138, 36, 3, 1, 154, 36, 3, 6, -30
+  Boy "H", 0, -296, 80, 3, 1, -280, 70, 3, 0, 16
+  Boy "H", 1, -280, 70, 3, 1, -160, 70, 3, 0, 16
+  Boy "H", 1, -160, 70, 3, 1, -40, 70, 3, 0, 16
+  Boy "H", 1, -40, 70, 3, 1, 60, 70, 3, 0, 16
+  Boy "H", 1, 190, 126, 3, 1, 288, 126, 3, 0, 20
+  Boy "H", 1, 160, 70, 3, 0, 180, 14, 3, 0, 48
+  Boy "V", 1, 160, 70, 3, 0, 80, 80, 3, 10, 0
+  Boy "H", 0, 80, 80, 3, 0, 120, 146, 3, 0, 10
+  Boy "H", 0, 180, 94, 3, 0, 194, 106, 3, 0, -14
+  Boy "V", 0, 180, 94, 3, 0, 194, 106, 3, 14, 0
+  Boy "V", 1, 190, 126, 3, 0, 300, 106, 3, 34, 0
+  Cap -254, 36, 3, "", -14, -38
+  Cap 190, 126, 3, "", -24, 14
+  Cap 288, 126, 3, "", 20, 22
+  Cap -160, 70, 3, "5x", 22, 34
+  Cap -170, 36, 3, "3x", 6, -36
+  Gorunus f, "*Isometric", 100, 248, True
+  vw.ScaleDecimal = 0.2
+  Notum 20, 60, "{O}n avara yar{i}{g}{i} 8,5 x 24,5: kay{i}{s} gergisi {+}8 mm", 3
+  Notum 20, 66, "Pencereler 84 x 28 (R14), merkez: ara boru delikleri ortas{i}; KFL08 delikleri 2x " & ChrW(216) & "5,2, aral{i}k 36", 3
+  Notum 20, 54, "KFL08 ve motor delikleri sat{i}n al{i}nan par{c}adan {o}l{c}{u}l{u}p do{g}rulanacak", 3
+  Notum 20, 48, "Keskin kenarlar k{i}r{i}lacak (0,5 x 45{d})", 3
+  Kaydet "R5-01_ic_yan_plaka"
+
+  ' 2 dis plaka + firca kolu
+  f = P & "R5-02_dis_yan_plaka.SLDPRT"
+  YeniResim 1, 2, "D{i}{s} yan plaka (2) ve f{i}r{c}a kolu (2)", "R5-02/10", "Al 5754, 3 mm / 5 mm, lazer kesim"
+  Gorunus f, "*Front", 200, 215, False
+  Oku
+  Boy "H", 0, -276, 58, 3, 0, 172, 58, 3, 0, 18
+  Boy "V", 0, 172, 14, 3, 0, 172, 58, 3, 14, 0
+  Boy "V", 0, 172, 14, 3, 1, 138, 36, 3, 44, 0
+  Boy "H", 0, -276, 14, 3, 1, -254, 36, 3, 0, -22
+  Boy "H", 1, -254, 36, 3, 1, -170, 36, 3, 0, -22
+  Boy "H", 1, -170, 36, 3, 1, -54, 36, 3, 0, -22
+  Boy "H", 1, -54, 36, 3, 1, 62, 36, 3, 0, -22
+  Boy "H", 1, 62, 36, 3, 1, 138, 36, 3, 0, -22
+  Cap -254, 36, 3, "", -14, -34
+  Cap -170, 36, 3, "3x", 6, -34
+  f = P & "R5-10_firca_kolu.SLDPRT"
+  Gorunus f, "*Front", 90, 110, False
+  vw.ScaleDecimal = 1
+  Oku
+  Boy "H", 1, 0, 0, 5, 1, 45, -81, 5, 0, -24
+  Boy "V", 1, 0, 0, 5, 1, 45, -81, 5, 24, 0
+  RR = 4.25
+  Cap 45, -81, 5, "2x", 30, 10
+  RR = 0
+  Gorunus P & "R5-02_dis_yan_plaka.SLDPRT", "*Isometric", 210, 110, True
+  vw.ScaleDecimal = 0.25
+  Gorunus f, "*Isometric", 320, 110, True
+  vw.ScaleDecimal = 0.6
+  Notum 60, 40, "F{i}r{c}a kolu, {o}l{c}ek 1:1, 5 mm", 3
+  Notum 60, 185, "Pencereler 84 x 28 (R14), ara boru deliklerinin ortas{i}nda; avara yar{i}{g}{i} 8,5 x 24,5", 3
+  Kaydet "R5-02_10_dis_plaka_firca_kolu"
+
+  ' 3 tabla
+  f = P & "R5-08_tabla.SLDPRT"
+  YeniResim 1, 2, "{U}st tabla - 1 adet", "R5-08", "Al 5754, 1,5 mm"
+  Gorunus f, "*Front", 150, 170, False
+  Oku
+  Boy "H", 0, -198, 94, 1.5, 0, 198, 94, 1.5, 0, 20
+  Boy "V", 0, 198, -180, 1.5, 0, 198, 94, 1.5, 30, 0
+  Boy "H", 1, -189, 80, 1.5, 1, 189, 80, 1.5, 0, 16
+  Boy "V", 1, 189, 80, 1.5, 0, 198, 94, 1.5, 14, 0
+  Boy "V", 1, 189, 80, 1.5, 1, 189, -40, 1.5, 18, 0
+  Boy "V", 1, 189, -40, 1.5, 1, 189, -165, 1.5, 18, 0
+  Boy "H", 1, -90, -170, 1.5, 1, 90, -170, 1.5, 0, -16
+  Boy "H", 1, -150, 60, 1.5, 1, 150, 60, 1.5, 0, -20
+  Cap -150, 60, 1.5, "2x", 26, 6
+  Cap -90, -170, 1.5, "8x", -10, 16
+  Gorunus f, "*Isometric", 330, 180, True
+  vw.ScaleDecimal = 0.25
+  Kaydet "R5-08_tabla"
+
+  ' 4 bukum parcalari
+  f = P & "R5-06_aku_tepsisi.SLDPRT"
+  YeniResim 1, 2, "B{u}k{u}m par{c}alar{i}", "R5-06/07/11", "Al 5754, 2 mm (06), 3 mm (07, 11)"
+  Gorunus f, "*Front", 90, 240, False
+  Oku
+  Boy "H", 0, -299, 82, 136, 0, -96, 82, 136, 0, 12
+  Boy "H", 0, -275, 24, 136, 0, -120, 24, 136, 0, 8
+  Boy "V", 0, -96, 82, 136, 0, -118, 22, 136, 30, 0
+  Gorunus f, "*Top", 90, 160, False
+  Oku
+  Boy "V", 0, -299, 82, 0, 0, -299, 82, 136, -12, 0
+  Boy "V", 1, -290, 82, 23, 1, -290, 82, 113, -26, 0
+  Boy "H", 1, -290, 82, 113, 1, -105, 82, 113, 0, -22
+  Cap -105, 82, 23, "4x", 18, 14
+  Gorunus f, "*Isometric", 90, 82, True
+  vw.ScaleDecimal = 0.3
+  f = P & "R5-07_motor_braketi.SLDPRT"
+  Gorunus f, "*Front", 210, 235, False
+  vw.ScaleDecimal = 1
+  Oku
+  Boy "H", 0, 0, 46, 58, 0, 39, 46, 58, 0, 10
+  Boy "V", 0, 0, 0, 58, 0, 0, 46, 58, -10, 0
+  Gorunus f, "*Left", 300, 235, False
+  vw.ScaleDecimal = 1
+  Oku
+  Boy "H", 0, 0, 0, 58, 0, 0, 0, 0, 0, -10
+  Boy "H", 0, 0, 0, 58, 1, 0, 22, 42, 0, -38
+  Boy "H", 1, 0, 22, 42, 1, 0, 22, 16, 0, -38
+  Boy "V", 0, 0, 0, 58, 1, 0, 22, 42, 28, 0
+  Cap 0, 22, 42, "2x", 26, 14
+  Gorunus f, "*Isometric", 375, 235, True
+  vw.ScaleDecimal = 0.6
+  f = P & "R5-11_sensor_braketi.SLDPRT"
+  Gorunus f, "*Front", 210, 130, False
+  vw.ScaleDecimal = 1
+  Oku
+  Boy "H", 0, 0, 0, 16, 0, 36, 0, 16, 0, -10
+  Boy "V", 0, 0, 0, 16, 0, 0, 22, 16, -10, 0
+  Gorunus f, "*Isometric", 300, 130, True
+  vw.ScaleDecimal = 1
+  Notum 40, 40, "R5-06 ak{u} tepsisi, 1 adet, 1:2, L=136", 3
+  Notum 170, 186, "R5-07 motor braketi, 2 adet, 1:1. Motor c{i}vata delikleri ger{c}ek motordan al{i}nacak", 3
+  Notum 170, 180, "Flan{s} delikleri 2x " & ChrW(216) & "5,5: s{i}rttan 29 mm, u{c}lardan 14 mm", 3
+  Notum 170, 100, "R5-11 sens{o}r braketi, 2 adet, 1:1, L=16", 3
+  Kaydet "R5-06_07_11_bukum_parcalari"
+
+  ' 5 sasi montaj
+  f = KOK & "montaj\SASI_REV5.SLDASM"
+  swApp.OpenDoc6 f, 2, 1, "", er, wa
+  YeniResim 1, 5, "{S}asi montaj{i}", "R5-SASI", "Al 5754 levha + 20x20 sigma profil"
+  Gorunus f, "*Front", 85, 235, False
+  Oku
+  Boy "H", 0, -240, 58, 172, 0, 240, 58, 172, 0, -24
+  Boy "V", 0, 202, 14, 180, 0, 202, 146, 300, 24, 0
+  Gorunus f, "*Left", 225, 235, False
+  Oku
+  Boy "H", 0, -199, 80, -300, 0, -202, 146, 300, 0, 12
+  Gorunus f, "*Top", 85, 110, False
+  Oku
+  Boy "H", 0, -199, 80, -300, 0, 199, 80, -300, 0, 10
+  Gorunus f, "*Isometric", 225, 125, True
+  vw.ScaleDecimal = 0.25
+  Dim bt As Object
+  Set bt = vw.InsertBomTable4(False, MM(300), MM(280), 1, 1, "", "", False, 0, False)
+  If bt Is Nothing Then Print #fLog, "HATA BOM"
+  Kaydet "R5-SASI_montaj"
+
+  ' 6 genel yerlesim
+  f = KOK & "montaj\ROBOT_YERLESIM_REV5.SLDASM"
+  swApp.OpenDoc6 f, 2, 1, "", er, wa
+  YeniResim 1, 5, "Robot genel yerle{s}imi", "R5-GENEL", "Zarf 480 x 600 x 190 mm"
+  Gorunus f, "*Front", 95, 235, True
+  Oku
+  Boy "H", 0, -240, 58, 172, 0, 240, 58, 172, 0, -22
+  Gorunus f, "*Left", 260, 235, True
+  Oku
+  Boy "H", 0, -199, 80, -300, 0, -202, 146, 300, 0, 24
+  Gorunus f, "*Top", 95, 110, True
+  Gorunus f, "*Isometric", 285, 125, True
+  vw.ScaleDecimal = 0.27
+  Kaydet "R5-GENEL_yerlesim"
+  swApp.CloseAllDocuments True
+  swApp.OpenDoc6 KOK & "montaj\ROBOT_YERLESIM_REV5.SLDASM", 2, 1, "", er, wa
+  Print #fLog, "bitti"
+  Close #fLog
+  Exit Sub
+Hata:
+  Print #fLog, "HATA " & Err.Number & " " & Err.Description
+  Close #fLog
+End Sub

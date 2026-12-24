@@ -1,0 +1,308 @@
+' GES robotu Rev5 sasi - 1/3: parcalar (olculer mm)
+' Robot eksenleri: X = en, Y = yukari (cam y=0), Z = one
+Dim swApp As Object
+Dim doc As Object
+Dim sm As Object
+Dim fLog As Integer
+Const KOK = "C:\Users\yusuf\Desktop\TEZ\GitHub\mechatronics_thesis\mekanik\cad\rev5\"
+
+Function MM(v)
+  MM = v / 1000#
+End Function
+
+Sub YeniParca()
+  Dim t
+  t = swApp.GetUserPreferenceStringValue(8)
+  Set doc = swApp.NewDocument(t, 0, 0, 0)
+  Set sm = doc.SketchManager
+End Sub
+
+Sub Duzlem(k)
+  ' 1=On 2=Ust 3=Sag; dil bagimsiz
+  Dim f As Object, n
+  n = 0
+  Set f = doc.FirstFeature
+  Do While Not f Is Nothing
+    If f.GetTypeName2 = "RefPlane" Then
+      n = n + 1
+      If n = k Then
+        doc.ClearSelection2 True
+        f.Select2 False, 0
+        Exit Do
+      End If
+    End If
+    Set f = f.GetNextFeature
+  Loop
+  sm.InsertSketch True
+  sm.AddToDB = True
+End Sub
+
+Sub Cokgen(p)
+  Dim i, n
+  n = (UBound(p) + 1) / 2
+  For i = 0 To n - 1
+    sm.CreateLine MM(p(2 * i)), MM(p(2 * i + 1)), 0, MM(p((2 * i + 2) Mod (2 * n))), MM(p((2 * i + 3) Mod (2 * n))), 0
+  Next
+End Sub
+
+Sub Daire(x, y, d)
+  sm.CreateCircleByRadius MM(x), MM(y), 0, MM(d / 2)
+End Sub
+
+Sub Kanal(x1, y1, x2, y2, d)
+  ' iki merkez arasi stadyum
+  Dim L, ux, uy, r
+  L = Sqr((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
+  ux = (x2 - x1) / L: uy = (y2 - y1) / L: r = d / 2
+  sm.CreateLine MM(x1 + uy * r), MM(y1 - ux * r), 0, MM(x2 + uy * r), MM(y2 - ux * r), 0
+  sm.CreateLine MM(x1 - uy * r), MM(y1 + ux * r), 0, MM(x2 - uy * r), MM(y2 + ux * r), 0
+  sm.CreateArc MM(x2), MM(y2), 0, MM(x2 + uy * r), MM(y2 - ux * r), 0, MM(x2 - uy * r), MM(y2 + ux * r), 0, 1
+  sm.CreateArc MM(x1), MM(y1), 0, MM(x1 - uy * r), MM(y1 + ux * r), 0, MM(x1 + uy * r), MM(y1 - ux * r), 0, 1
+End Sub
+
+Sub Sabitle()
+  ' eskizi tam tanimla
+  sm.AddToDB = False
+  doc.Extension.SelectAll
+  doc.SketchAddConstraints "sgFIXED"
+  doc.ClearSelection2 True
+End Sub
+
+Sub Uzat(h, ad)
+  Dim f As Object
+  Sabitle
+  Set f = doc.FeatureManager.FeatureExtrusion3(True, False, False, 0, 0, MM(h), 0, False, False, False, False, 0, 0, False, False, False, False, True, True, True, 0, 0, False)
+  If f Is Nothing Then
+    Print #fLog, "HATA uzat " & ad
+  Else
+    f.Name = ad
+  End If
+End Sub
+
+Sub UzatOfset(h, ofs, ad)
+  Dim f As Object
+  Sabitle
+  Set f = doc.FeatureManager.FeatureExtrusion3(True, False, False, 0, 0, MM(h), 0, False, False, False, False, 0, 0, False, False, False, False, True, True, True, 3, MM(ofs), False)
+  If f Is Nothing Then
+    Print #fLog, "HATA uzatofset " & ad
+  Else
+    f.Name = ad
+  End If
+End Sub
+
+Sub Kes(ad)
+  Dim f As Object
+  Sabitle
+  Set f = doc.FeatureManager.FeatureCut4(False, False, False, 1, 1, 0, 0, False, False, False, False, 0, 0, False, False, False, False, False, True, True, True, True, False, 0, 0, False, False)
+  If f Is Nothing Then
+    Print #fLog, "HATA kes " & ad
+  Else
+    f.Name = ad
+  End If
+End Sub
+
+Sub Bitir(dosya, tanim, malzeme, kg, rho, r, g, b, say)
+  ' kg>0: kutle hedefinden yogunluk; kg=0: rho kullan
+  Dim mp As Object, v, ro, c, e
+  ro = rho
+  doc.ForceRebuild3 False
+  Set mp = doc.Extension.CreateMassProperty
+  v = mp.Volume
+  If kg > 0 Then ro = kg / v
+  doc.SetUserPreferenceDoubleValue 7, ro
+  c = doc.MaterialPropertyValues
+  c(0) = r: c(1) = g: c(2) = b: c(7) = say
+  doc.MaterialPropertyValues = c
+  doc.Extension.CustomPropertyManager("").Add3 "Description", 30, tanim, 2
+  doc.Extension.CustomPropertyManager("").Add3 "Malzeme", 30, malzeme, 2
+  doc.ShowNamedView2 "", 7
+  doc.ViewZoomtofit2
+  e = doc.SaveAs3(KOK & "parcalar\" & dosya & ".SLDPRT", 0, 1)
+  Set mp = doc.Extension.CreateMassProperty
+  Print #fLog, dosya & ";" & Str(mp.Volume * 1000000000#) & " mm3;" & Str(mp.Mass) & " kg;kayit=" & e
+  swApp.CloseDoc doc.GetTitle
+End Sub
+
+Sub Profil(L, dosya, tanim)
+  YeniParca
+  Duzlem 1
+  Cokgen Array(10, 3.1, 10, 10, 3.1, 10, 3.1, 4.5, -3.1, 4.5, -3.1, 10, -10, 10, -10, 3.1, -4.5, 3.1, -4.5, -3.1, -10, -3.1, -10, -10, -3.1, -10, -3.1, -4.5, 3.1, -4.5, 3.1, -10, 10, -10, 10, -3.1, 4.5, -3.1, 4.5, 3.1)
+  Daire 0, 0, 4.2
+  Uzat L, "Profil"
+  Bitir dosya, tanim, "Al 6063-T5 20x20 sigma", 0.45 * L / 1000, 0, 0.78, 0.8, 0.83, 0
+End Sub
+
+Sub Silindir(d, dic, L, dosya, tanim, mal, kg, rho, r, g, b)
+  YeniParca
+  Duzlem 1
+  Daire 0, 0, d
+  If dic > 0 Then Daire 0, 0, dic
+  Uzat L, "Govde"
+  Bitir dosya, tanim, mal, kg, rho, r, g, b, 0
+End Sub
+
+Sub Kutu(x0, y0, x1, y1, L, dosya, tanim, kg, r, g, b)
+  YeniParca
+  Duzlem 1
+  Cokgen Array(x0, y0, x1, y0, x1, y1, x0, y1)
+  Uzat L, "Govde"
+  Bitir dosya, tanim, "REFERANS", kg, 0, r, g, b, 0
+End Sub
+
+Sub Klasor(p)
+  If Dir(p, 16) = "" Then MkDir p
+End Sub
+
+Sub main()
+  Dim z
+  Set swApp = Application.SldWorks
+  Klasor Left(KOK, Len(KOK) - 1)
+  Klasor KOK & "parcalar"
+  Klasor KOK & "montaj"
+  Klasor KOK & "teknik_resim"
+  Klasor KOK & "gorsel"
+  swApp.CloseAllDocuments True
+  fLog = FreeFile
+  Open KOK & "log1.txt" For Output As #fLog
+  Print #fLog, "basladi"
+  On Error GoTo Hata
+
+  ' ---- IMALAT PARCALARI ----
+  YeniParca
+  Duzlem 1
+  Cokgen Array(-296, 14, 180, 14, 180, 94, 194, 106, 300, 106, 300, 146, 120, 146, 80, 80, -296, 80)
+  Daire -254, 36, 16
+  Daire -272, 36, 5.2
+  Daire -236, 36, 5.2
+  Kanal 138, 36, 154, 36, 8.5
+  Daire -170, 36, 5.5
+  Daire -54, 36, 5.5
+  Daire 62, 36, 5.5
+  Kanal -140, 36, -84, 36, 28
+  Kanal -24, 36, 32, 36, 28
+  For Each z In Array(-280, -160, -40, 60, 160)
+    Daire z, 70, 5.5
+  Next
+  Daire 190, 126, 12
+  Daire 288, 126, 6.5
+  Uzat 3, "Levha"
+  Bitir "R5-01_ic_yan_plaka", "Ic yan plaka (burunlu)", "Al 5754 3 mm, lazer", 0, 2700, 0.55, 0.65, 0.78, 0
+
+  YeniParca
+  Duzlem 1
+  Cokgen Array(-276, 14, 172, 14, 172, 58, -276, 58)
+  Daire -254, 36, 16
+  Kanal 138, 36, 154, 36, 8.5
+  Daire -170, 36, 5.5
+  Daire -54, 36, 5.5
+  Daire 62, 36, 5.5
+  Kanal -140, 36, -84, 36, 28
+  Kanal -24, 36, 32, 36, 28
+  Uzat 3, "Levha"
+  Bitir "R5-02_dis_yan_plaka", "Dis yan plaka", "Al 5754 3 mm, lazer", 0, 2700, 0.55, 0.65, 0.78, 0
+
+  Profil 480, "R5-03_yan_kiris_480", "Yan kiris 480 mm"
+  Profil 358, "R5-04_travers_358", "Travers 358 mm"
+  Profil 398, "R5-05_on_bar_398", "On bar 398 mm"
+
+  YeniParca
+  Duzlem 1
+  Cokgen Array(-299, 82, -299, 80, -277, 80, -277, 22, -118, 22, -118, 80, -96, 80, -96, 82, -120, 82, -120, 24, -275, 24, -275, 82)
+  Uzat 136, "Bukum"
+  Duzlem 2
+  Daire -290, -23, 5.5
+  Daire -290, -113, 5.5
+  Daire -105, -23, 5.5
+  Daire -105, -113, 5.5
+  Kes "Civata"
+  Bitir "R5-06_aku_tepsisi", "Aku tepsisi", "Al 5754 2 mm, bukum", 0, 2700, 0.85, 0.72, 0.45, 0
+
+  YeniParca
+  Duzlem 1
+  Cokgen Array(0, 0, 3, 0, 3, 43, 39, 43, 39, 46, 0, 46)
+  Uzat 58, "Bukum"
+  Duzlem 3
+  Daire -16, 22, 14
+  Daire -42, 22, 14
+  Kes "Mil_deligi"
+  Duzlem 2
+  Daire 29, -14, 5.5
+  Daire 29, -44, 5.5
+  Kes "Civata"
+  Bitir "R5-07_motor_braketi", "Motor braketi", "Al 5754 3 mm, bukum", 0, 2700, 0.85, 0.72, 0.45, 0
+
+  YeniParca
+  Duzlem 1
+  Cokgen Array(-198, -180, 198, -180, 198, 94, -198, 94)
+  For Each z In Array(80, -40, -165)
+    Daire -189, z, 5.5
+    Daire 189, z, 5.5
+  Next
+  Daire -90, -170, 5.5
+  Daire 90, -170, 5.5
+  Daire -150, 60, 30
+  Daire 150, 60, 30
+  Uzat 1.5, "Levha"
+  Bitir "R5-08_tabla", "Ust tabla", "Al 5754 1,5 mm", 0, 2700, 0.8, 0.82, 0.86, 0
+
+  Silindir 10, 5.5, 35, "R5-09_ara_boru_35", "Ara boru 35 mm", "Al 6061", 0, 2700, 0.6, 0.6, 0.62
+
+  YeniParca
+  Duzlem 1
+  Kanal 0, 0, 45, -81, 24
+  Daire 0, 0, 8.5
+  Daire 45, -81, 8.5
+  Uzat 5, "Levha"
+  Bitir "R5-10_firca_kolu", "Firca kolu", "Al 5754 5 mm, lazer", 0, 2700, 0.85, 0.55, 0.4, 0
+
+  YeniParca
+  Duzlem 1
+  Cokgen Array(0, 0, 36, 0, 36, 3, 3, 3, 3, 22, 0, 22)
+  Uzat 16, "Bukum"
+  Bitir "R5-11_sensor_braketi", "Kenar sensoru braketi", "Al 5754 3 mm, bukum", 0, 2700, 0.85, 0.72, 0.45, 0
+
+  ' ---- REFERANS (satin alinan / yer tutucu) ----
+  Silindir 62.5, 8, 31, "REF_kasnak_5M_40T", "Kasnak HTD 5M 40 dis (PETG)", "REFERANS", 0.09, 0, 0.2, 0.2, 0.22
+  YeniParca
+  Duzlem 1
+  Kanal -254, 36, 146, 36, 72
+  Kanal -254, 36, 146, 36, 63
+  Uzat 25, "Kayis"
+  Bitir "REF_palet_kayisi_1000_5M", "Palet kayisi HTD 1000-5M-25", "REFERANS", 0.15, 0, 0.12, 0.12, 0.13, 0
+
+  YeniParca
+  Duzlem 1
+  Cokgen Array(-27, -20, 0, -20, 0, 20, -27, 20)
+  Uzat 58, "Reduktor"
+  Duzlem 1
+  Daire -13.5, 0, 36
+  UzatOfset 75, 58, "Motor_govdesi"
+  Bitir "REF_motor_5840", "24 V sonsuz vidali motor", "REFERANS", 0.435, 0, 0.35, 0.35, 0.4, 0
+
+  YeniParca
+  Duzlem 1
+  Kanal -10.5, 0, 10.5, 0, 27
+  Daire 0, 0, 8
+  Uzat 14, "Yatak"
+  Bitir "REF_KFL08", "KFL08 yatak", "REFERANS", 0.06, 0, 0.5, 0.5, 0.52, 0
+
+  Silindir 20, 8, 20, "REF_kaplin_8x8", "Rijit kaplin 8x8", "REFERANS", 0.03, 0, 0.7, 0.6, 0.3
+  Silindir 8, 0, 64, "REF_mil_8x64", "Tahrik mili 8x64", "Celik", 0, 7850, 0.65, 0.65, 0.68
+  Silindir 8, 0, 46, "REF_mil_8x46", "Avara mili M8x46", "Celik", 0, 7850, 0.65, 0.65, 0.68
+  Silindir 8, 0, 31, "REF_mil_8x31", "Firca tahrik mili 8x31", "Celik", 0, 7850, 0.65, 0.65, 0.68
+  Silindir 8, 0, 472, "REF_mil_8x472", "Firca mili 8x472", "Celik", 0, 7850, 0.65, 0.65, 0.68
+  Silindir 90, 8, 450, "REF_firca_90x450", "Rulo firca 90x450", "REFERANS", 0.55, 0, 0.2, 0.62, 0.5
+  Silindir 40, 8, 6, "REF_firca_kasnagi_40", "Firca kasnagi 40", "REFERANS", 0.02, 0, 0.2, 0.2, 0.22
+  Silindir 20, 8, 6, "REF_firca_kasnagi_20", "Firca kasnagi 20", "REFERANS", 0.01, 0, 0.2, 0.2, 0.22
+  Silindir 10, 0, 380, "REF_nozul_cubugu", "Nozul cubugu + NC vana", "REFERANS", 0.35, 0, 0.2, 0.45, 0.8
+  Silindir 40, 0, 18.5, "REF_estop", "Acil stop", "REFERANS", 0.08, 0, 0.85, 0.12, 0.12
+  Kutu -32.5, 0, 32.5, 94, 151, "REF_aku_12V7Ah", "12 V 7 Ah kuru aku", 2.1, 0.25, 0.28, 0.36
+  Kutu -120, 0, 120, 90, 190, "REF_pano", "Elektrik panosu", 1.5, 0.86, 0.87, 0.88
+  Kutu -8, -25, 8, 0, 15, "REF_kenar_sensoru", "Keyence kenar sensoru", 0.1, 0.9, 0.5, 0.1
+  Print #fLog, "bitti"
+  Close #fLog
+  Exit Sub
+Hata:
+  Print #fLog, "HATA " & Err.Number & " " & Err.Description
+  Close #fLog
+End Sub
