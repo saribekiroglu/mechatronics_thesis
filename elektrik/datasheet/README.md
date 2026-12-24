@@ -5,7 +5,7 @@ PDF'leri indirmek için: `powershell -ExecutionPolicy Bypass -File elektrik\data
 | Parça | Robottaki yeri | Dosya | Belge |
 |---|---|---|---|
 | Keyence LR-ZB250AN | Ön kenar sensörü | `Keyence_LR-ZB250AN.pdf` | Keyence veri sayfası (satıcı sitesinden) |
-| Keyence CZ-V21A, CZ-H35S, CZ-H32 | Kir tespiti (karar #13) | `Keyence_CZ-V21A_H35S_H32_kilavuz.pdf` | Kullanım kılavuzu (satıcı sitesinden) |
+| Keyence CZ-V21A, CZ-H35S, CZ-H32 | Kir tespiti (karar #13) | `Keyence_CZ-V20_serisi_katalog.pdf` | Keyence CZ-V20 serisi kataloğu, 2004 (satıcı kopyası) |
 | ESP32-WROOM-32D | Ana denetleyici | `Espressif_ESP32-WROOM-32D.pdf` | Espressif |
 | BTS7960B | Motor sürücü | `Infineon_BTS7960.pdf` | Infineon, Rev. 1.1 (2004) |
 | BNO055 | IMU | `Bosch_BNO055.pdf` | Bosch, Rev. 1.8 |
