@@ -16,6 +16,14 @@ Güneş enerjisi santrali panellerini su ve rulo fırça ile temizleyen, ≈8,5 
 | Literatür, makaleler, patentler | [`literatur/`](literatur/) |
 | Yapay zeka ajanı kuralları | [`AGENTS.md`](AGENTS.md) |
 
+## Rev5 önerisi (BBA), ekip teyidi bekliyor
+
+Ekip kararı değildir; geçerli tasarım `AGENTS.md` tablosundaki gibidir. Farklar ve çelişkiler: [`docs/karar_kaydi.md`](docs/karar_kaydi.md).
+
+- [`mekanik/hesaplar/rev5/`](mekanik/hesaplar/rev5/): MATLAB kuvvet, tork, kontrol ve enerji hesapları
+- [`firmware/robot/`](firmware/robot/): ESP32 yazılım iskeleti (çıkışlar kapalı, donanımda denenmedi) ve mimari belgesi
+- [`firmware/simulasyon/webots_rev5/`](firmware/simulasyon/webots_rev5/): Webots benzetimi (tam rota yalnız kinematik sahnede tamamlanıyor)
+
 ## İlk kurulum (her üye bir kez)
 
 1. [Git LFS](https://git-lfs.com) kur, sonra: `git lfs install`

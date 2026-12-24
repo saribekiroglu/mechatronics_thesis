@@ -46,6 +46,21 @@ Güncel tasarım (Rev. 3) – başlangıç noktasıdır, ekip üyeleri değişti
 | Şarj | Sıra sonunda kontaklı istasyon: IR 38 kHz kodlu işaret + V kılavuz + yaylı kontaklar; kontaklar robot doğrulanmadan enerjisiz; 14,6 V CC/CV. **Type-C yok** |
 | Konum | Yapılandırılmış harita (sıra boyu/modül sayısı), enkoder + IMU, kenarda ve istasyonda sıfırlama |
 
+### Rev5 önerisi (BBA), ekip teyidi bekliyor
+
+Aşağıdaki değerler karar **değildir**; yukarıdaki tablo geçerlidir. Kaynak: Şasi Tasarım Raporu Rev5 (22.12.2026) ve BBA hesapları. Çelişkilerin tamamı: `docs/karar_kaydi.md`, "Rev5 önerisi – çelişkiler".
+
+| Konu | Rev5 önerisi |
+|---|---|
+| Boyut / kütle | 600 (boy) × 480 (en) × 190 mm; 12,14 kg ara toplam (cıvata, köşebent, kablo, kapak hariç; tartılmadı) |
+| Panel eğimi | 15° nominal, 20° tasarım üst sınırı |
+| Yürüyüş | HTD 5M 40 diş kasnak, eksen 400 mm, 0,08 m/s; 24 V, 23,87 rpm sonsuz vidalı motor (model seçilmedi) |
+| Temizlik | Önde tek rulo fırça, Ø90 × 450 mm, 120 rpm hedefi (≈5 kat hız artırma gerekir, seçilmedi) |
+| Enerji | Prototipte 2 × 12 V 7 Ah seri kuru akü (24 V, 168 Wh); ≈2,30 saat (hesap) |
+| Beyin | ESP32-WROOM-32D, 3 × BTS7960B; bağımsız watchdog ve donanım E-stop |
+| Hareket | Yatay satırlar, yalnız ileri; R = 0,50 m yay dönüş |
+| Dosyalar | `mekanik/hesaplar/rev5/`, `firmware/robot/`, `firmware/simulasyon/webots_rev5/` |
+
 ## Ekip ve sorumluluk alanları
 
 Sorumluluk alanı "kim bu konuyu en iyi biliyor / kime haber verilmeli" demektir; **kimse başkasının alanında değişiklik yapmaktan men edilmez.**

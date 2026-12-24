@@ -1,0 +1,134 @@
+{
+  "source": "Sasi_Tasarim_Raporu_Rev5.docx, 22.12.2026",
+  "date": "2026-12-22",
+  "locked": {
+    "m_nominal_kg": 12,
+    "m_range_kg": [
+      10,
+      13
+    ],
+    "g_m_s2": 9.81,
+    "theta_nom_deg": 15,
+    "theta_sweep_deg": [
+      0,
+      25
+    ],
+    "outer_dimensions_m": [
+      0.6,
+      0.48,
+      0.19
+    ],
+    "L_m": 0.4,
+    "B_m": 0.439,
+    "r_m": 0.032,
+    "eta_t": 0.85,
+    "S_t": 2,
+    "v_m_s": 0.08,
+    "a_m_s2": 0.2,
+    "Fn_N": 10,
+    "cr": 0.03,
+    "mu_b": 0.4,
+    "H_N": 5,
+    "H_sensitivity_N": 15,
+    "mu_s_scenarios": [
+      0.4,
+      0.6
+    ],
+    "R_turn_m": 0.5,
+    "approach_m": [
+      0.25,
+      0.3
+    ],
+    "reverse_allowed": false,
+    "pivot_allowed": false,
+    "Rb_m": 0.045,
+    "nb_rpm": 120,
+    "td_s": 0.15,
+    "stop_reference_mm": 21,
+    "sensor_lead_min_m": 0.06,
+    "battery_V": 24,
+    "battery_Ah": 7,
+    "battery_Wh": 168,
+    "average_power_W": 40,
+    "runtime_reference_h": 2.3,
+    "shunt_A": 50,
+    "shunt_V": 0.075,
+    "m_cad_budget_kg": 12.14,
+    "m_comparison_kg": [
+      10,
+      12,
+      12.14,
+      13
+    ],
+    "brush_width_m": 0.45,
+    "theta_design_max_deg": 20,
+    "sensor_lead_m": 0.11,
+    "stop_calculated_mm": 15.76470588235294
+  },
+  "explicit_simulation_assumptions": {
+    "a_brake_m_s2": 0.85,
+    "k_usable": 0.55,
+    "dt_control_s": 0.01,
+    "slip_alpha": 0.08,
+    "slip_alpha_hat": 0.08,
+    "lateral_slip_at_15deg_m_s": 0.01,
+    "tau_yaw_s": 0.25,
+    "PID_inner": [
+      2,
+      0.45,
+      0.08
+    ],
+    "PID_outer": [
+      1.2,
+      0.04,
+      0.35
+    ],
+    "duty_profile_duration_s": [
+      60,
+      360,
+      120,
+      60
+    ],
+    "duty_profile_power_W": [
+      50,
+      44,
+      35,
+      16
+    ]
+  },
+  "rounding_reference_12kg": {
+    "m_kg": 12,
+    "W_N": 117.72,
+    "G_N": 30.468177989468742,
+    "N0_N": 113.70878827074912,
+    "N_N": 103.70878827074912,
+    "Fr_N": 3.1112636481224736,
+    "F_N": 44.979441637591215,
+    "T_Nm": 0.8466718425899523,
+    "Tdesign_Nm": 1.6933436851799046,
+    "mu_required": 0.43370906542813775
+  },
+  "revision": "Rev5",
+  "rounding_reference_12_14kg": {
+    "m_kg": 12.14,
+    "W_N": 119.09340000000002,
+    "G_N": 30.823640066012548,
+    "N0_N": 115.03539080057455,
+    "N_N": 105.03539080057455,
+    "Fr_N": 3.1510617240172363,
+    "F_N": 45.40270179002978,
+    "T_Nm": 0.8546390925182077,
+    "Tdesign_Nm": 1.7092781850364154,
+    "mu_required": 0.4322609878820142
+  },
+  "provenance": [
+    "12.14 kg is an incomplete CAD/purchased-part mass budget; fasteners, brackets, wires and cover excluded. Not a weighed finished robot.",
+    "r=32 mm and v=0.08 m/s are report back-calculations, not a measured selection; exact HTD radius is 31.831 mm.",
+    "B=439 mm derives from 398 mm frame + two 3 mm inner plates + 35 mm gap. Symmetric plate/gap interpretation must be checked in CAD; no direct B dimension in source.",
+    "L=400 mm uses pulley axis distance as contact-model assumption; actual loaded contact patch needs measurement.",
+    "All 3 motors are listed 23.87 rpm; retained brush target 120 rpm needs about 5.03 speed-up. Brush belt and spring were not modeled in source.",
+    "20 degree is the report design maximum; 0-25 degree analytical sweep is sensitivity only, not validated operating range.",
+    "Source CG, zero interference, stress19 MPa/deflection0.36 mm and safety7.6 are report claims, not independently rerun SolidWorks/FEA.",
+    "Cover and splash shield absent in Rev5 CAD; IP protection is a requirement, not verified."
+  ]
+}
