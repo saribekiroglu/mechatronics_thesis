@@ -28,38 +28,26 @@ Bu repodaki plan, görev dağılımı, tasarım tablosu ve hesaplar **bir başla
 
 MKT403/MKT402 bitirme projesi: **GES (güneş enerjisi santrali) panellerini su ve rulo fırça ile temizleyen, otonom, hafif paletli robot.**
 
-Güncel tasarım (Rev. 3) – başlangıç noktasıdır, ekip üyeleri değiştirebilir; geçmişi `docs/karar_kaydi.md`'de:
+Güncel tasarım: **Rev5 (22.12.2026)**. Başlangıç noktasıdır, ekip üyeleri değiştirebilir; geçmişi ve repoda henüz eski kalan yerler `docs/karar_kaydi.md`'de:
 
 | Konu | Karar |
 |---|---|
-| Boyut / kütle | 500 × 600 mm (karar #20, 10.11.2026), hedef ≤ 10 kg; kütle bütçesi yeni boyutla yenilenecek |
-| Panel eğimi | 20° |
-| Yürüyüş | 2 × HTD 5M 25 mm palet, kasnak ekseni 520 mm; 12 V 60 rpm 16 kgf·cm sonsuz vidalı motor (NFP-5840) |
-| Temizlik | Tek rulo fırça (Ø90 mm, boyu yeni gövdeye göre belirlenecek), ≈120 rpm, aynı motor; su + fırça ("kuru tırman, ıslak in") |
-| Su | Pompa robotta **değil**, depo (prototipte 19 L damacana) yanında; basınç şalterli 12 V diyafram pompa. Robotta yalnız NC selenoid vana + 4 yassı fan nozul. 0,3–0,6 L/m² |
-| Enerji | 12,8 V 12 Ah LiFePO4; ≈2,75 saat çalışma (hesap) |
-| Beyin | Tek ESP32-S3; Arduino Nano harici watchdog; donanım E-stop rölesi |
-| Sensörler | 4 × VL53L0X (TCA9548A), BNO055 (manyetometresiz), enkoderler, INA226, DS18B20, limit switch; ekipte mevcut Keyence LR-ZB250AN (ön kenar), LV-S41 + LV-N12N (yedek kenar), CZ-V21A + CZ-H35S/H32 (kir tespiti) |
+| Boyut / kütle | 600 (boy) × 480 (en) × 190 mm. 12,14 kg **ara toplam** (cıvata, köşebent, kablo, kapak hariç; tartılmadı), hesap üst sınırı 13 kg. ≤ 10 kg hedefi sonraki LiFePO4'lü sürüm içindir |
+| Şasi | 20×20 sigma profil + Al 5754 levha, 2,78 kg |
+| Panel eğimi | 15° nominal, 20° tasarım üst sınırı |
+| Yürüyüş | 2 × HTD 5M palet (1000-5M kayış), 40 diş kasnak, eksen 400 mm, 0,08 m/s; 24 V, 23,87 rpm sonsuz vidalı motor, enkoderli (model seçilmedi) |
+| Hareket | Kuru tırmanma, sonra yatay satırlarda ıslak temizlik; yalnız ileri, R = 0,50 m yay dönüş |
+| Temizlik | Önde yaylı tek rulo fırça, Ø90 × 450 mm; 120 rpm hedef (23,87 rpm motorla ≈5 kat hız artırma gerekir, aktarma seçilmedi) |
+| Su | Pompa robotta **değil**, depo (prototipte 19 L damacana) yanında. Robotta yalnız 24 V NC selenoid vana + nozul çubuğu. Nozul tipi, debi ve basınç Rev5'te belirlenmedi (önceki: 4 yassı fan, 0,3–0,6 L/m²) |
+| Enerji | Prototipte 2 × 12 V 7 Ah seri kuru akü (24 V, 168 Wh); ≈2,30 saat (hesap: 40 W ve %55 kullanım kabulü) |
+| Beyin | ESP32-WROOM-32D, 3 × BTS7960B; bağımsız harici watchdog (parça seçilmedi) + donanım E-stop |
+| Sensörler | Önde aşağı bakan 2 Keyence lazer (PC817 izolasyonlu), palet ucundan 110 mm ileride; BNO055 (manyetometresiz), 2 enkoder, INA226 + 50 A/75 mV şönt, MCP23017. Rev5'te değeri olmayan önceki seçimler: 4 × VL53L0X, DS18B20, limit switch, kir tespiti için CZ-V21A + CZ-H35S/H32 |
 | Kamera | **Yok.** Kir tespiti sensörle |
 | Haberleşme | Robot ↔ depo/istasyon ESP-NOW, 1 Hz yaşam sinyali, 3 s kayıpta pompa kapanır. Güvenlik işlevleri kablolu |
 | Mobil uygulama | PWA (`uygulama/`), Firebase Realtime Database; istasyon ESP32 telefon hotspot'u üzerinden veri yazar. Veri yapısı: `docs/telemetri.md` |
-| Şarj | Sıra sonunda kontaklı istasyon: IR 38 kHz kodlu işaret + V kılavuz + yaylı kontaklar; kontaklar robot doğrulanmadan enerjisiz; 14,6 V CC/CV. **Type-C yok** |
+| Şarj | **Açık.** Önceki 14,6 V CC/CV LiFePO4 istasyonu 24 V kuru aküye uygun değil; Rev5'te şarj çözümü yok. Kontaklı istasyon fikri (IR işaret + V kılavuz + yaylı kontak, #12) duruyor |
 | Konum | Yapılandırılmış harita (sıra boyu/modül sayısı), enkoder + IMU, kenarda ve istasyonda sıfırlama |
-
-### Rev5 önerisi (BBA), ekip teyidi bekliyor
-
-Aşağıdaki değerler karar **değildir**; yukarıdaki tablo geçerlidir. Kaynak: Şasi Tasarım Raporu Rev5 (22.12.2026) ve BBA hesapları. Çelişkilerin tamamı: `docs/karar_kaydi.md`, "Rev5 önerisi – çelişkiler".
-
-| Konu | Rev5 önerisi |
-|---|---|
-| Boyut / kütle | 600 (boy) × 480 (en) × 190 mm; 12,14 kg ara toplam (cıvata, köşebent, kablo, kapak hariç; tartılmadı) |
-| Panel eğimi | 15° nominal, 20° tasarım üst sınırı |
-| Yürüyüş | HTD 5M 40 diş kasnak, eksen 400 mm, 0,08 m/s; 24 V, 23,87 rpm sonsuz vidalı motor (model seçilmedi) |
-| Temizlik | Önde tek rulo fırça, Ø90 × 450 mm, 120 rpm hedefi (≈5 kat hız artırma gerekir, seçilmedi) |
-| Enerji | Prototipte 2 × 12 V 7 Ah seri kuru akü (24 V, 168 Wh); ≈2,30 saat (hesap) |
-| Beyin | ESP32-WROOM-32D, 3 × BTS7960B; bağımsız watchdog ve donanım E-stop |
-| Hareket | Yatay satırlar, yalnız ileri; R = 0,50 m yay dönüş |
-| Dosyalar | `mekanik/hesaplar/rev5/`, `firmware/robot/`, `firmware/simulasyon/webots_rev5/` |
+| Dosyalar | `mekanik/hesaplar/rev5/`, `firmware/robot/` (iskelet), `firmware/simulasyon/webots_rev5/` |
 
 ## Ekip ve sorumluluk alanları
 
@@ -81,7 +69,7 @@ Sorumluluk alanı "kim bu konuyu en iyi biliyor / kime haber verilmeli" demektir
 3. **İkili dosyalar birleştirilemez** (`.docx`, `.xlsx`, `.SLDPRT`, `.SLDASM`, `.SLDDRW`, `.pdf`). Düzenlemeden önce kilitle: `git lfs lock <dosya>`, bitince `git lfs unlock <dosya>`. Kilitli dosyayı düzenleme.
 4. **Tasarım kararı değişiyorsa** `docs/karar_kaydi.md`'ye bir satır ekle (tarih, karar, gerekçe, kim). Bu bir izin süreci değil, ekibin neyin neden değiştiğini görmesi içindir. Eski kararı silme, "geçersiz" diye işaretle.
 5. **`STATUS.md`** isteğe bağlı bir pano; kullanıcı isterse güncellenir.
-6. **Sayı uydurma.** Hesaplar `mekanik/hesaplar/hesaplar_rev3.py` ve `bom/GES_Robotu_BOM_v2.xlsx` (Hesaplar sayfası) ile tutarlı olmalı. Literatürden bir bilgi kullanıyorsan `literatur/GES_Robotu_Literatur_Taramasi.xlsx`'teki kayda dayan; kaynağı olmayan rakam yazma.
+6. **Sayı uydurma.** Hesaplar `mekanik/hesaplar/rev5/` ile tutarlı olmalı (`hesaplar_rev3.py`, `hesaplar_rev4.py` ve `bom/GES_Robotu_BOM_v2.xlsx` eski tasarıma aittir). Literatürden bir bilgi kullanıyorsan `literatur/GES_Robotu_Literatur_Taramasi.xlsx`'teki kayda dayan; kaynağı olmayan rakam yazma.
 7. **Şifre, API anahtarı, Wi-Fi bilgisi commit etme.** Bunlar `secrets.h` / `.env` içinde tutulur (git'e girmez); örnek için `firmware/secrets.example.h`.
 8. **Büyük dosyalar:** 50 MB üstü (videolar, ham test kayıtları) repoya girmez; Drive'a koy, linkini ilgili klasöre `LINKLER.md` olarak ekle.
 9. **Dil:** Raporlar ve dokümantasyon Türkçe; kod içi değişken adları İngilizce, yorumlar Türkçe veya İngilizce olabilir.
@@ -108,9 +96,12 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 
 ## Açık riskler (bilgi amaçlı)
 
-- Boyut 500 × 600 mm'ye değişti: Rev3 hesapları (kütle 8,45 kg, Ftop 49,7 N, tork 14,2 kgf·cm, 2,75 saat) eski boyuta ait, yenilenmeli.
-- Motor tork tablosu çelişkili (karar #2 notu); hesap yenilenmeden motor siparişi verilmemeli.
-- Tork payı ≈1,1 ve kuru çekiş oranı sınırda; ıslak camda tırmanılamıyor → Faz-1 rampa testi bekleniyor (palet 40–60 mm, 12/24 V kararı).
+- 12,14 kg ara toplamdır; satın alınan parçaların kütleleri tahmin. 13 kg sınırına 0,86 kg pay kalıyor.
+- Sürtünme ölçülmedi. 12,14 kg ve 15° için gereken μ = 0,432; ıslak cam senaryosu μ = 0,40 bunun altında → rampa testi gerekli.
+- Tam rota yalnız kinematik benzetimde tamamlanıyor. İki fizikli rota denemesi `ACIL_DURUS` ile bitiyor, konum hatası ≈1,36 m.
+- Robot yazılımı iskelettir: çıkışlar kapalı, donanımda denenmedi. `APPROACH = 0,28 m`, R = 0,50 m dönüş için kısa (en az 0,464 m).
+- 24 V motorun modeli, fırça aktarması ve yayı seçilmedi; hesaplanan sürüş seçim torku ≈17,4 kgf·cm (SF = 2).
+- Üst kapak ve sıçrama perdesi tasarımda yok; ıslak fırça panonun önünde.
 - Hortum çekme yükü yönetilmezse motor yetersiz kalıyor.
 - BNO055 üreticide "yeni tasarımlarda önerilmez" durumunda.
 - ZEMZEM pompa değerleri doğrulanmadı; BOM'da "TAHMİNİ" fiyatlar var.

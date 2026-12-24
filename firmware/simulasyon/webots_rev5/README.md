@@ -1,6 +1,6 @@
 # Rev5 Webots benzetimi
 
-**Durum: Rev5 önerisi (BBA), ekip teyidi bekliyor.** Rev5 geometrisinin (600 × 480 × 190 mm, 12,14 kg, 15°) basitleştirilmiş modeli. Python kontrolcüsü ESP32 yazılımı değildir.
+**Güncel tasarımın (Rev5, 22.12.2026) benzetimi.** Rev5 geometrisinin (600 × 480 × 190 mm, 12,14 kg, 15°) basitleştirilmiş modeli. Python kontrolcüsü ESP32 yazılımı değildir.
 
 ## Ne gösteriyor, ne göstermiyor?
 

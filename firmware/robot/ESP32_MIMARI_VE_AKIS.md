@@ -1,6 +1,6 @@
 # ESP32 gömülü mimarisi ve geri manevrasız durum makinesi
 
-> **Durum: Rev5 önerisi (BBA), ekip teyidi bekliyor.** Metindeki "kilitli" ve "ekip tanımı" ifadeleri BBA'nın Rev5 çalışma notlarından gelir, ekip kararı değildir. Ekibin geçerli kararlarıyla farklar: [`docs/karar_kaydi.md`](../../docs/karar_kaydi.md). "Script 1": [`s01_kuvvet_tork_tutunma.m`](../../mekanik/hesaplar/rev5/s01_kuvvet_tork_tutunma.m).
+> **Durum: güncel tasarım (Rev5, 22.12.2026).** Yazılım iskelet düzeyindedir, donanımda denenmedi. Kararlar ve repoda eski kalan yerler: [`docs/karar_kaydi.md`](../../docs/karar_kaydi.md). "Script 1": [`s01_kuvvet_tork_tutunma.m`](../../mekanik/hesaplar/rev5/s01_kuvvet_tork_tutunma.m).
 
 Bu belge Rev5 mekanik raporu ve korunmuş elektronik brifingini esas alır. Mimari ve kod iskeleti tasarımdır; donanımda doğrulanmış firmware veya ≤100 ms ölçüm raporu değildir.
 

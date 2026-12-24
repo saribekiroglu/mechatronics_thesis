@@ -1,6 +1,6 @@
 # Rev5 hesapları (MATLAB)
 
-**Durum: Rev5 önerisi (BBA), ekip teyidi bekliyor.** `hesaplar_rev3.py` ve `hesaplar_rev4.py` yerine geçmez. Dosya adındaki "kilitli", BBA'nın hesap girdilerini sabitlediği anlamına gelir; ekip kararı değildir.
+**Güncel tasarımın (Rev5, 22.12.2026) hesapları.** `hesaplar_rev3.py` ve `hesaplar_rev4.py` eski tasarıma aittir, geçmiş için durur. Rev3'teki hidrolik ve rüzgâr hesaplarının Rev5 karşılığı yoktur. Dosya adındaki "kilitli", hesap girdilerinin sabitlendiği anlamına gelir.
 
 Kaynak: Şasi Tasarım Raporu Rev5, 22.12.2026 (bu repoda yok) ve BBA'nın hesap kabulleri. Girdiler `kilitli_sabitler.json` içindedir; Script 1 ve 2 bu dosyayı okur.
 
@@ -32,6 +32,6 @@ Grafik ve CSV çıktıları `sonuclar/` altına yazılır, git'e girmez.
 
 - Bunlar hesaptır, ölçüm değildir. Robot tartılmadı; 12,14 kg toplamında cıvata, köşebent, kablo ve kapak yok.
 - r = 32 mm ve v = 0,08 m/s rapordan geri hesap, B = 439 mm plaka zincirinden türetme, L = 400 mm temas boyu kabulüdür.
-- Islak cam senaryosundaki μ = 0,40, 15° tırmanış için gereken 0,432'nin altındadır.
+- Sürtünme ölçülmedi. Islak cam senaryosundaki μ = 0,40, 15° tırmanış için gereken 0,432'nin altındadır.
 - 2,30 saat, 40 W ortalama güç ve bataryanın %55'inin kullanılması kabulüne dayanır.
-- Rev4 hesabından farklar (eğim, hız, hortum yükü, batarya) nedeniyle iki sonuç doğrudan karşılaştırılamaz. Liste: [`docs/karar_kaydi.md`](../../../docs/karar_kaydi.md).
+- Rev4 hesabından farklar (eğim, hız, hortum yükü, batarya, gövde) nedeniyle iki sonuç doğrudan karşılaştırılamaz. Eski kalan yerler: [`docs/karar_kaydi.md`](../../../docs/karar_kaydi.md).

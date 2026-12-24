@@ -1,6 +1,6 @@
 # GES Panel Temizleme Robotu – MKT403/MKT402 Bitirme Projesi
 
-Güneş enerjisi santrali panellerini su ve rulo fırça ile temizleyen, ≈8,5 kg'lık otonom paletli robot.
+Güneş enerjisi santrali panellerini su ve rulo fırça ile temizleyen, otonom paletli robot. Güncel tasarım Rev5'tir (22.12.2026): 600 × 480 × 190 mm, 12,14 kg ara toplam (tartılmadı).
 
 **Ekip:** Muhammed Emir Tokaç (proje yöneticisi, elektrik) · Yusuf Serdar Yalçıner (mekanik) · Barış Berker Arslan (gömülü yazılım) · Yusuf Taha Sarıbekiroğlu (istasyon, su–pompa, esnek destek)
 
@@ -16,9 +16,9 @@ Güneş enerjisi santrali panellerini su ve rulo fırça ile temizleyen, ≈8,5 
 | Literatür, makaleler, patentler | [`literatur/`](literatur/) |
 | Yapay zeka ajanı kuralları | [`AGENTS.md`](AGENTS.md) |
 
-## Rev5 önerisi (BBA), ekip teyidi bekliyor
+## Güncel tasarım: Rev5 (22.12.2026)
 
-Ekip kararı değildir; geçerli tasarım `AGENTS.md` tablosundaki gibidir. Farklar ve çelişkiler: [`docs/karar_kaydi.md`](docs/karar_kaydi.md).
+Değerler [`AGENTS.md`](AGENTS.md) tablosunda. Repoda henüz eski tasarıma göre kalan yerler: [`docs/karar_kaydi.md`](docs/karar_kaydi.md), "Rev5'e göre güncellenecek yerler".
 
 - [`mekanik/hesaplar/rev5/`](mekanik/hesaplar/rev5/): MATLAB kuvvet, tork, kontrol ve enerji hesapları
 - [`firmware/robot/`](firmware/robot/): ESP32 yazılım iskeleti (çıkışlar kapalı, donanımda denenmedi) ve mimari belgesi
