@@ -38,7 +38,7 @@ Güncel tasarım: **Rev5 (22.12.2026)**. Başlangıç noktasıdır, ekip üyeler
 | Yürüyüş | 2 × HTD 5M palet (1000-5M kayış), 40 diş kasnak, eksen 400 mm, 0,08 m/s; 24 V, 23,87 rpm sonsuz vidalı motor, enkoderli (model seçilmedi) |
 | Hareket | Kuru tırmanma, sonra yatay satırlarda ıslak temizlik; yalnız ileri, R = 0,50 m yay dönüş |
 | Temizlik | Önde yaylı tek rulo fırça, Ø90 × 450 mm; 120 rpm hedef (23,87 rpm motorla ≈5 kat hız artırma gerekir, aktarma seçilmedi) |
-| Su | Pompa robotta **değil**, depo (prototipte 19 L damacana) yanında. Robotta yalnız 24 V NC selenoid vana + nozul çubuğu. Nozul tipi, debi ve basınç Rev5'te belirlenmedi (önceki: 4 yassı fan, 0,3–0,6 L/m²) |
+| Su | Pompa robotta **değil**, depo (prototipte 19 L damacana) yanında. Robotta yalnız 24 V NC selenoid vana + nozul çubuğu. Nozul, debi ve basınç için taslak: `istasyon/hidrolik_pano/` (4 yassı fan, hedef 0,50 L/dk; denenmedi) |
 | Enerji | Prototipte 2 × 12 V 7 Ah seri kuru akü (24 V, 168 Wh); ≈2,30 saat (hesap: 40 W ve %55 kullanım kabulü) |
 | Beyin | ESP32-WROOM-32D, 3 × BTS7960B; bağımsız harici watchdog (parça seçilmedi) + donanım E-stop |
 | Sensörler | Önde aşağı bakan 2 Keyence lazer (PC817 izolasyonlu), palet ucundan 110 mm ileride; BNO055 (manyetometresiz), 2 enkoder, INA226 + 50 A/75 mV şönt, MCP23017. Rev5'te değeri olmayan önceki seçimler: 4 × VL53L0X, DS18B20, limit switch, kir tespiti için CZ-V21A + CZ-H35S/H32 |
@@ -47,7 +47,7 @@ Güncel tasarım: **Rev5 (22.12.2026)**. Başlangıç noktasıdır, ekip üyeler
 | Mobil uygulama | PWA (`uygulama/`), Firebase Realtime Database; istasyon ESP32 telefon hotspot'u üzerinden veri yazar. Veri yapısı: `docs/telemetri.md` |
 | Şarj | **Açık.** Önceki 14,6 V CC/CV LiFePO4 istasyonu 24 V kuru aküye uygun değil; Rev5'te şarj çözümü yok. Kontaklı istasyon fikri (IR işaret + V kılavuz + yaylı kontak, #12) duruyor |
 | Konum | Yapılandırılmış harita (sıra boyu/modül sayısı), enkoder + IMU, kenarda ve istasyonda sıfırlama |
-| Dosyalar | `mekanik/cad/rev5/` (SolidWorks, teknik resim), `docs/raporlar/Sasi_Tasarim_Raporu_Rev5.docx`, `mekanik/hesaplar/rev5/`, `firmware/robot/` (iskelet), `firmware/simulasyon/webots_rev5/` |
+| Dosyalar | `mekanik/cad/rev5/` (SolidWorks, teknik resim), `docs/raporlar/Sasi_Tasarim_Raporu_Rev5.docx`, `docs/raporlar/R4_Tasarim_Raporu.docx` (taslak, teslim edilmedi), `mekanik/hesaplar/rev5/`, `firmware/robot/` (iskelet), `firmware/simulasyon/webots_rev5/` |
 
 ## Ekip ve sorumluluk alanları
 

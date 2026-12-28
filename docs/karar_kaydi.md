@@ -35,7 +35,7 @@ Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; R
 | Yer | Alan | Şu an | Rev5 |
 |---|---|---|---|
 | Fırça aktarması: `mekanik/cad/rev5/` | YSY | CAD'de 40/20 diş kasnak; 23,87 rpm motorla fırça ≈48 rpm döner | Hedef 120 rpm, ≈5 kat hız artırma gerekir. Yay, üst kapak ve sıçrama perdesi de çizilmedi. `mekanik/cad/sasi_rev4*` eski tasarımdır |
-| `mekanik/hesaplar/hesaplar_rev3.py`, `hesaplar_rev4.py`, `fig_*.png` | YSY | 20°, 0,15 m/s, 12 V motor, LiFePO4, 8,6–9,3 kg (Rev4) | `mekanik/hesaplar/rev5/`: 15°, 0,08 m/s, 12,14 kg. Hidrolik ve rüzgâr hesabı Rev5'te yok |
+| `mekanik/hesaplar/hesaplar_rev3.py`, `hesaplar_rev4.py`, `fig_*.png` | YSY | 20°, 0,15 m/s, 12 V motor, LiFePO4, 8,6–9,3 kg (Rev4) | `mekanik/hesaplar/rev5/`: 15°, 0,08 m/s, 12,14 kg. Hidrolik için taslak `istasyon/hidrolik_pano/`; rüzgâr hesabı Rev5'te yok |
 | Şarj istasyonu: `istasyon/README.md` | YTS | 14,6 V CC/CV LiFePO4 şarj | **24 V kuru aküyle uyumsuz, bağlanmamalı.** Uygun şarj çözümü seçilmeli |
 | Güç dağıtımı ve şemalar: `elektrik/` | MET | 12,8 V LiFePO4 + BMS planı | 24 V kurşun-asit; koruma, sigorta ve gerilim seviyeleri yeniden belirlenmeli |
 | Malzeme listesi: `bom/GES_Robotu_BOM_v2.xlsx` | YTS, MET | Rev3 parçaları | Akü, motor, sürücü, ESP32, kasnak, kayış, fırça ve şasi parçaları |
