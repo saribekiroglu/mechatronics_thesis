@@ -5,6 +5,8 @@
     "gunluk":   { ".write": "auth != null && auth.token.email === 'istasyon@ges-robotu.local'" },
     "gorevler": { ".write": "auth != null && auth.token.email === 'istasyon@ges-robotu.local'", ".indexOn": ["bas"] },
     "uyarilar": { ".write": "auth != null && auth.token.email === 'istasyon@ges-robotu.local'", ".indexOn": ["ts"] },
+    "istasyon": { ".write": "auth != null && auth.token.email === 'istasyon@ges-robotu.local'" },
+    "istasyon_gecmis": { ".write": "auth != null && auth.token.email === 'istasyon@ges-robotu.local'", ".indexOn": ["ts"] },
     "bakim":    { ".write": "auth != null" },
     "komut":    { ".write": "auth != null" }
   }
