@@ -30,11 +30,11 @@ Tasarım kararları burada tutulur. Kayıt bir izin süreci değildir; herkes ka
 
 ## Rev5'e göre güncellenecek yerler
 
-Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; ilgili alanın dosyalarına dokunulmadı.
+Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; README'lere uyarı notu eklendi, tasarım dosyalarının kendisi değiştirilmedi.
 
 | Yer | Alan | Şu an | Rev5 |
 |---|---|---|---|
-| Şasi CAD: `mekanik/cad/sasi_rev4.py`, `.step`, önizleme | YSY | Boy 500, en 600 mm; aks 425 mm; fırça orta arkada, 400 mm | Boy 600, en 480 mm; aks 400 mm; fırça önde, 450 mm. Rev5 SolidWorks dosyaları repoda yok |
+| Fırça aktarması: `mekanik/cad/rev5/` | YSY | CAD'de 40/20 diş kasnak; 23,87 rpm motorla fırça ≈48 rpm döner | Hedef 120 rpm, ≈5 kat hız artırma gerekir. Yay, üst kapak ve sıçrama perdesi de çizilmedi. `mekanik/cad/sasi_rev4*` eski tasarımdır |
 | `mekanik/hesaplar/hesaplar_rev3.py`, `hesaplar_rev4.py`, `fig_*.png` | YSY | 20°, 0,15 m/s, 12 V motor, LiFePO4, 8,6–9,3 kg (Rev4) | `mekanik/hesaplar/rev5/`: 15°, 0,08 m/s, 12,14 kg. Hidrolik ve rüzgâr hesabı Rev5'te yok |
 | Şarj istasyonu: `istasyon/README.md` | YTS | 14,6 V CC/CV LiFePO4 şarj | **24 V kuru aküyle uyumsuz, bağlanmamalı.** Uygun şarj çözümü seçilmeli |
 | Güç dağıtımı ve şemalar: `elektrik/` | MET | 12,8 V LiFePO4 + BMS planı | 24 V kurşun-asit; koruma, sigorta ve gerilim seviyeleri yeniden belirlenmeli |
@@ -43,6 +43,6 @@ Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; i
 | Watchdog | MET, BBA | Arduino Nano (#3) | Bağımsız harici watchdog; parça seçilmedi |
 | Haberleşme kaybı süresi (#9) | BBA, YTS | Depo: 3 s sonra pompa kapanır | Geçerli; benzetimde robot 0,25 s ACK kaybında duruyor. İki süre birlikte tanımlanmalı |
 | Durum adları: `docs/telemetri.md`, `uygulama/public/app.js`, `denemeler/TelemetriDeneme/` | YTS, BBA | BEKLEMEDE, TIRMANIYOR, TEMIZLIYOR, DONUYOR (istasyona dönüş), SARJ, HATA, ACIL_STOP | BEKLEME, KURU_TIRMANMA, YATAY_TEMIZLIK, YAY_DONUS, UST_SATIRA_GECIS, ACIL_DURUS. Eşleme gerekli; istasyona dönüş, şarj ve hata durumu Rev5'te yok |
-| Batarya bakım eşiği: `docs/telemetri.md` | YTS | LiFePO4, 2000 döngü | Kuru akü için eşik belirlenmeli |
+| Batarya bakım eşiği: `docs/telemetri.md` | YTS | LiFePO4, 2000 döngü (belgede ve uygulamada notla işaretli) | Kuru akü için eşik belirlenmeli |
 | Rampa deneyi: `testler/README.md` | Ortak | 20° rampa torku | 15° nominal + 20° üst sınır |
 | Raporlar: `docs/raporlar/` | MET | R1–R3 eski tasarımı anlatır | Teslim edilmiş raporlar kayıt olarak kalabilir; yeni raporlar Rev5'i kullanmalı |

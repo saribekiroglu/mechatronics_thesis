@@ -47,7 +47,7 @@ Güncel tasarım: **Rev5 (22.12.2026)**. Başlangıç noktasıdır, ekip üyeler
 | Mobil uygulama | PWA (`uygulama/`), Firebase Realtime Database; istasyon ESP32 telefon hotspot'u üzerinden veri yazar. Veri yapısı: `docs/telemetri.md` |
 | Şarj | **Açık.** Önceki 14,6 V CC/CV LiFePO4 istasyonu 24 V kuru aküye uygun değil; Rev5'te şarj çözümü yok. Kontaklı istasyon fikri (IR işaret + V kılavuz + yaylı kontak, #12) duruyor |
 | Konum | Yapılandırılmış harita (sıra boyu/modül sayısı), enkoder + IMU, kenarda ve istasyonda sıfırlama |
-| Dosyalar | `mekanik/hesaplar/rev5/`, `firmware/robot/` (iskelet), `firmware/simulasyon/webots_rev5/` |
+| Dosyalar | `mekanik/cad/rev5/` (SolidWorks, teknik resim), `docs/raporlar/Sasi_Tasarim_Raporu_Rev5.docx`, `mekanik/hesaplar/rev5/`, `firmware/robot/` (iskelet), `firmware/simulasyon/webots_rev5/` |
 
 ## Ekip ve sorumluluk alanları
 
