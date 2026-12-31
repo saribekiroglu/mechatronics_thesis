@@ -6,12 +6,12 @@ Bu belge Rev5 mekanik raporu ve korunmuş elektronik brifingini esas alır. Mima
 
 Rev5 analiz girdileri: 450 mm fırça, v=0,08 m/s ve r=32 mm geri hesap; B=439 mm plaka zincirinden türetilmiştir. CAD/ölçüm teyidi gerekir. Fırça 120 dev/dk hedefine, rapordaki 23,87 dev/dk motorla yaklaşık 5,03 hız artırma aktarımı gerekir; henüz seçilmemiştir.
 
-> **Elektrik güncellemesi (31.12.2026, karar #24–#25):** Donanım listesi ve pinler `elektrik/` klasöründeki nihai rapora uyarlandı. Şemada palet enkoderi ve bağımsız harici watchdog yoktur; aşağıda bunlara dayanan yerler açık konudur.
+> **Elektrik güncellemesi (31.12.2026, karar #24–#25):** Donanım listesi ve pinler `elektrik/` klasöründeki nihai rapora uyarlandı. Motorlar enkoderli alınacak (karar #29) ama enkoder bağlantısı ve bağımsız harici watchdog şemada yoktur; aşağıda bunlara dayanan yerler açık konudur.
 
 ## Donanım
 
 - ESP32-WROOM-32D, 38 pin; çift çekirdek, LEDC PWM, iki yürüyüş enkoderi için PCNT.
-- 3× BTS7960B/IBT-2, ekip tanımıyla 40 A sınıfı; iki yürüyüş ve bir tek ön fırça motoru. 3×24 V sonsuz vidalı redüktörlü DC motor; yürüyüşte iki enkoder öngörüldü ama elektrik şemasında yok.
+- 3× BTS7960B/IBT-2, ekip tanımıyla 40 A sınıfı; iki yürüyüş ve bir tek ön fırça motoru. 3×24 V sonsuz vidalı redüktörlü DC motor; yürüyüşte iki motor enkoderi (karar #29), bağlantısı elektrik şemasında yok.
 - Prototip: 2×12 V 7 Ah seri kuru akü; 24 V, 7 Ah, 168 Wh. Nihai LiFePO4 sürümünde 10 kg hedefi korunur; prototip LiFePO4 değildir.
 - BNO055, pusulasız altı eksenli IMUPLUS; INA226 + FL-2 50 A/75 mV şönt. MCP23017 çıkarıldı, 18 sinyal doğrudan ESP32'de.
 - Önde iki limit switch (NO), arkada Keyence LR-ZB250AN; PC817 dört kanallı optokuplör üzerinden 3,3 V lojik, 0 = güvenli, 1 = DUR (#25, karar aşamasında).
@@ -22,7 +22,7 @@ Rev5 analiz girdileri: 450 mm fırça, v=0,08 m/s ve r=32 mm geri hesap; B=439 m
 
 ```mermaid
 flowchart LR
-  ENC[İki enkoder, şemada yok] --> PCNT[PCNT donanımsal sayım]
+  ENC[İki motor enkoderi, pinleri açık] --> PCNT[PCNT donanımsal sayım]
   IMU[BNO055 IMUPLUS] --> I2C[Tek sahipli I2C toplama]
   SH[FL-2 50A/75mV] --> INA[INA226]
   INA --> I2C

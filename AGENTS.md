@@ -35,7 +35,7 @@ Güncel tasarım: **Rev5 (22.12.2026)**. Başlangıç noktasıdır, ekip üyeler
 | Boyut / kütle | 600 (boy) × 480 (en) × 190 mm (CAD'deki değer; **yükseklik için sınır yok**, #27). 12,14 kg **ara toplam** (cıvata, köşebent, kablo, kapak hariç; tartılmadı), hesap üst sınırı 13 kg. ≤ 10 kg hedefi sonraki LiFePO4'lü sürüm içindir |
 | Şasi | 20×20 sigma profil + Al 5754 levha, 2,78 kg |
 | Panel eğimi | 15° nominal, 20° tasarım üst sınırı |
-| Yürüyüş | 2 × HTD 5M palet (1000-5M kayış), 40 diş kasnak, eksen 400 mm, hedef 0,08 m/s. Motor: 24 V 5840-31ZY 200:1, yükte 30 rpm (elektrik raporu; ≈0,10 m/s eder, hız PWM ile düşürülür). **Palet kontrolü gerektiriyorsa enkoder olacak; parça ve pin henüz seçilmedi, şemada yok** |
+| Yürüyüş | 2 × HTD 5M palet (1000-5M kayış), 40 diş kasnak, eksen 400 mm, hedef 0,08 m/s. Motor: 24 V 5840-31ZY 200:1, yükte 30 rpm (elektrik raporu; ≈0,10 m/s eder, hız PWM ile düşürülür). Motorlar **dahili enkoderli** alınacak, ayrı palet enkoderi yok (#29); **enkoder kabloları şemada ve pin tablosunda yok, açık konu** |
 | Hareket | Kuru tırmanma, sonra yatay satırlarda ıslak temizlik. Geri gitme ve yerinde dönüş serbest (#28); R = 0,50 m yay dönüş mevcut iskeletin ve `webots_rev5`'in varsayılanı |
 | Temizlik | Önde yaylı tek rulo fırça, Ø90 × 450 mm; 120 rpm hedef. Elektrik raporundaki öneri: 5840-31ZY 100:1 (yükte 60 rpm) + CAD'deki 40/20 kasnak (2:1) |
 | Su | Pompa robotta **değil**, depo (prototipte 19 L damacana) yanında. Robotta yalnız 24 V NC selenoid vana + nozul çubuğu. Nozul, debi ve basınç için taslak: `istasyon/hidrolik_pano/` (4 yassı fan, hedef 0,50 L/dk; denenmedi) |
@@ -100,7 +100,7 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 - Sürtünme ölçülmedi. 12,14 kg ve 15° için gereken μ = 0,432; ıslak cam senaryosu μ = 0,40 bunun altında → rampa testi gerekli.
 - Tam rota yalnız kinematik benzetimde tamamlanıyor. İki fizikli rota denemesi `ACIL_DURUS` ile bitiyor, konum hatası ≈1,36 m.
 - Robot yazılımı iskelettir: çıkışlar kapalı, donanımda denenmedi. `APPROACH = 0,28 m`, R = 0,50 m dönüş için kısa (en az 0,464 m).
-- Konum ve hız kontrolü enkodere dayanıyor; enkoderin parçası ve pinleri seçilmedi, şemada yer yok.
+- Konum ve hız kontrolü enkodere dayanıyor; motorlar enkoderli alınacak (#29) ama enkoder bağlantısı şemada yok. A/B okumak 4 pin ister, yalnız GPIO14 boş.
 - Geri giderken arkayı tek sensör (LR-ZB250AN) görüyor; yerinde dönüşün ıslak camdaki tutunması ölçülmedi.
 - Yükseklik artarsa ağırlık merkezi de yükselir; eğim hesapları 75 mm ağırlık merkezine göredir.
 - Fırça yayı seçilmedi; hesaplanan sürüş seçim torku ≈17,4 kgf·cm (SF = 2).

@@ -32,6 +32,7 @@ Tasarım kararları burada tutulur. Kayıt bir izin süreci değildir; herkes ka
 | 26 | 31.12.2026 | Şarj istasyonu projeden tamamen çıkarıldı (kontak, V kılavuz, IR işaret, istasyon kartı). Akü sökülerek şarj edilir | YTS'nin bildirimi; elektrik raporu da böyle kurulu | YTS | Geçerli – su panosu ve damacana sürüyor. Açılan sorular aşağıda |
 | 27 | 31.12.2026 | Robot yüksekliği için sınır yok; 190 mm yalnız CAD'deki mevcut değer | Pano (110–150 mm) ve akü kutusu yer tutuculardan büyük (#24) | YTS | Geçerli |
 | 28 | 31.12.2026 | Geri gitme ve yerinde dönüş yasak değil | Manevra seçimi serbest kalsın; #25 ve yeni benzetimler ikisini de kullanıyor | YTS | Geçerli – kenar güvenliği aynen sürer; tutunma ölçülmedi |
+| 29 | 31.12.2026 | Motorlar dahili enkoderli alınacak, ayrı palet enkoderi eklenmeyecek | Hız ve konum kontrolü enkodere dayanıyor (#10); enkoderli motor bunu karşılar | MET | Geçerli – enkoder bağlantısı şemada yok (açık not 1). Elektrik raporunun satın alma satırında "enkoderli" yazmıyor, siparişte belirtilmeli |
 
 ## Rev5'e göre güncellenecek yerler
 
@@ -46,7 +47,7 @@ Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; R
 | Kenar algılama | MET, BBA, YSY | CAD ve `webots_rev5` önde 2 Keyence lazer kullanıyor | Önde 2 limit switch, arkada LR-ZB250AN (#25, karar aşamasında). Braketler çizilmedi |
 | Watchdog | MET, BBA | #22: bağımsız harici watchdog | Şemada yok. ESP32'nin kendi watchdog'u var, E-stop rölesi yazılımdan bağımsız. Yeterli olup olmadığına karar verilmeli |
 | Yay dönüş kısıtı: `firmware/simulasyon/webots_rev5/`, `mekanik/hesaplar/rev5/` | BBA | Benzetim ve MATLAB hesabı yalnız ileri giden yay dönüşünü inceler | Geri gitme ve yerinde dönüş serbest (#28). Mevcut sonuçlar geçerli, yeni manevrayı kapsamaz |
-| Enkoder | MET, BBA | Yazılım iskeleti, benzetimler ve #10 iki palet enkoderi varsayar | Gerekiyorsa olacak; parça ve pinler konuşulacak. Şemada ve 18 sinyalde yok, yalnız GPIO14 boş |
+| Enkoder | MET, BBA | Yazılım iskeleti, benzetimler ve #10 iki palet enkoderi varsayar | Motorun içinde gelecek (#29). Bağlantısı şemada ve 18 sinyalde yok, yalnız GPIO14 boş |
 | Telemetri alanları: `docs/telemetri.md` | YTS, MET | `kir_on`, `kir_arka`, `sicaklik_bat`, `firca_akim_a` | Şemada CZ ve DS18B20 yok; INA226 yalnız toplam akımı ölçer. Bu alanlar boş kalır |
 | Haberleşme kaybı süresi (#9) | BBA, YTS | Depo: 3 s sonra pompa kapanır | Geçerli; benzetimde robot 0,25 s ACK kaybında duruyor. İki süre birlikte tanımlanmalı |
 | Durum adları: `docs/telemetri.md`, `uygulama/public/app.js`, `denemeler/TelemetriDeneme/` | YTS, BBA | BEKLEMEDE, TIRMANIYOR, TEMIZLIYOR, DONUYOR (geri dönüş), HATA, ACIL_STOP | BEKLEME, KURU_TIRMANMA, YATAY_TEMIZLIK, YAY_DONUS, UST_SATIRA_GECIS, ACIL_DURUS. Eşleme gerekli; geri dönüş ve hata durumu Rev5'te yok |
@@ -58,9 +59,9 @@ Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; R
 
 Netleşmesi gereken konular. Karar değildir.
 
-1. **Palet enkoderi:** Paletlerin döndürülmesi için gerekiyorsa kesin olacak. Parça, sayı ve pinler konuşulacak; şemada yok, yalnız GPIO14 boş.
+1. **Enkoder bağlantısı:** Motorlar enkoderli alınacak (#29). İki yürüyüş motorunun A/B sinyali 4 pin ister, yalnız GPIO14 boş. Hangi pinlere bağlanacak, beslemesi ve sinyal seviyesi (ESP32 en çok 3,3 V) nasıl olacak?
 2. **Bağımsız watchdog (#22):** Şemada yok. K1/K2 rölesi ile ESP32'nin kendi watchdog'u yeterli sayılacak mı? YTS, BBA'ya soracak.
 3. **Uygulamaya veriyi kim yollayacak?** Önceden istasyon ESP32'si köprüydü (#17), istasyon kalktı (#26). Depo kartı bu işi üstlenebilir mi?
 4. **Görev bitince robot nereye gidecek?** İstasyona dönüş kalktı; bitiş yeri ve robotun panelden nasıl alınacağı tanımlı değil.
 
-Kapananlar: geri manevra (#28), istasyon şarjı (#26), pano yüksekliği (#27).
+Kapananlar: ayrı palet enkoderi (#29), geri manevra (#28), istasyon şarjı (#26), pano yüksekliği (#27).

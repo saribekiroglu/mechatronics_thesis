@@ -62,6 +62,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 - Şarj istasyonu tamamen kaldırıldı (#26).
 - Yükseklik sınırı kaldırıldı (#27).
 - Geri gitme ve yerinde dönüş serbest bırakıldı (#28). #26–#28 [PR 4](https://github.com/saribekiroglu/mechatronics_thesis/pull/4) ile işlendi.
+- Motorların dahili enkoderli alınacağı netleşti, ayrı palet enkoderine gerek kalmadı (#29).
 - Malzeme listesinde MET'in raporundaki satın alma listesinin esas alınmasına, eski Excel listesinin yeni liste bitince silinmesine karar verildi.
 
 ## Vazgeçtiklerimiz
@@ -104,6 +105,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 | MCP23017 giriş/çıkış kartı | Doğrudan ESP32 pinleri (#24) | 18 sinyalin hepsi karta sığdı, kablo ve yazılım sadeleşti |
 | LR7843 vana sürücüsü | D4184 (#24) | LR7843 en fazla 30 V'a dayanıyor, dolu aküde pay çok az kalıyordu |
 | BTS7960 kartlarına 5 V lojik | 3,3 V (#24) | 5 V'ta kart, ESP32'nin 3,3 V sinyalini güvenilir okuyamıyor |
+| Ayrı palet enkoderi (yalnız konuşuldu) | Motorun kendi enkoderi (#29) | Motorlar enkoderli alınacak, aynı işi görüyor |
 | INA219 | INA226 + 50 A şönt (#24) | Neden kayıtlı değil |
 
 ### Sensörler
@@ -141,7 +143,7 @@ Hiçbiri ölçüm değildir; sürtünme değerleri kabuldür.
 
 ## Hâlâ açık olanlar
 
-- **Palet enkoderi:** Gerekiyorsa kesin olacak. Parça ve pinler konuşulacak.
+- **Enkoder bağlantısı:** Motorlar enkoderli gelecek, ama kabloları şemada yok. 4 pin gerekiyor, 1 pin boş.
 - **Bağımsız watchdog:** Yeterli olup olmadığı BBA'ya sorulacak.
 - **Uygulamaya veriyi hangi kart yollayacak?** İstasyon kartı kalktı.
 - **Görev bitince robot nereye gidecek, panelden nasıl alınacak?**

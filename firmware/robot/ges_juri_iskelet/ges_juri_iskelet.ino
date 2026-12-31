@@ -3,7 +3,8 @@
    readInputs() false doner, motor EN ve valf kapali kalir.
    Pinler elektrik/ nihai raporundaki Blok 5 tablosundandir (karar #24).
    E-Stop, K1/K2 roleleriyle motor barasini CPU'dan bagimsiz keser.
-   Bagimsiz harici watchdog ve palet enkoderi semada YOK: acik konu.
+   Bagimsiz harici watchdog semada YOK. Motorlar enkoderli gelecek (karar #29),
+   enkoder pinleri semada YOK: ikisi de acik konu.
    Geri gitme ve yerinde donus serbest (karar #28); kenar sensorleri hep etkin.
 */
 #include <Arduino.h>
@@ -47,7 +48,7 @@ bool readInputs(Inputs& in) {
   // INTEGRASYON: BNO055 IMUPLUS -> goreli yaw/yawRate.
   // GPIO: hardwareOK=(K1_OK==0); frontPanelLeft/Right=(EDGE_L/R==0);
   // rearPanel=(REAR_EDGE==0). Kablo koparsa 1 okunur ve robot durur.
-  // ACIK KONU: semada enkoder yok. Eklenirse PCNT -> her palet devir sayisi; Ntur cikis milinde x4 dahil sayim/devirdir.
+  // ACIK KONU: motor enkoderinin pinleri secilmedi. Secilince PCNT -> her palet devir sayisi; Ntur cikis milinde x4 dahil sayim/devirdir.
   // s=2*pi*PULLEY_R*Nk/Ntur. INA226: Rshunt=0.075/50=0.0015 ohm.
   // ESP-NOW -> gecerli kimlik/sira numarali pompa ACK + yerel zaman damgasi.
   // Kenar sensorleri panel VAR/YOK verir; kenara 28 cm olcumunu enkoder/harita verir.
@@ -159,7 +160,7 @@ void setup() {
     if(LPWM[i]!=NO_PIN) pwmOK=ledcAttach(LPWM[i],10000,10) && pwmOK;
   }
   allOff(); Wire.begin(21,22,100000); Wire.setTimeOut(10);
-  // BNO055(OPERATION_MODE_IMUPLUS), INA226, ESP-NOW init; enkoder eklenirse PCNT.
+  // BNO055(OPERATION_MODE_IMUPLUS), INA226, ESP-NOW init; enkoder pinleri secilince PCNT.
 }
 void loop() {
   static uint32_t last=0;
