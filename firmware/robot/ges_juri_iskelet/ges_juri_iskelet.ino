@@ -1,8 +1,9 @@
 /* ESP32-WROOM-32D, Arduino-ESP32 3.x sunum iskeleti.
    Donanim surucusu degildir: sensor/PCNT/ESP-NOW adaptoru tamamlanmadan
    readInputs() false doner, motor EN ve valf kapali kalir.
-   Pinler ORNEKTIR; ekip semasi ile eslestirilmeden robota yuklenmez.
-   E-Stop + harici watchdog motor barasini CPU'dan bagimsiz keser.
+   Pinler elektrik/ nihai raporundaki Blok 5 tablosundandir (karar #24).
+   E-Stop, K1/K2 roleleriyle motor barasini CPU'dan bagimsiz keser.
+   Bagimsiz harici watchdog ve palet enkoderi semada YOK: acik konu.
 */
 #include <Arduino.h>
 #include <Wire.h>
@@ -15,15 +16,19 @@ State state=BEKLEME;
 constexpr float V=0.08f, B=0.439f, R=0.50f, PULLEY_R=0.032f;
 constexpr float WMAX=V/R, APPROACH=0.28f; // 25-30 cm tetik bandi
 constexpr uint32_t CONTROL_MS=10, SENSOR_MAX_AGE=100;
-constexpr int RPWM[3]={25,27,13}, LPWM[3]={26,32,14};
-constexpr int ENABLE_ALL=4, VALVE=16, WD_HEARTBEAT=17;
-// I2C: SDA21/SCL22. Enkoder PCNT: A/B=34/35 ve 36/39 (harici pull-up).
-// On lazerler PC817 sonrasi GPIO18/19. E-Stop zincir geri bildirimi GPIO23.
-// MCP23017 kritik kenar/E-Stop yolunun yerine gecmez.
+constexpr int NO_PIN=-1; // fircada LPWM fiziksel olarak GND'de
+constexpr int RPWM[3]={25,32,27}, LPWM[3]={26,33,NO_PIN}; // sol, sag, firca
+constexpr int EN_TRACK=18, EN_BRUSH=19, VALVE=23, LED_RUN=16, LED_ERR=17;
+constexpr int START_PIN=13; // dahili pull-up, basinca 0
+// PC817 girisleri: 0 = guvenli, 1 = DUR. Harici 10k pull-up var.
+constexpr int REAR_EDGE=36, EDGE_L=34, EDGE_R=35, K1_OK=39;
+// I2C: SDA21/SCL22, 100 kHz. GPIO4 buzzer, GPIO14 yedek.
+// Raporun sinirlari: >27,0 V baslatma yok (26,8 V'ta izin), 22,8 V uyari,
+// 21,6 V gorev sonu, toplam akim 1 s boyunca >7 A ise dur.
 struct Inputs {
   uint32_t timestamp=0;
   bool start=false, reset=false, hardwareOK=false;
-  bool frontPanelLeft=false, frontPanelRight=false;
+  bool frontPanelLeft=false, frontPanelRight=false, rearPanel=false;
   bool imuOK=false, powerOK=false, pumpLinkOK=false, pumpReady=false;
   bool mapValid=false, sweptEnvelopeOK=false, dryRouteOK=false;
   bool climbAndAlignmentDone=false, firstArcDone=false, nextRowAligned=false;
@@ -35,10 +40,12 @@ struct Outputs { float left=0, right=0; bool brush=false, valve=false, enable=fa
 
 bool readInputs(Inputs& in) {
   // INTEGRASYON: BNO055 IMUPLUS -> goreli yaw/yawRate.
-  // PCNT -> her palet devir sayisi; Ntur cikis milinde x4 dahil sayim/devirdir.
+  // GPIO: hardwareOK=(K1_OK==0); frontPanelLeft/Right=(EDGE_L/R==0);
+  // rearPanel=(REAR_EDGE==0). Kablo koparsa 1 okunur ve robot durur.
+  // ACIK KONU: semada enkoder yok. Eklenirse PCNT -> her palet devir sayisi; Ntur cikis milinde x4 dahil sayim/devirdir.
   // s=2*pi*PULLEY_R*Nk/Ntur. INA226: Rshunt=0.075/50=0.0015 ohm.
   // ESP-NOW -> gecerli kimlik/sira numarali pompa ACK + yerel zaman damgasi.
-  // Lazerler panel VAR/YOK verir; kenara 28 cm olcumunu enkoder/harita verir.
+  // Kenar sensorleri panel VAR/YOK verir; kenara 28 cm olcumunu enkoder/harita verir.
   // timestamp ancak butun gerekli okumalar tutarli/guncelse yenilenir.
   (void)in; return false;
 }
@@ -52,11 +59,11 @@ bool planNextForwardTurn(Inputs& in) {
 void advanceState(const Inputs& in) {
   if(state==ACIL_DURUS) {
     if(in.reset && in.hardwareOK && in.imuOK && in.powerOK &&
-       in.frontPanelLeft && in.frontPanelRight) state=BEKLEME;
+       in.frontPanelLeft && in.frontPanelRight && in.rearPanel) state=BEKLEME;
     return; // reset motoru otomatik yeniden baslatmaz
   }
   if(!in.hardwareOK || !in.imuOK || !in.powerOK ||
-     !in.frontPanelLeft || !in.frontPanelRight ||
+     !in.frontPanelLeft || !in.frontPanelRight || !in.rearPanel ||
      (uint32_t)(millis()-in.timestamp)>SENSOR_MAX_AGE) {
     state=ACIL_DURUS; return;
   }
@@ -107,10 +114,10 @@ bool speedLoopsToDuty(float left,float right,int& dL,int& dR) {
   // Motor gerilimi/devir/PWM iliskisi kalibre edilmeden sabit PWM uydurulmaz.
   (void)left; (void)right; dL=0; dR=0; return false;
 }
-int brushSpeedDuty() { return 0; } // 120 rpm hedefi: Rev5 23.87 rpm motor icin ~5.03 aktarim dogrulanmadi
+int brushSpeedDuty() { return 0; } // 120 rpm hedefi: 100:1 motor (yukte 60 rpm) + 2:1 kasnak onerisi dogrulanmadi
 void allOff() {
-  digitalWrite(ENABLE_ALL,LOW); digitalWrite(VALVE,LOW);
-  for(int i=0;i<3;++i) { ledcWrite(RPWM[i],0); ledcWrite(LPWM[i],0); }
+  digitalWrite(EN_TRACK,LOW); digitalWrite(EN_BRUSH,LOW); digitalWrite(VALVE,LOW);
+  for(int i=0;i<3;++i) { ledcWrite(RPWM[i],0); if(LPWM[i]!=NO_PIN) ledcWrite(LPWM[i],0); }
 }
 bool applyOutputs(const Outputs& o) {
   if(!o.enable) { allOff(); return true; }
@@ -120,22 +127,24 @@ bool applyOutputs(const Outputs& o) {
   ledcWrite(RPWM[0],constrain(dL,0,1023)); ledcWrite(LPWM[0],0);
   ledcWrite(RPWM[1],constrain(dR,0,1023)); ledcWrite(LPWM[1],0);
   ledcWrite(RPWM[2],o.brush ? constrain(brushSpeedDuty(),0,1023) : 0);
-  ledcWrite(LPWM[2],0); digitalWrite(VALVE,o.valve ? HIGH:LOW);
-  digitalWrite(ENABLE_ALL,HIGH); return true;
+  digitalWrite(VALVE,o.valve ? HIGH:LOW);
+  digitalWrite(EN_BRUSH,o.brush ? HIGH:LOW);
+  digitalWrite(EN_TRACK,HIGH); return true;
 }
 bool pwmOK=false;
 void setup() {
   Serial.begin(115200);
-  pinMode(ENABLE_ALL,OUTPUT); pinMode(VALVE,OUTPUT); pinMode(WD_HEARTBEAT,OUTPUT);
-  digitalWrite(ENABLE_ALL,LOW); digitalWrite(VALVE,LOW); digitalWrite(WD_HEARTBEAT,LOW);
+  for(int p : {EN_TRACK,EN_BRUSH,VALVE,LED_RUN,LED_ERR}) { pinMode(p,OUTPUT); digitalWrite(p,LOW); }
+  pinMode(START_PIN,INPUT_PULLUP);
+  for(int p : {REAR_EDGE,EDGE_L,EDGE_R,K1_OK}) pinMode(p,INPUT);
   pwmOK=true;
   for(int i=0;i<3;++i) {
-    // LEDC: 20 kHz / 10 bit, Arduino-ESP32 3.x pin tabanli API.
-    pwmOK=ledcAttach(RPWM[i],20000,10) && pwmOK;
-    pwmOK=ledcAttach(LPWM[i],20000,10) && pwmOK;
+    // LEDC: 10 kHz / 10 bit (elektrik/ges_smoke_test.ino ile ayni), Arduino-ESP32 3.x pin tabanli API.
+    pwmOK=ledcAttach(RPWM[i],10000,10) && pwmOK;
+    if(LPWM[i]!=NO_PIN) pwmOK=ledcAttach(LPWM[i],10000,10) && pwmOK;
   }
-  allOff(); Wire.begin(21,22); Wire.setTimeOut(10);
-  // PCNT, BNO055(OPERATION_MODE_IMUPLUS), INA226, MCP23017, ESP-NOW init.
+  allOff(); Wire.begin(21,22,100000); Wire.setTimeOut(10);
+  // BNO055(OPERATION_MODE_IMUPLUS), INA226, ESP-NOW init; enkoder eklenirse PCNT.
 }
 void loop() {
   static uint32_t last=0;
@@ -149,7 +158,7 @@ void loop() {
     in.sweptEnvelopeOK=planNextForwardTurn(in);
   advanceState(in);
   if(!applyOutputs(makeOutputs(in))) { state=ACIL_DURUS; allOff(); return; }
-  // Harici watchdog'a yalniz saglikli tam kontrol cevriminden sonra nabiz.
-  if(state!=ACIL_DURUS) digitalWrite(WD_HEARTBEAT,!digitalRead(WD_HEARTBEAT));
+  // Kart ici watchdog (esp_task_wdt) eklenince yalniz saglikli cevrim sonunda beslenir.
+  digitalWrite(LED_RUN,state!=ACIL_DURUS ? HIGH:LOW);
   // ESP-NOW / telemetri: bloklamayan kuyruk, kontrol yolunda delay() yok.
 }

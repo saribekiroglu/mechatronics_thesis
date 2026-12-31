@@ -28,5 +28,5 @@ python -m http.server 8000      # sonra tarayıcıda http://localhost:8000
 > `firebase-config.js` içindeki değerler gizli değildir (web uygulamaları için normaldir); güvenliği `database.rules.json` sağlar. Şifreleri repoya yazmayın.
 
 ## Ekranlar
-Ana (durum, batarya, damacana suyu, bugün, temizlik kalitesi) · Geçmiş (7 günlük grafik, görevler) · Bakım (parça sayaçları, "Değiştirildi") · Uyarılar.
+Ana (durum, batarya, damacana suyu, bugün, temizlik kalitesi) · Geçmiş (7 günlük grafik, görevler) · İstasyon (şarj gerilimi, akımı, eğrisi, güvenlik sırası) · Bakım (parça sayaçları, "Değiştirildi") · Uyarılar.
 Uzaktan komut (`komut/`) v3'te eklenecek; acil durdurma her zaman donanımda kalır.

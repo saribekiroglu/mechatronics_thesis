@@ -24,3 +24,4 @@ Güç dağıtımı, batarya/BMS, motor sürücüleri, E-stop zinciri, kablaj şe
 
 \- \*\*CAD Kutuları \& Kablo Çıkışı:\*\* Pano \*\*`250×200×110 mm`\*\* (tercihen \*\*`150 mm`\*\*) IP65 ABS + yalnızca yan duvar PG rakorları; akü kutusu \*\*`190×150×120 mm`\*\*; pano dışı motor kabloları TTR `2×1,5 mm²`.
 
+- `datasheet/`: Rev5 parçalarının veri sayfaları ve indirme listesi

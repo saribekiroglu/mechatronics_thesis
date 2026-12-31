@@ -72,6 +72,57 @@
       <div id="gorevListe"></div>
     </section>
 
+    <!-- İSTASYON -->
+    <section id="istasyon" class="sayfa">
+      <div class="kart durum">
+        <div class="etiket">İstasyon durumu</div>
+        <div id="istDurum" class="durumYazi">Veri bekleniyor</div>
+        <div id="istAlt" class="muted">İstasyon kartından henüz kayıt gelmedi</div>
+      </div>
+
+      <div class="grid2">
+        <div class="kart">
+          <div class="etiket">Şarj gerilimi</div>
+          <div class="buyuk"><span id="istV">—</span><small>V</small></div>
+          <div class="muted" id="istVAlt">Üst sınır 30,0 V</div>
+        </div>
+        <div class="kart">
+          <div class="etiket">Şarj akımı</div>
+          <div class="buyuk"><span id="istA">—</span><small>A</small></div>
+          <div class="muted" id="istAAlt">Üst sınır 2,1 A</div>
+        </div>
+      </div>
+
+      <div class="kart">
+        <div class="satir"><div class="etiket">Akü doluluğu</div><b id="istYuzde">—</b></div>
+        <div class="bar"><i id="istBar"></i></div>
+        <div class="grid3">
+          <div><div class="orta" id="istSure">—</div><div class="muted">şarj süresi</div></div>
+          <div><div class="orta" id="istAh">—</div><div class="muted">verilen</div></div>
+          <div><div class="orta" id="istKalan">—</div><div class="muted">kalan (tahmin)</div></div>
+        </div>
+      </div>
+
+      <div class="kart">
+        <div class="etiket">Şarj eğrisi</div>
+        <div class="muted"><span class="cizgiV">Gerilim (V)</span> · <span class="cizgiA">Akım (A)</span></div>
+        <div id="istGrafik"></div>
+      </div>
+
+      <div class="kart">
+        <div class="etiket">Güvenlik sırası</div>
+        <ul id="istAdim" class="adim"></ul>
+      </div>
+
+      <div class="kart">
+        <div class="etiket">Kart ve bağlantılar</div>
+        <div class="satir"><span>Kutu sıcaklığı</span><b id="istKutu">—</b></div>
+        <div class="satir"><span>Robot sinyali</span><b id="istRobot">—</b></div>
+        <div class="satir"><span>Depo sinyali</span><b id="istDepo">—</b></div>
+      </div>
+      <p id="istDemo" class="muted kucuk" hidden>Örnek veri: şarj döngüsü hızlandırıldı, 1 saniye yaklaşık 5 dakika.</p>
+    </section>
+
     <!-- BAKIM -->
     <section id="bakim" class="sayfa">
       <div id="bakimListe"></div>
@@ -87,6 +138,7 @@
   <nav class="alt">
     <button data-s="ana" class="aktif">Ana</button>
     <button data-s="gecmis">Geçmiş</button>
+    <button data-s="istasyon">İstasyon</button>
     <button data-s="bakim">Bakım</button>
     <button data-s="uyarilar">Uyarılar<span id="uyariSayi" class="rozet" hidden></span></button>
   </nav>

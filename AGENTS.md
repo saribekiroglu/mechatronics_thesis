@@ -35,19 +35,19 @@ Güncel tasarım: **Rev5 (22.12.2026)**. Başlangıç noktasıdır, ekip üyeler
 | Boyut / kütle | 600 (boy) × 480 (en) × 190 mm. 12,14 kg **ara toplam** (cıvata, köşebent, kablo, kapak hariç; tartılmadı), hesap üst sınırı 13 kg. ≤ 10 kg hedefi sonraki LiFePO4'lü sürüm içindir |
 | Şasi | 20×20 sigma profil + Al 5754 levha, 2,78 kg |
 | Panel eğimi | 15° nominal, 20° tasarım üst sınırı |
-| Yürüyüş | 2 × HTD 5M palet (1000-5M kayış), 40 diş kasnak, eksen 400 mm, 0,08 m/s; 24 V, 23,87 rpm sonsuz vidalı motor, enkoderli (model seçilmedi) |
+| Yürüyüş | 2 × HTD 5M palet (1000-5M kayış), 40 diş kasnak, eksen 400 mm, hedef 0,08 m/s. Motor: 24 V 5840-31ZY 200:1, yükte 30 rpm (elektrik raporu; ≈0,10 m/s eder, hız PWM ile düşürülür). **Enkoder şemada ve pin tablosunda yok, açık konu** |
 | Hareket | Kuru tırmanma, sonra yatay satırlarda ıslak temizlik; yalnız ileri, R = 0,50 m yay dönüş |
-| Temizlik | Önde yaylı tek rulo fırça, Ø90 × 450 mm; 120 rpm hedef (23,87 rpm motorla ≈5 kat hız artırma gerekir, aktarma seçilmedi) |
-| Su | Pompa robotta **değil**, depo (prototipte 19 L damacana) yanında. Robotta yalnız 24 V NC selenoid vana + nozul çubuğu. Nozul tipi, debi ve basınç Rev5'te belirlenmedi (önceki: 4 yassı fan, 0,3–0,6 L/m²) |
-| Enerji | Prototipte 2 × 12 V 7 Ah seri kuru akü (24 V, 168 Wh); ≈2,30 saat (hesap: 40 W ve %55 kullanım kabulü) |
-| Beyin | ESP32-WROOM-32D, 3 × BTS7960B; bağımsız harici watchdog (parça seçilmedi) + donanım E-stop |
-| Sensörler | Önde aşağı bakan 2 Keyence lazer (PC817 izolasyonlu), palet ucundan 110 mm ileride; BNO055 (manyetometresiz), 2 enkoder, INA226 + 50 A/75 mV şönt, MCP23017. Rev5'te değeri olmayan önceki seçimler: 4 × VL53L0X, DS18B20, limit switch, kir tespiti için CZ-V21A + CZ-H35S/H32 |
-| Kamera | **Yok.** Kir tespiti sensörle |
+| Temizlik | Önde yaylı tek rulo fırça, Ø90 × 450 mm; 120 rpm hedef. Elektrik raporundaki öneri: 5840-31ZY 100:1 (yükte 60 rpm) + CAD'deki 40/20 kasnak (2:1) |
+| Su | Pompa robotta **değil**, depo (prototipte 19 L damacana) yanında. Robotta yalnız 24 V NC selenoid vana + nozul çubuğu. Nozul, debi ve basınç için taslak: `istasyon/hidrolik_pano/` (4 yassı fan, hedef 0,50 L/dk; denenmedi) |
+| Enerji | Prototipte 2 × 12 V 7 Ah seri kuru akü (24 V, 168 Wh); ≈2,30 saat (hesap: 40 W ve %55 kullanım kabulü). Elektrik raporu, üç motor sürekli nominal akımdayken ≈1 saat verir; gerçek akım INA226 ile ölçülecek |
+| Beyin | ESP32-WROOM-32D, 3 × BTS7960B (VCC 3,3 V), valf için D4184; donanım E-stop: K1 + K2 rölesi, Start ile mühürleme. Pin tablosu: `elektrik/` raporu Blok 5. Bağımsız harici watchdog (#22) şemada yok; yalnız ESP32'nin kendi watchdog'u var |
+| Sensörler | Önde 2 × IP67 makaralı limit switch, arkada 1 × Keyence LR-ZB250AN (PC817 izolasyonlu, 0 = güvenli, 1 = DUR; #25, **karar aşamasında**); BNO055 (manyetometresiz), INA226 + 50 A/75 mV şönt. MCP23017 çıkarıldı (#24); LV-N12N/LV-S41 ve CZ kir sensörleri #25 ile çıkarılıyor |
+| Kamera | **Yok.** Kir tespiti sensörleri (CZ) de elektrik şemasında yok (#25) |
 | Haberleşme | Robot ↔ depo/istasyon ESP-NOW, 1 Hz yaşam sinyali, 3 s kayıpta pompa kapanır. Güvenlik işlevleri kablolu |
 | Mobil uygulama | PWA (`uygulama/`), Firebase Realtime Database; istasyon ESP32 telefon hotspot'u üzerinden veri yazar. Veri yapısı: `docs/telemetri.md` |
-| Şarj | **Açık.** Önceki 14,6 V CC/CV LiFePO4 istasyonu 24 V kuru aküye uygun değil; Rev5'te şarj çözümü yok. Kontaklı istasyon fikri (IR işaret + V kılavuz + yaylı kontak, #12) duruyor |
+| Şarj | Elektrik raporuna göre akü XT60'tan sökülüp 24 V kurşun-asit şarj cihazıyla (28,8–29 V, en çok 1,75 A) şarj edilir. Kontaklı istasyon fikri (#12) şemada yok, **açık konu** |
 | Konum | Yapılandırılmış harita (sıra boyu/modül sayısı), enkoder + IMU, kenarda ve istasyonda sıfırlama |
-| Dosyalar | `mekanik/hesaplar/rev5/`, `firmware/robot/` (iskelet), `firmware/simulasyon/webots_rev5/` |
+| Dosyalar | `elektrik/` (KiCad şema, nihai rapor, test kodu), `mekanik/cad/rev5/` (SolidWorks, teknik resim), `docs/raporlar/Sasi_Tasarim_Raporu_Rev5.docx`, `docs/raporlar/R4_Tasarim_Raporu.docx` (taslak, teslim edilmedi), `mekanik/hesaplar/rev5/`, `firmware/robot/` (iskelet), `firmware/simulasyon/webots_rev5/` |
 
 ## Ekip ve sorumluluk alanları
 
@@ -100,9 +100,11 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 - Sürtünme ölçülmedi. 12,14 kg ve 15° için gereken μ = 0,432; ıslak cam senaryosu μ = 0,40 bunun altında → rampa testi gerekli.
 - Tam rota yalnız kinematik benzetimde tamamlanıyor. İki fizikli rota denemesi `ACIL_DURUS` ile bitiyor, konum hatası ≈1,36 m.
 - Robot yazılımı iskelettir: çıkışlar kapalı, donanımda denenmedi. `APPROACH = 0,28 m`, R = 0,50 m dönüş için kısa (en az 0,464 m).
-- 24 V motorun modeli, fırça aktarması ve yayı seçilmedi; hesaplanan sürüş seçim torku ≈17,4 kgf·cm (SF = 2).
+- Şemada palet enkoderi yok ama konum ve hız kontrolü enkodere dayanıyor.
+- Geri manevra ve yerinde dönüş #23'te yasak; #25 ve yeni benzetimler kullanıyor. Ekip kararı bekliyor.
+- Fırça yayı seçilmedi; hesaplanan sürüş seçim torku ≈17,4 kgf·cm (SF = 2).
 - Üst kapak ve sıçrama perdesi tasarımda yok; ıslak fırça panonun önünde.
 - Hortum çekme yükü yönetilmezse motor yetersiz kalıyor.
 - BNO055 üreticide "yeni tasarımlarda önerilmez" durumunda.
 - ZEMZEM pompa değerleri doğrulanmadı; BOM'da "TAHMİNİ" fiyatlar var.
-- Keyence sensörlerin kütle/güç etkisi (≈0,6–0,7 kg, ≈5–6 W) henüz hesaplara girmedi.
+- Elektrik panosu (250×200×110–150 mm) ve akü kutusu (190×150×120 mm) CAD'deki yer tutuculardan büyük; sığma kontrolü yapılmadı.

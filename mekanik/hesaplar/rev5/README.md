@@ -2,7 +2,7 @@
 
 **Güncel tasarımın (Rev5, 22.12.2026) hesapları.** `hesaplar_rev3.py` ve `hesaplar_rev4.py` eski tasarıma aittir, geçmiş için durur. Rev3'teki hidrolik ve rüzgâr hesaplarının Rev5 karşılığı yoktur. Dosya adındaki "kilitli", hesap girdilerinin sabitlendiği anlamına gelir.
 
-Kaynak: Şasi Tasarım Raporu Rev5, 22.12.2026 (bu repoda yok) ve BBA'nın hesap kabulleri. Girdiler `kilitli_sabitler.json` içindedir; Script 1 ve 2 bu dosyayı okur.
+Kaynak: Şasi Tasarım Raporu Rev5, 22.12.2026 ([`docs/raporlar/Sasi_Tasarim_Raporu_Rev5.docx`](../../../docs/raporlar/Sasi_Tasarim_Raporu_Rev5.docx)) ve BBA'nın hesap kabulleri. Girdiler `kilitli_sabitler.json` içindedir; Script 1 ve 2 bu dosyayı okur.
 
 | Dosya | İçerik |
 |---|---|
@@ -30,6 +30,7 @@ Grafik ve CSV çıktıları `sonuclar/` altına yazılır, git'e girmez.
 
 ## Sınırlar
 
+- Motor devri 23,87 rpm kabul edildi. Elektrik raporu (27.12.2026) 200:1, yükte 30 rpm motor öneriyor; nominal torku 3,1 N·m, buradaki 1,709 N·m seçim torkunun üstünde. Hız hesapta 0,08 m/s kaldı.
 - Bunlar hesaptır, ölçüm değildir. Robot tartılmadı; 12,14 kg toplamında cıvata, köşebent, kablo ve kapak yok.
 - r = 32 mm ve v = 0,08 m/s rapordan geri hesap, B = 439 mm plaka zincirinden türetme, L = 400 mm temas boyu kabulüdür.
 - Sürtünme ölçülmedi. Islak cam senaryosundaki μ = 0,40, 15° tırmanış için gereken 0,432'nin altındadır.
