@@ -63,6 +63,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 - Yükseklik sınırı kaldırıldı (#27).
 - Geri gitme ve yerinde dönüş serbest bırakıldı (#28). #26–#28 [PR 4](https://github.com/saribekiroglu/mechatronics_thesis/pull/4) ile işlendi.
 - Motorların dahili enkoderli alınacağı netleşti, ayrı palet enkoderine gerek kalmadı (#29).
+- İş paylaşımı değişti: mekanik YSY'den YTS'ye geçti. Nedeni ve YSY'nin yeni alanı kayıtlı değil.
 - Malzeme listesinde MET'in raporundaki satın alma listesinin esas alınmasına, eski Excel listesinin yeni liste bitince silinmesine karar verildi.
 
 ## Vazgeçtiklerimiz

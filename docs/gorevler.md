@@ -17,13 +17,13 @@ H1 = 21.09.2026 (MKT403 güz). B = MKT402 bahar haftaları. Durum: ⬜ yapılaca
 | 2.d | Risk deneyleri: ıslak cam eğim, rampa torku, pompa–vana, ESP-NOW menzili, sensör cam testi | Tüm ekip | H7–H10 (02.11–29.11.2026) | ⬜ |
 | 2.e | Kavramsal tasarım raporu (R4) | MET, tüm ekip | H11–H12 (30.11–13.12.2026) | ⬜ |
 | **3** | **DETAYLI TASARIM** | | | |
-| 3.a | Mekanik CAD: şasi, palet, fırça taşıyıcı; FEM panel yükü | YSY | H9–H14 (16.11–27.12.2026) | ⬜ |
+| 3.a | Mekanik CAD: şasi, palet, fırça taşıyıcı; FEM panel yükü | YTS (önceki: YSY) | H9–H14 (16.11–27.12.2026) | ⬜ |
 | 3.b | Elektrik: güç dağıtımı, batarya/BMS, sürücüler, E-stop, kablaj şeması | MET | H9–H13 (16.11–20.12.2026) | ⬜ |
 | 3.c | Gömülü yazılım mimarisi: durum makinesi, sensör sürücüleri, ESP-NOW, watchdog | BBA | H9–H14 (16.11–27.12.2026) | ⬜ |
 | 3.d | Su–pompa–hortum hattı | YTS | H9–H14 (16.11–27.12.2026) | ⬜ |
 | 3.e | BOM v3 ve sipariş listesi | MET, YTS | H13–H14 (14.12–27.12.2026) | ⬜ |
 | **4** | **İMALAT VE TEST (MKT402)** | | | |
-| 4.a | Parça temini, mekanik imalat ve montaj | YSY, YTS | B1–B4 | ⬜ |
+| 4.a | Parça temini, mekanik imalat ve montaj | YTS, YSY | B1–B4 | ⬜ |
 | 4.b | Elektrik/elektronik montajı ve tezgâh testleri | MET, BBA | B2–B5 | ⬜ |
 | 4.c | Su sistemi imalatı | YTS, MET | B3–B6 | ⬜ |
 | 4.d | Yazılım entegrasyonu: önce güvenlik (E-stop, watchdog, kenar), sonra otonomi | BBA, MET | B3–B9 | ⬜ |

@@ -2,7 +2,7 @@
 
 Güneş enerjisi santrali panellerini su ve rulo fırça ile temizleyen, otonom paletli robot. Güncel tasarım Rev5'tir (22.12.2026): 600 × 480 × 190 mm (yükseklik sınırı yok), 12,14 kg ara toplam (tartılmadı).
 
-**Ekip:** Muhammed Emir Tokaç (proje yöneticisi, elektrik) · Yusuf Serdar Yalçıner (mekanik) · Barış Berker Arslan (gömülü yazılım) · Yusuf Taha Sarıbekiroğlu (su–pompa, mobil uygulama, esnek destek)
+**Ekip:** Muhammed Emir Tokaç (proje yöneticisi, elektrik) · Yusuf Serdar Yalçıner · Barış Berker Arslan (gömülü yazılım) · Yusuf Taha Sarıbekiroğlu (mekanik, su–pompa, mobil uygulama)
 
 ## Nereden başlamalı?
 

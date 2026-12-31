@@ -56,9 +56,9 @@ Sorumluluk alanı "kim bu konuyu en iyi biliyor / kime haber verilmeli" demektir
 | Kısaltma | Kişi | Alan | Sahip olduğu klasörler |
 |---|---|---|---|
 | MET | Muhammed Emir Tokaç | **Proje yöneticisi**, elektrik | `docs/`, `elektrik/` |
-| YSY | Yusuf Serdar Yalçıner | Mekanik | `mekanik/` |
+| YSY | Yusuf Serdar Yalçıner | Mekanik YTS'ye geçti (31.12.2026), yeni alanı henüz yazılmadı | – |
 | BBA | Barış Berker Arslan | Gömülü yazılım | `firmware/` |
-| YTS | Yusuf Taha Sarıbekiroğlu | Su–pompa, mobil uygulama; esnek (flex) destek | `istasyon/`, `uygulama/`, `bom/`, `literatur/` |
+| YTS | Yusuf Taha Sarıbekiroğlu | **Mekanik**, su–pompa, mobil uygulama | `mekanik/`, `istasyon/`, `uygulama/`, `bom/`, `literatur/` |
 
 `testler/` ortak alandır.
 
