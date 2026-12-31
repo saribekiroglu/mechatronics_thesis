@@ -37,6 +37,7 @@ Tasarım kararları burada tutulur. Kayıt bir izin süreci değildir; herkes ka
 | 31 | 31.12.2026 | Robotun ağırlık üst sınırı 13 kg'dan 17 kg'a çıkarıldı | Ayrıntılı çizim 13,8 kg çıktı (#30) ve kablo, hortum, yay, kapak daha eklenecek | YTS | Geçerli – motor seçim torku (SF = 2) 15°'de 23,1, 20°'de 28,3 kgf·cm olur; elektrik raporundaki en az 2,12 N·m (≈21,6 kgf·cm) şartı düşük kalır (MET). Hesap: `mekanik/hesaplar/rev5/README.md`. Webots tırmanma denemeleri 13 kg'a kadardır |
 | 32 | 31.12.2026 | Eski tasarımlara (Rev3, Rev4) ait hesap, model, şekil ve raporlar `arsiv/` klasörüne taşındı; güncel olan yalnız Rev5 | Eski ve yeni sayılar karışmasın | YTS | Geçerli – hiçbir dosya silinmedi, liste `arsiv/README.md`'de |
 | 33 | 31.12.2026 | Arka lazer braketi 40 mm uzatıldı, fırça ile pano arasına 1,5 mm sac sıçrama perdesi eklendi | Lens paletin ucundan ≈20 mm gerideydi, palet görüşe girebilirdi; ıslak fırça panonun önünde | Claude önerdi, YTS'ye bildirildi | Öneri – YTS isterse geri alınır. Lens artık paletin ucundan ≈60 mm geride, sensör gövdeden ≈58 mm taşar. Çizimdeki kütle 13,9 kg. SolidWorks'e işlenmedi |
+| 34 | 31.12.2026 | Ön sensör braketinin (R5-11, K01) flanşı alttan üste alındı, basılan switch tutucu (K02) 17 mm yerine 36 mm yüksek | Çizimdeki hâliyle bükülemiyordu: ön bar cıvata deliği bükümün içinde kalıyordu | Claude önerdi, YTS'ye bildirildi | Öneri – SolidWorks'e işlenmedi. Tutucunun sağlamlığı hesaplanmadı |
 
 ## Rev5'e göre güncellenecek yerler
 
