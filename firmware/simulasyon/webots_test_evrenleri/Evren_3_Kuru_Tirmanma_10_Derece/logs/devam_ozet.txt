@@ -1,0 +1,12 @@
+Evren: EVREN 3: KURU TIRMANMA
+Egim: 10 derece
+Son durum: GOREV_BITTI (UST_KENAR)
+Sure: 61.2 s
+Sira: 1
+Kapsama: 0.00 %
+Gercek son konum: u=2.048 v=0.000 m
+Beynin yukseklik hatasi: 0.005 m
+En buyuk motor torku: 0.73 Nm (Rev5 tasarim: 1.71)
+Enerji (guc butcesinden): 0.8 Wh (kullanilabilir 92.4)
+Su acikken kuru tirmanma: 0.00 s
+Palet kosesi camdan en cok disari: 0.000 m

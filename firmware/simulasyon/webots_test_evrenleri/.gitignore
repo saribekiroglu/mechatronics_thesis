@@ -1,0 +1,5 @@
+*.wbproj
+*/logs/*
+!*/logs/referans_ozet.txt
+!*/logs/devam_ozet.txt
+!*/logs/karsilastirma_15_ozet.txt

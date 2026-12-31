@@ -1,0 +1,3 @@
+# Toplu islem dosyalari Windows satir sonu ister.
+*.bat text eol=crlf
+*.exe binary
