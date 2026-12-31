@@ -1,6 +1,6 @@
 # Rev5 hesapları (MATLAB)
 
-**Güncel tasarımın (Rev5, 22.12.2026) hesapları.** `hesaplar_rev3.py` ve `hesaplar_rev4.py` eski tasarıma aittir, geçmiş için durur. Rev3'teki hidrolik ve rüzgâr hesaplarının Rev5 karşılığı yoktur. Dosya adındaki "kilitli", hesap girdilerinin sabitlendiği anlamına gelir.
+**Güncel tasarımın (Rev5, 22.12.2026) hesapları.** Eski hesaplar (`hesaplar_rev3.py`, `hesaplar_rev4.py`) `arsiv/mekanik/hesaplar/` içindedir. Rev3'teki hidrolik ve rüzgâr hesaplarının Rev5 karşılığı yoktur. Dosya adındaki "kilitli", hesap girdilerinin sabitlendiği anlamına gelir.
 
 Kaynak: Şasi Tasarım Raporu Rev5, 22.12.2026 ([`docs/raporlar/Sasi_Tasarim_Raporu_Rev5.docx`](../../../docs/raporlar/Sasi_Tasarim_Raporu_Rev5.docx)) ve BBA'nın hesap kabulleri. Girdiler `kilitli_sabitler.json` içindedir; Script 1 ve 2 bu dosyayı okur.
 

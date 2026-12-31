@@ -41,7 +41,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 
 - **10.11:** Ölçü 500 × 600 mm oldu (#20). Ölçünün neden değiştiği kayıtlı değil.
 - Seçili 12 V motorun üretici tablosunun çelişkili olduğu görüldü: sürekli tork 16 değil ≈5 kgf·cm (#2). Yerine düşünülen 5840-555 tipi motorun Türkiye'de stoğu bulunamadı.
-- **11.11:** İlk şasi modeli eklendi (`mekanik/cad/sasi_rev4.py`).
+- **11.11:** İlk şasi modeli eklendi (`arsiv/mekanik/cad/sasi_rev4.py`).
 
 ### 21–25 Aralık 2026: Rev5
 
@@ -65,8 +65,9 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 - Motorların dahili enkoderli alınacağı netleşti, ayrı palet enkoderine gerek kalmadı (#29).
 - İş paylaşımı değişti: mekanik YSY'den YTS'ye geçti. Nedeni ve YSY'nin yeni alanı kayıtlı değil.
 - Malzeme listesinde MET'in raporundaki satın alma listesinin esas alınmasına, eski Excel listesinin yeni liste bitince silinmesine karar verildi.
-- Yeni malzeme listesi (`bom/GES_Robotu_BOM_v3_Rev5.xlsx`) ve cıvatasına kadar 3B çizim hazırlandı, eski Excel silindi (#30). Çizimde akü kutusunun Rev5 tepsisine sığmadığı, kütlenin 13,8 kg'a çıktığı ve arka lazerin palete 28 mm kaldığı görüldü.
+- Yeni malzeme listesi (`bom/GES_Robotu_BOM_v3_Rev5.xlsx`) ve cıvatasına kadar 3B çizim hazırlandı, eski Excel silindi (#30). Çizimde akü kutusunun Rev5 tepsisine sığmadığı, kütlenin 13,8 kg'a çıktığı ve arka lazerin palete çok yakın olduğu görüldü (çizimdeki lens merkezi paletin ucundan ≈20 mm geride).
 - Ağırlık üst sınırı 13 kg'dan 17 kg'a çıkarıldı (#31). 17 kg'da motorun seçim torku 15°'de ≈23,1, 20°'de ≈28,3 kgf·cm oluyor.
+- Rev3 ve Rev4'e ait hesap, model ve raporlar `arsiv/` klasörüne taşındı (#32). 3B çizim elektrik şemasıyla karşılaştırıldı: 83 parça ve 18 sinyal uyuşuyor, enkoder bağlantısı iki tarafta da eksik.
 
 ## Vazgeçtiklerimiz
 

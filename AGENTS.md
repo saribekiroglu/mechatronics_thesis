@@ -69,7 +69,7 @@ Sorumluluk alanı "kim bu konuyu en iyi biliyor / kime haber verilmeli" demektir
 3. **İkili dosyalar birleştirilemez** (`.docx`, `.xlsx`, `.SLDPRT`, `.SLDASM`, `.SLDDRW`, `.pdf`). Düzenlemeden önce kilitle: `git lfs lock <dosya>`, bitince `git lfs unlock <dosya>`. Kilitli dosyayı düzenleme.
 4. **Tasarım kararı değişiyorsa** `docs/karar_kaydi.md`'ye bir satır ekle (tarih, karar, gerekçe, kim). Bu bir izin süreci değil, ekibin neyin neden değiştiğini görmesi içindir. Eski kararı silme, "geçersiz" diye işaretle. Bir şey değişti veya bir şeyden vazgeçildiyse `docs/proje_gecmisi.md`'yi de güncelle.
 5. **`STATUS.md`** isteğe bağlı bir pano; kullanıcı isterse güncellenir.
-6. **Sayı uydurma.** Hesaplar `mekanik/hesaplar/rev5/` ile tutarlı olmalı (`hesaplar_rev3.py` ve `hesaplar_rev4.py` eski tasarıma aittir; güncel malzeme listesi `bom/GES_Robotu_BOM_v3_Rev5.xlsx`). Literatürden bir bilgi kullanıyorsan `literatur/GES_Robotu_Literatur_Taramasi.xlsx`'teki kayda dayan; kaynağı olmayan rakam yazma.
+6. **Sayı uydurma.** Hesaplar `mekanik/hesaplar/rev5/` ile tutarlı olmalı (`arsiv/` içindeki her şey eski tasarıma aittir; güncel malzeme listesi `bom/GES_Robotu_BOM_v3_Rev5.xlsx`). Literatürden bir bilgi kullanıyorsan `literatur/GES_Robotu_Literatur_Taramasi.xlsx`'teki kayda dayan; kaynağı olmayan rakam yazma.
 7. **Şifre, API anahtarı, Wi-Fi bilgisi commit etme.** Bunlar `secrets.h` / `.env` içinde tutulur (git'e girmez); örnek için `firmware/secrets.example.h`.
 8. **Büyük dosyalar:** 50 MB üstü (videolar, ham test kayıtları) repoya girmez; Drive'a koy, linkini ilgili klasöre `LINKLER.md` olarak ekle.
 9. **Dil:** Raporlar ve dokümantasyon Türkçe; kod içi değişken adları İngilizce, yorumlar Türkçe veya İngilizce olabilir.
@@ -78,7 +78,7 @@ Sorumluluk alanı "kim bu konuyu en iyi biliyor / kime haber verilmeli" demektir
 ## Klasör düzeni
 
 ```
-docs/        raporlar (R1–R4, final), karar kaydı, görev listesi, Gantt
+docs/        raporlar (Rev5, R4, final), karar kaydı, görev listesi, Gantt
 mekanik/     CAD (SolidWorks), teknik resim, hesaplar
 elektrik/    şemalar, güç bütçesi, kablaj
 firmware/    robot/, depo/ – ESP32 kodları
@@ -86,6 +86,7 @@ uygulama/    mobil uygulama (PWA) + Firebase ayarları
 istasyon/    su–pompa sistemi tasarımı (klasör adı eskiden kaldı, şarj istasyonu yok)
 bom/         malzeme listesi, sipariş takibi
 literatur/   literatür matrisi, makale PDF'leri (makaleler/), TÜRKPATENT, rakip analizi
+arsiv/       eski tasarımların (Rev3, Rev4) dosyaları; güncel işte kullanılmaz
 testler/     deney planları ve sonuçları (her deney ayrı klasör: YYYY-AA-GG_konu/)
 scripts/     yardımcı scriptler (örn. Issue oluşturma)
 ```

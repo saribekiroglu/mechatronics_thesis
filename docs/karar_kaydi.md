@@ -35,6 +35,7 @@ Tasarım kararları burada tutulur. Kayıt bir izin süreci değildir; herkes ka
 | 29 | 31.12.2026 | Motorlar dahili enkoderli alınacak, ayrı palet enkoderi eklenmeyecek | Hız ve konum kontrolü enkodere dayanıyor (#10); enkoderli motor bunu karşılar | MET | Geçerli – enkoder bağlantısı şemada yok (açık not 1). Alınacak motorun enkoderli olduğunu MET sorup doğruladı |
 | 30 | 31.12.2026 | Güncel malzeme listesi `bom/GES_Robotu_BOM_v3_Rev5.xlsx`; eski `GES_Robotu_BOM_v2.xlsx` silindi | Liste MET'in alım listesine ve Rev5 çizimine dayanıyor; v2 Rev3 parçalarını anlatıyordu | YTS | Geçerli – listede ÖNERİ yazan parçalar (genişletilmiş akü tepsisi, avara ve kol rulmanları, vana braketi, sensör braketleri) henüz karar değildir |
 | 31 | 31.12.2026 | Robotun ağırlık üst sınırı 13 kg'dan 17 kg'a çıkarıldı | Ayrıntılı çizim 13,8 kg çıktı (#30) ve kablo, hortum, yay, kapak daha eklenecek | YTS | Geçerli – motor seçim torku (SF = 2) 15°'de 23,1, 20°'de 28,3 kgf·cm olur; elektrik raporundaki en az 2,12 N·m (≈21,6 kgf·cm) şartı düşük kalır (MET). Hesap: `mekanik/hesaplar/rev5/README.md`. Webots tırmanma denemeleri 13 kg'a kadardır |
+| 32 | 31.12.2026 | Eski tasarımlara (Rev3, Rev4) ait hesap, model, şekil ve raporlar `arsiv/` klasörüne taşındı; güncel olan yalnız Rev5 | Eski ve yeni sayılar karışmasın | YTS | Geçerli – hiçbir dosya silinmedi, liste `arsiv/README.md`'de |
 
 ## Rev5'e göre güncellenecek yerler
 
@@ -42,8 +43,8 @@ Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; R
 
 | Yer | Alan | Şu an | Rev5 |
 |---|---|---|---|
-| Fırça motoru: `mekanik/cad/rev5/` | YTS | CAD'deki 40/20 kasnak 23,87 rpm motorla ≈48 rpm verir | Elektrik raporundaki 100:1 motorla (yükte 60 rpm) aynı kasnak 120 rpm verir. Yay, üst kapak ve sıçrama perdesi çizilmedi. `mekanik/cad/sasi_rev4*` eski tasarımdır |
-| `mekanik/hesaplar/hesaplar_rev3.py`, `hesaplar_rev4.py`, `fig_*.png` | YTS | 20°, 0,15 m/s, 12 V motor, LiFePO4, 8,6–9,3 kg (Rev4) | `mekanik/hesaplar/rev5/`: 15°, 0,08 m/s, 12,14 kg. Hidrolik için taslak `istasyon/hidrolik_pano/`; rüzgâr hesabı Rev5'te yok |
+| Fırça motoru: `mekanik/cad/rev5/` | YTS | CAD'deki 40/20 kasnak 23,87 rpm motorla ≈48 rpm verir | Elektrik raporundaki 100:1 motorla (yükte 60 rpm) aynı kasnak 120 rpm verir. Yay, üst kapak ve sıçrama perdesi çizilmedi. `arsiv/mekanik/cad/sasi_rev4*` eski tasarımdır |
+| `arsiv/mekanik/`: `hesaplar_rev3.py`, `hesaplar_rev4.py`, `fig_*.png` | YTS | 20°, 0,15 m/s, 12 V motor, LiFePO4, 8,6–9,3 kg (Rev4) | `mekanik/hesaplar/rev5/`: 15°, 0,08 m/s, 12,14 kg. Hidrolik için taslak `istasyon/hidrolik_pano/`; rüzgâr hesabı Rev5'te yok |
 | Pano ve akü kutusu: `mekanik/cad/rev5/` | YTS, MET | Pano yer tutucusu 240×190×90 mm, akü çıplak 151 mm | Pano 250×200×110 mm (tercihen 150), akü kutusu 190×150×120 mm (#24). 110 mm'lik pano aynı yerde robotu 190 mm'nin biraz üstüne çıkarır; yükseklik sınırı olmadığı için sorun değil (#27), CAD ve ağırlık merkezi güncellenmeli |
 | Kenar algılama | MET, BBA, YTS | CAD ve `webots_rev5` önde 2 Keyence lazer kullanıyor | Önde 2 limit switch, arkada LR-ZB250AN (#25, karar aşamasında). Braketler çizilmedi |
 | Watchdog | MET, BBA | #22: bağımsız harici watchdog | Şemada yok. ESP32'nin kendi watchdog'u var, E-stop rölesi yazılımdan bağımsız. Yeterli olup olmadığına karar verilmeli |
@@ -54,7 +55,7 @@ Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; R
 | Durum adları: `docs/telemetri.md`, `uygulama/public/app.js`, `denemeler/TelemetriDeneme/` | YTS, BBA | BEKLEMEDE, TIRMANIYOR, TEMIZLIYOR, DONUYOR (geri dönüş), HATA, ACIL_STOP | BEKLEME, KURU_TIRMANMA, YATAY_TEMIZLIK, YAY_DONUS, UST_SATIRA_GECIS, ACIL_DURUS. Eşleme gerekli; geri dönüş ve hata durumu Rev5'te yok |
 | Batarya bakım eşiği: `docs/telemetri.md` | YTS | LiFePO4, 2000 döngü (belgede ve uygulamada notla işaretli) | Kuru akü için eşik belirlenmeli |
 | Rampa deneyi: `testler/README.md` | Ortak | 20° rampa torku | 15° nominal + 20° üst sınır |
-| Raporlar: `docs/raporlar/` | MET | R1–R3 eski tasarımı anlatır | Teslim edilmiş raporlar kayıt olarak kalabilir; yeni raporlar Rev5'i kullanmalı |
+| Raporlar: `docs/raporlar/` | MET | R1–R3 eski tasarımı anlatır, `arsiv/raporlar/` içinde (#32) | Teslim edilmiş raporlar kayıt olarak kalabilir; yeni raporlar Rev5'i kullanmalı |
 
 ## Açık notlar (31.12.2026)
 

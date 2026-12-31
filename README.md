@@ -13,6 +13,7 @@ Güneş enerjisi santrali panellerini su ve rulo fırça ile temizleyen, otonom 
 | Görev listesi (R3 – başlangıç planı, değiştirilebilir) | [`docs/gorevler.md`](docs/gorevler.md) |
 | Raporlar | [`docs/raporlar/`](docs/raporlar/) |
 | Malzeme listesi ve hesaplar | [`bom/`](bom/), [`mekanik/hesaplar/`](mekanik/hesaplar/) |
+| Eski tasarımların dosyaları (Rev3, Rev4) | [`arsiv/`](arsiv/) |
 | Literatür, makaleler, patentler | [`literatur/`](literatur/) |
 | Yapay zeka ajanı kuralları | [`AGENTS.md`](AGENTS.md) |
 
