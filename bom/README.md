@@ -10,3 +10,6 @@ Sahipler: YTS, MET.
 - Karar bekleyen konular "Açık konular" sayfasındadır.
 
 Rev3'e ait eski `GES_Robotu_BOM_v2.xlsx` silindi; gerekirse git geçmişinden alınabilir.
+
+- [`PARCA_DURUMU.md`](PARCA_DURUMU.md): hangi parça kesin, hangisi karar bekliyor
+- [`uretici/`](uretici/): listeyi ve 3B çizimi üreten Python betikleri; ölçülerin kaynağı `geo.py`

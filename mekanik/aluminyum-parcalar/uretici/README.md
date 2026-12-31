@@ -1,0 +1,2 @@
+Çalıştırma: Python + cadquery, ezdxf, reportlab, shapely. Önce check.py (geo.py ile ölçü karşılaştırması), sonra build.py (çizim, DXF, STEP), sonra docs.py (liste, rehber, şablon).
+Ölçüler bom/uretici/geo.py dosyasından gelir. K01, K05, M07, M12, S05 kesitleri ile Rulman/ön delik lazer çapları parts.py içinde elle yazılıdır. Çıktı yolu build.py ve docs.py içindeki O değişkenidir. Lazerciye_gonder.zip elle paketlenir (2_lazer_ve_bukum klasörü).

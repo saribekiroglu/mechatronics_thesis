@@ -23,6 +23,8 @@ Değerler [`AGENTS.md`](AGENTS.md) tablosunda. Repoda henüz eski tasarıma gör
 
 - [`Rev5_Guncel_Durum_Raporu.docx`](docs/raporlar/Rev5_Guncel_Durum_Raporu.docx): 31.12.2026 itibarıyla robotun tamamı, hesaplar, şema uyumu ve açık konular
 - [`R4_Tasarim_Raporu.docx`](docs/raporlar/R4_Tasarim_Raporu.docx) (**taslak, teslim edilmedi; konsept puanlarını ekip henüz onaylamadı**): Rev5'in genel anlatımı, konsept seçimi ve şartnameyle karşılaştırma
+- [`Yapim_Plani.docx`](docs/raporlar/Yapim_Plani.docx): çizimden gerçeğe alım, kesim, montaj ve test sırası (öneri)
+- [`mekanik/aluminyum-parcalar/`](mekanik/aluminyum-parcalar/) ve [`mekanik/3d-baski/`](mekanik/3d-baski/): ustaya ve yazıcıya gidecek dosyalar
 - [`docs/proje_gecmisi.md`](docs/proje_gecmisi.md): baştan beri yapılanlar, değişenler ve vazgeçilenler
 - [`istasyon/hidrolik_pano/`](istasyon/hidrolik_pano/): su panosu şeması (Taslak A)
 - [`mekanik/cad/rev5/`](mekanik/cad/rev5/): SolidWorks parçaları, montaj ve teknik resimler; açıklaması [`Sasi_Tasarim_Raporu_Rev5.docx`](docs/raporlar/Sasi_Tasarim_Raporu_Rev5.docx)
