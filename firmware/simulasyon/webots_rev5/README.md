@@ -2,6 +2,8 @@
 
 **Güncel tasarımın (Rev5, 22.12.2026) benzetimi.** Rev5 geometrisinin (600 × 480 × 190 mm, 12,14 kg, 15°) basitleştirilmiş modeli. Python kontrolcüsü ESP32 yazılımı değildir.
 
+> Benzetim yalnız ileri sürüş ve R = 0,50 m yay dönüş içerir. Geri gitme ve yerinde dönüş artık serbest (karar #28), burada denenmedi.
+
 ## Ne gösteriyor, ne göstermiyor?
 
 Webots R2027a, 24.12.2026:

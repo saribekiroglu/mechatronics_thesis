@@ -3,7 +3,9 @@
    readInputs() false doner, motor EN ve valf kapali kalir.
    Pinler elektrik/ nihai raporundaki Blok 5 tablosundandir (karar #24).
    E-Stop, K1/K2 roleleriyle motor barasini CPU'dan bagimsiz keser.
-   Bagimsiz harici watchdog ve palet enkoderi semada YOK: acik konu.
+   Bagimsiz harici watchdog semada YOK. Motorlar enkoderli gelecek (karar #29),
+   enkoder pinleri semada YOK: ikisi de acik konu.
+   Geri gitme ve yerinde donus serbest (karar #28); kenar sensorleri hep etkin.
 */
 #include <Arduino.h>
 #include <Wire.h>
@@ -14,7 +16,9 @@ enum State { BEKLEME, KURU_TIRMANMA, YATAY_TEMIZLIK,
 State state=BEKLEME;
 // Rev5: v/r geri hesap, B plaka zincirinden turetilmis; CAD/olcum teyidi gerekir.
 constexpr float V=0.08f, B=0.439f, R=0.50f, PULLEY_R=0.032f;
-constexpr float WMAX=V/R, APPROACH=0.28f; // 25-30 cm tetik bandi
+constexpr float WMAX=V/R, VTRACK_MAX=V+B*WMAX/2; // palet ust hizi 0.11512 m/s
+constexpr uint32_t REVERSE_WAIT_MS=500; // yon degisiminde bekleme (elektrik/ges_smoke_test.ino)
+constexpr float APPROACH=0.28f; // 25-30 cm tetik bandi
 constexpr uint32_t CONTROL_MS=10, SENSOR_MAX_AGE=100;
 constexpr int NO_PIN=-1; // fircada LPWM fiziksel olarak GND'de
 constexpr int RPWM[3]={25,32,27}, LPWM[3]={26,33,NO_PIN}; // sol, sag, firca
@@ -34,6 +38,8 @@ struct Inputs {
   bool climbAndAlignmentDone=false, firstArcDone=false, nextRowAligned=false;
   bool missionDone=false;
   float remainingLine_m=0, yawRateCommand=0;
+  // Donuste planlayicinin hizi: eksi = geri, 0 = yerinde donus (karar #28).
+  float speedCommand=V;
   int turnSign=1;
 };
 struct Outputs { float left=0, right=0; bool brush=false, valve=false, enable=false; };
@@ -42,17 +48,17 @@ bool readInputs(Inputs& in) {
   // INTEGRASYON: BNO055 IMUPLUS -> goreli yaw/yawRate.
   // GPIO: hardwareOK=(K1_OK==0); frontPanelLeft/Right=(EDGE_L/R==0);
   // rearPanel=(REAR_EDGE==0). Kablo koparsa 1 okunur ve robot durur.
-  // ACIK KONU: semada enkoder yok. Eklenirse PCNT -> her palet devir sayisi; Ntur cikis milinde x4 dahil sayim/devirdir.
+  // ACIK KONU: motor enkoderinin pinleri secilmedi. Secilince PCNT -> her palet devir sayisi; Ntur cikis milinde x4 dahil sayim/devirdir.
   // s=2*pi*PULLEY_R*Nk/Ntur. INA226: Rshunt=0.075/50=0.0015 ohm.
   // ESP-NOW -> gecerli kimlik/sira numarali pompa ACK + yerel zaman damgasi.
   // Kenar sensorleri panel VAR/YOK verir; kenara 28 cm olcumunu enkoder/harita verir.
   // timestamp ancak butun gerekli okumalar tutarli/guncelse yenilenir.
   (void)in; return false;
 }
-bool planNextForwardTurn(Inputs& in) {
+bool planNextTurn(Inputs& in) {
   // Harita + 60x48 cm dis zarf + firca/nozul cikintilari + konum belirsizligi
-  // ile TUM manevranin supurulen alani kontrol edilir. R=0.50 m korunur.
-  // Rota kuru olmali; H siniri, gecis mesafesi ve iki 90 derece yay onaylanmali.
+  // ile TUM manevranin supurulen alani kontrol edilir. Yay, geri veya yerinde donus olabilir.
+  // Rota kuru olmali; H siniri, gecis mesafesi ve donus manevrasi onaylanmali.
   // 28 cm tek basina bu onayi vermez. Adaptorsuz iskelet hareket izni vermez.
   return in.sweptEnvelopeOK && in.dryRouteOK;
 }
@@ -72,7 +78,7 @@ void advanceState(const Inputs& in) {
       if(in.start && in.mapValid && in.dryRouteOK) state=KURU_TIRMANMA;
       break;
     case KURU_TIRMANMA:
-      // Baslangicta yatay seride hizalanma da ileri yay ile yapilir.
+      // Baslangicta yatay seride hizalanma da yapilir.
       if(in.climbAndAlignmentDone) state=YATAY_TEMIZLIK;
       break;
     case YATAY_TEMIZLIK:
@@ -92,25 +98,26 @@ void advanceState(const Inputs& in) {
   }
 }
 Outputs makeOutputs(const Inputs& in) {
-  Outputs o; float w=0;
+  Outputs o; float v=V, w=0;
   if(state==BEKLEME || state==ACIL_DURUS) return o;
   if(!in.mapValid || !in.dryRouteOK) return o;
   if(state==YAY_DONUS || state==UST_SATIRA_GECIS) {
     if(!(in.sweptEnvelopeOK && in.dryRouteOK)) return o;
-    // 1. 90 derece yay, sonra planlayicinin duz/gecis/2. yay komutu.
-    w=(state==YAY_DONUS) ? (in.turnSign>=0 ? WMAX : -WMAX)
-                          : in.yawRateCommand;
+    // Planlayici hiz + donus komutu verir. YAY_DONUS'ta komut yoksa R=0.50 m yay.
+    v=in.speedCommand; w=in.yawRateCommand;
+    if(state==YAY_DONUS && w==0 && v==V) w=in.turnSign>=0 ? WMAX : -WMAX;
   } else w=in.yawRateCommand;
-  if(!isfinite(w)) return o;
-  w=constrain(w,-WMAX,WMAX);
-  o.left=V-B*w/2; o.right=V+B*w/2; // 0.04488...0.11512 m/s; geri yok
+  if(!isfinite(v) || !isfinite(w)) return o;
+  if(state==KURU_TIRMANMA || state==YATAY_TEMIZLIK) w=constrain(w,-WMAX,WMAX);
+  o.left=constrain(v-B*w/2,-VTRACK_MAX,VTRACK_MAX);
+  o.right=constrain(v+B*w/2,-VTRACK_MAX,VTRACK_MAX);
   o.enable=true;
   o.brush=(state==YATAY_TEMIZLIK && in.pumpReady && in.pumpLinkOK);
   o.valve=o.brush;
   return o;
 }
 bool speedLoopsToDuty(float left,float right,int& dL,int& dR) {
-  // Her palet PCNT hiz geri beslemeli PI/PID -> ileri PWM.
+  // Her palet PCNT hiz geri beslemeli PI/PID -> isaretli PWM (eksi = geri).
   // Motor gerilimi/devir/PWM iliskisi kalibre edilmeden sabit PWM uydurulmaz.
   (void)left; (void)right; dL=0; dR=0; return false;
 }
@@ -119,13 +126,22 @@ void allOff() {
   digitalWrite(EN_TRACK,LOW); digitalWrite(EN_BRUSH,LOW); digitalWrite(VALVE,LOW);
   for(int i=0;i<3;++i) { ledcWrite(RPWM[i],0); if(LPWM[i]!=NO_PIN) ledcWrite(LPWM[i],0); }
 }
+// duty>0 RPWM, duty<0 LPWM. Yon degisirken once iki kanal da 500 ms sifirda kalir.
+void driveTrack(int i,int duty) {
+  static int lastDir[2]={0,0};
+  static uint32_t lastRun[2]={0,0};
+  const int dir=(duty>0)-(duty<0);
+  if(dir!=0 && lastDir[i]!=0 && dir!=lastDir[i] &&
+     (uint32_t)(millis()-lastRun[i])<REVERSE_WAIT_MS) duty=0;
+  else if(dir!=0) { lastDir[i]=dir; lastRun[i]=millis(); }
+  ledcWrite(RPWM[i],duty>0 ? constrain(duty,0,1023) : 0);
+  ledcWrite(LPWM[i],duty<0 ? constrain(-duty,0,1023) : 0);
+}
 bool applyOutputs(const Outputs& o) {
   if(!o.enable) { allOff(); return true; }
   int dL=0,dR=0;
   if(!speedLoopsToDuty(o.left,o.right,dL,dR)) { allOff(); return false; }
-  if(dL<0 || dR<0) { allOff(); return false; }
-  ledcWrite(RPWM[0],constrain(dL,0,1023)); ledcWrite(LPWM[0],0);
-  ledcWrite(RPWM[1],constrain(dR,0,1023)); ledcWrite(LPWM[1],0);
+  driveTrack(0,dL); driveTrack(1,dR);
   ledcWrite(RPWM[2],o.brush ? constrain(brushSpeedDuty(),0,1023) : 0);
   digitalWrite(VALVE,o.valve ? HIGH:LOW);
   digitalWrite(EN_BRUSH,o.brush ? HIGH:LOW);
@@ -144,7 +160,7 @@ void setup() {
     if(LPWM[i]!=NO_PIN) pwmOK=ledcAttach(LPWM[i],10000,10) && pwmOK;
   }
   allOff(); Wire.begin(21,22,100000); Wire.setTimeOut(10);
-  // BNO055(OPERATION_MODE_IMUPLUS), INA226, ESP-NOW init; enkoder eklenirse PCNT.
+  // BNO055(OPERATION_MODE_IMUPLUS), INA226, ESP-NOW init; enkoder pinleri secilince PCNT.
 }
 void loop() {
   static uint32_t last=0;
@@ -155,7 +171,7 @@ void loop() {
   if(!pwmOK || !readInputs(in)) { state=ACIL_DURUS; allOff(); return; }
   // Plan sertifikasi gerekiyorsa guvenlik cikisindan once degerlendir.
   if(state==YATAY_TEMIZLIK && in.remainingLine_m<=APPROACH)
-    in.sweptEnvelopeOK=planNextForwardTurn(in);
+    in.sweptEnvelopeOK=planNextTurn(in);
   advanceState(in);
   if(!applyOutputs(makeOutputs(in))) { state=ACIL_DURUS; allOff(); return; }
   // Kart ici watchdog (esp_task_wdt) eklenince yalniz saglikli cevrim sonunda beslenir.

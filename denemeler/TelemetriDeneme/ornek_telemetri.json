@@ -128,7 +128,7 @@
     "demo_1": {
       "ts": 1792401641400,
       "seviye": "bilgi",
-      "mesaj": "Yerel demo hazır. Robot ve istasyon bağlı değil.",
+      "mesaj": "Yerel demo hazır. Robot bağlı değil.",
       "kod": "DEMO_001"
     },
     "demo_2": {
