@@ -108,9 +108,10 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 - Elektrik raporundaki en az 2,12 N·m (≈21,6 kgf·cm) motor şartı 17 kg için düşük kalıyor. Enkoderli motorun torku satıcıdan doğrulanmadı.
 - Üst kapak tasarımda yok. Islak fırça ile pano arasına sıçrama perdesi çizildi (#33, öneri; SolidWorks'te yok, denenmedi).
 - Nozul çubuğunun Ø10 borusuna 1/8 inç nozul dişi açılamıyor; boru ve nozul bağlantısı seçilmedi.
+- Ön kenar sensörünün kolu yeniden çizildi (#35), gerçek switch'le denenmedi; ayarı yanlışsa kenarı kaçırabilir.
 - Hortum çekme yükü yönetilmezse motor yetersiz kalıyor.
 - BNO055 üreticide "yeni tasarımlarda önerilmez" durumunda.
 - ZEMZEM pompa değerleri doğrulanmadı; güncel malzeme listesinde yalnız mekanik parçaların bir kısmı için fiyat var.
-- Ayrıntılı çizimde (#30, #33) toplam 13,9 kg çıktı; kablo, hortum, yay ve kapak hariç. 17 kg sınırına ≈3,1 kg pay var, tartılmadı.
+- Ayrıntılı çizimde (#30, #33) toplam ≈14 kg çıktı; kablo, hortum, yay ve kapak hariç. 17 kg sınırına ≈3 kg pay var, tartılmadı.
 - 190×150×120 mm akü kutusu Rev5 tepsisine sığmıyor; çizimde kutu 90° çevrildi, tepsi 196 mm'ye genişletildi (öneri).
 - Elektrik panosu (250×200×110–150 mm) ve akü kutusu (190×150×120 mm) CAD'deki yer tutuculardan büyük; sığma kontrolü yapılmadı.

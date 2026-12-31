@@ -68,6 +68,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 - Yeni malzeme listesi (`bom/GES_Robotu_BOM_v3_Rev5.xlsx`) ve cıvatasına kadar 3B çizim hazırlandı, eski Excel silindi (#30). Çizimde akü kutusunun Rev5 tepsisine sığmadığı, kütlenin 13,8 kg'a çıktığı ve arka lazerin palete çok yakın olduğu görüldü (çizimdeki lens merkezi paletin ucundan ≈20 mm geride).
 - Bunun üzerine arka lazer braketi 40 mm uzatıldı ve fırça ile pano arasına sıçrama perdesi çizildi (#33, öneri). Kütle 13,9 kg oldu.
 - İmalata hazırlanırken ön sensör braketinin çizildiği gibi bükülemediği görüldü, flanşı üste alındı (#34). Nozul çubuğundaki Ø10 boruya 1/8 inç diş açılamadığı da görüldü; boru ve nozul bağlantısı yeniden seçilecek.
+- Ön kenar sensörü ilk çizimde çalışmıyordu: kol switch'e değmiyordu. Kol ve tutucu yeniden çizildi (#35), gerçek switch'le denenecek.
 - Ağırlık üst sınırı 13 kg'dan 17 kg'a çıkarıldı (#31). 17 kg'da motorun seçim torku 15°'de ≈23,1, 20°'de ≈28,3 kgf·cm oluyor.
 - Rev3 ve Rev4'e ait hesap, model ve raporlar `arsiv/` klasörüne taşındı (#32). 3B çizim elektrik şemasıyla karşılaştırıldı: 83 parça ve 18 sinyal uyuşuyor, enkoder bağlantısı iki tarafta da eksik.
 
