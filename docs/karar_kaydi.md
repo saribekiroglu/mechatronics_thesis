@@ -33,6 +33,7 @@ Tasarım kararları burada tutulur. Kayıt bir izin süreci değildir; herkes ka
 | 27 | 31.12.2026 | Robot yüksekliği için sınır yok; 190 mm yalnız CAD'deki mevcut değer | Pano (110–150 mm) ve akü kutusu yer tutuculardan büyük (#24) | YTS | Geçerli |
 | 28 | 31.12.2026 | Geri gitme ve yerinde dönüş yasak değil | Manevra seçimi serbest kalsın; #25 ve yeni benzetimler ikisini de kullanıyor | YTS | Geçerli – kenar güvenliği aynen sürer; tutunma ölçülmedi |
 | 29 | 31.12.2026 | Motorlar dahili enkoderli alınacak, ayrı palet enkoderi eklenmeyecek | Hız ve konum kontrolü enkodere dayanıyor (#10); enkoderli motor bunu karşılar | MET | Geçerli – enkoder bağlantısı şemada yok (açık not 1). Alınacak motorun enkoderli olduğunu MET sorup doğruladı |
+| 30 | 31.12.2026 | Güncel malzeme listesi `bom/GES_Robotu_BOM_v3_Rev5.xlsx`; eski `GES_Robotu_BOM_v2.xlsx` silindi | Liste MET'in alım listesine ve Rev5 çizimine dayanıyor; v2 Rev3 parçalarını anlatıyordu | YTS | Geçerli – listede ÖNERİ yazan parçalar (genişletilmiş akü tepsisi, avara ve kol rulmanları, vana braketi, sensör braketleri) henüz karar değildir |
 
 ## Rev5'e göre güncellenecek yerler
 
@@ -43,7 +44,6 @@ Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; R
 | Fırça motoru: `mekanik/cad/rev5/` | YTS | CAD'deki 40/20 kasnak 23,87 rpm motorla ≈48 rpm verir | Elektrik raporundaki 100:1 motorla (yükte 60 rpm) aynı kasnak 120 rpm verir. Yay, üst kapak ve sıçrama perdesi çizilmedi. `mekanik/cad/sasi_rev4*` eski tasarımdır |
 | `mekanik/hesaplar/hesaplar_rev3.py`, `hesaplar_rev4.py`, `fig_*.png` | YTS | 20°, 0,15 m/s, 12 V motor, LiFePO4, 8,6–9,3 kg (Rev4) | `mekanik/hesaplar/rev5/`: 15°, 0,08 m/s, 12,14 kg. Hidrolik için taslak `istasyon/hidrolik_pano/`; rüzgâr hesabı Rev5'te yok |
 | Pano ve akü kutusu: `mekanik/cad/rev5/` | YTS, MET | Pano yer tutucusu 240×190×90 mm, akü çıplak 151 mm | Pano 250×200×110 mm (tercihen 150), akü kutusu 190×150×120 mm (#24). 110 mm'lik pano aynı yerde robotu 190 mm'nin biraz üstüne çıkarır; yükseklik sınırı olmadığı için sorun değil (#27), CAD ve ağırlık merkezi güncellenmeli |
-| Malzeme listesi: `bom/GES_Robotu_BOM_v2.xlsx` | YTS, MET | Rev3 parçaları | Akü, motor, sürücü, ESP32, kasnak, kayış, fırça ve şasi parçaları |
 | Kenar algılama | MET, BBA, YTS | CAD ve `webots_rev5` önde 2 Keyence lazer kullanıyor | Önde 2 limit switch, arkada LR-ZB250AN (#25, karar aşamasında). Braketler çizilmedi |
 | Watchdog | MET, BBA | #22: bağımsız harici watchdog | Şemada yok. ESP32'nin kendi watchdog'u var, E-stop rölesi yazılımdan bağımsız. Yeterli olup olmadığına karar verilmeli |
 | Yay dönüş kısıtı: `firmware/simulasyon/webots_rev5/`, `mekanik/hesaplar/rev5/` | BBA | Benzetim ve MATLAB hesabı yalnız ileri giden yay dönüşünü inceler | Geri gitme ve yerinde dönüş serbest (#28). Mevcut sonuçlar geçerli, yeni manevrayı kapsamaz |

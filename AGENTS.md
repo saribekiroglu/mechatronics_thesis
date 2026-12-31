@@ -69,7 +69,7 @@ Sorumluluk alanı "kim bu konuyu en iyi biliyor / kime haber verilmeli" demektir
 3. **İkili dosyalar birleştirilemez** (`.docx`, `.xlsx`, `.SLDPRT`, `.SLDASM`, `.SLDDRW`, `.pdf`). Düzenlemeden önce kilitle: `git lfs lock <dosya>`, bitince `git lfs unlock <dosya>`. Kilitli dosyayı düzenleme.
 4. **Tasarım kararı değişiyorsa** `docs/karar_kaydi.md`'ye bir satır ekle (tarih, karar, gerekçe, kim). Bu bir izin süreci değil, ekibin neyin neden değiştiğini görmesi içindir. Eski kararı silme, "geçersiz" diye işaretle. Bir şey değişti veya bir şeyden vazgeçildiyse `docs/proje_gecmisi.md`'yi de güncelle.
 5. **`STATUS.md`** isteğe bağlı bir pano; kullanıcı isterse güncellenir.
-6. **Sayı uydurma.** Hesaplar `mekanik/hesaplar/rev5/` ile tutarlı olmalı (`hesaplar_rev3.py`, `hesaplar_rev4.py` ve `bom/GES_Robotu_BOM_v2.xlsx` eski tasarıma aittir). Literatürden bir bilgi kullanıyorsan `literatur/GES_Robotu_Literatur_Taramasi.xlsx`'teki kayda dayan; kaynağı olmayan rakam yazma.
+6. **Sayı uydurma.** Hesaplar `mekanik/hesaplar/rev5/` ile tutarlı olmalı (`hesaplar_rev3.py` ve `hesaplar_rev4.py` eski tasarıma aittir; güncel malzeme listesi `bom/GES_Robotu_BOM_v3_Rev5.xlsx`). Literatürden bir bilgi kullanıyorsan `literatur/GES_Robotu_Literatur_Taramasi.xlsx`'teki kayda dayan; kaynağı olmayan rakam yazma.
 7. **Şifre, API anahtarı, Wi-Fi bilgisi commit etme.** Bunlar `secrets.h` / `.env` içinde tutulur (git'e girmez); örnek için `firmware/secrets.example.h`.
 8. **Büyük dosyalar:** 50 MB üstü (videolar, ham test kayıtları) repoya girmez; Drive'a koy, linkini ilgili klasöre `LINKLER.md` olarak ekle.
 9. **Dil:** Raporlar ve dokümantasyon Türkçe; kod içi değişken adları İngilizce, yorumlar Türkçe veya İngilizce olabilir.
@@ -107,5 +107,7 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 - Üst kapak ve sıçrama perdesi tasarımda yok; ıslak fırça panonun önünde.
 - Hortum çekme yükü yönetilmezse motor yetersiz kalıyor.
 - BNO055 üreticide "yeni tasarımlarda önerilmez" durumunda.
-- ZEMZEM pompa değerleri doğrulanmadı; BOM'da "TAHMİNİ" fiyatlar var.
+- ZEMZEM pompa değerleri doğrulanmadı; güncel malzeme listesinde fiyat yok.
+- Ayrıntılı çizimde (#30) toplam 13,8 kg çıktı; kablo, hortum, yay ve kapak hariç. 13 kg hesap sınırının üstünde, tartılmadı.
+- 190×150×120 mm akü kutusu Rev5 tepsisine sığmıyor; çizimde kutu 90° çevrildi, tepsi 196 mm'ye genişletildi (öneri).
 - Elektrik panosu (250×200×110–150 mm) ve akü kutusu (190×150×120 mm) CAD'deki yer tutuculardan büyük; sığma kontrolü yapılmadı.

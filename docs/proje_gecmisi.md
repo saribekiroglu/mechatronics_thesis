@@ -65,6 +65,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 - Motorların dahili enkoderli alınacağı netleşti, ayrı palet enkoderine gerek kalmadı (#29).
 - İş paylaşımı değişti: mekanik YSY'den YTS'ye geçti. Nedeni ve YSY'nin yeni alanı kayıtlı değil.
 - Malzeme listesinde MET'in raporundaki satın alma listesinin esas alınmasına, eski Excel listesinin yeni liste bitince silinmesine karar verildi.
+- Yeni malzeme listesi (`bom/GES_Robotu_BOM_v3_Rev5.xlsx`) ve cıvatasına kadar 3B çizim hazırlandı, eski Excel silindi (#30). Çizimde akü kutusunun Rev5 tepsisine sığmadığı, kütlenin 13,8 kg'a çıktığı ve arka lazerin palete 28 mm kaldığı görüldü.
 
 ## Vazgeçtiklerimiz
 
@@ -108,6 +109,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 | BTS7960 kartlarına 5 V lojik | 3,3 V (#24) | 5 V'ta kart, ESP32'nin 3,3 V sinyalini güvenilir okuyamıyor |
 | Ayrı palet enkoderi (yalnız konuşuldu) | Motorun kendi enkoderi (#29) | Motorlar enkoderli alınacak, aynı işi görüyor |
 | INA219 | INA226 + 50 A şönt (#24) | Neden kayıtlı değil |
+| Eski malzeme listesi (`GES_Robotu_BOM_v2.xlsx`, Rev3) | `GES_Robotu_BOM_v3_Rev5.xlsx` (#30) | Eski tasarımın parçalarını anlatıyordu |
 
 ### Sensörler
 
@@ -150,7 +152,8 @@ Hiçbiri ölçüm değildir; sürtünme değerleri kabuldür.
 - **Görev bitince robot nereye gidecek, panelden nasıl alınacak?**
 - **#25 sensör düzeni** karar aşamasında. Kir tespitinin yerine ne geleceği de belli değil.
 - **Sürtünme:** Islak ve kuru camda ölçülmedi. 15° için 0,43 gerekiyor, ıslak cam kabulü 0,40.
-- **Çizilmeyenler:** Fırça yayı, üst kapak, alt yan kapaklar, sıçrama perdesi, limit switch braketleri.
+- **Çizilmeyenler:** Fırça yayı, üst kapak, alt yan kapaklar, sıçrama perdesi. Limit switch ve arka lazer braketleri 3B çizimde öneri olarak var, SolidWorks'te yok.
+- **Akü tepsisi, arka lazer mesafesi, kütle:** Malzeme listesinin "Açık konular" sayfasında karar bekliyor.
 
 ## Bu dosya nasıl güncellenir?
 
