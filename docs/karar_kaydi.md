@@ -50,3 +50,13 @@ Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; R
 | Batarya bakım eşiği: `docs/telemetri.md` | YTS | LiFePO4, 2000 döngü (belgede ve uygulamada notla işaretli) | Kuru akü için eşik belirlenmeli |
 | Rampa deneyi: `testler/README.md` | Ortak | 20° rampa torku | 15° nominal + 20° üst sınır |
 | Raporlar: `docs/raporlar/` | MET | R1–R3 eski tasarımı anlatır | Teslim edilmiş raporlar kayıt olarak kalabilir; yeni raporlar Rev5'i kullanmalı |
+
+## Açık notlar (elektrik, 31.12.2026)
+
+Elektrik raporuna uyum sırasında çıkan, ekipçe netleşmesi gereken konular. Karar değildir.
+
+1. **Palet enkoderi:** Şemada ve pin tablosunda yok, yalnız GPIO14 boş. Hız ve konum kontrolü enkodere dayanıyor (#10). Eklenecek mi, eklenecekse hangi pinlere?
+2. **Bağımsız watchdog (#22):** Şemada yok. K1/K2 rölesi ile ESP32'nin kendi watchdog'u yeterli sayılacak mı?
+3. **Geri manevra:** #23 geri gitmeyi ve yerinde dönmeyi yasaklıyor; #25 ve yeni benzetimler ikisini de kullanıyor. Hangisi geçerli?
+4. **Şarj:** #12'deki kontaklı istasyon şemada yok; rapora göre akü sökülerek şarj ediliyor. İstasyon kontağı sonradan eklenecek mi?
+5. **Pano boyutu:** 110 mm'lik pano robotu 190 mm'nin biraz üstüne çıkarıyor, 150 mm daha da fazla. Yükseklik mi, pano yeri mi değişecek?
