@@ -1,0 +1,12 @@
+Evren: EVREN 2: GÜNCEL ROBOT (REV5)
+Egim: 10 derece
+Son durum: GOREV_BITTI (SON_SATIR_TAMAM)
+Sure: 1326.0 s
+Sira: 11
+Kapsama: 80.34 %
+Gercek son konum: u=1.851 v=2.148 m
+Beynin yukseklik hatasi: 0.299 m
+En buyuk motor torku: 1.17 Nm (Rev5 tasarim: 1.71)
+Enerji (guc butcesinden): 15.3 Wh (kullanilabilir 92.4)
+Su acikken kuru tirmanma: 0.00 s
+Palet kosesi camdan en cok disari: 0.000 m

@@ -19,7 +19,7 @@ static_assert(sizeof(AP_SIFRE) > 8, "secrets.h: AP_SIFRE en az 8 karakter olmali
 // ---- Ayarlar ----
 const int CALIS_PIN = 2;                       // kart üstündeki LED
 const int SDA_PIN = 21, SCL_PIN = 22;
-const int KENAR_SOL_PIN = 18, KENAR_SAG_PIN = 19; // PC817 çıkışı; LOW = panel var
+const int KENAR_SOL_PIN = 34, KENAR_SAG_PIN = 35; // elektrik/ pin tablosu; PC817 çıkışı, LOW = panel var
 const bool KENAR_TAKILI = false;               // Keyence sensörler bağlanınca true yapın
 const uint8_t INA_ADRES = 0x40;
 const float SONT_OHM = 0.075f / 50.0f;         // 50 A / 75 mV şönt
@@ -107,8 +107,8 @@ void veriGonder() {
 void setup() {
   pinMode(CALIS_PIN, OUTPUT);
   digitalWrite(CALIS_PIN, LOW); // elektrik gelince her zaman duruyor
-  pinMode(KENAR_SOL_PIN, INPUT_PULLUP);
-  pinMode(KENAR_SAG_PIN, INPUT_PULLUP);
+  pinMode(KENAR_SOL_PIN, INPUT); // 34 ve 35'te dahili pull-up yok, kartta 10k var
+  pinMode(KENAR_SAG_PIN, INPUT);
   Serial.begin(115200);
   Wire.begin(SDA_PIN, SCL_PIN);
   WiFi.mode(WIFI_AP);

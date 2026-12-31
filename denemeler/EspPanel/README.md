@@ -19,9 +19,9 @@ ESP32'deki gerçek değerleri telefonda gösteren tek sayfalık panel. Başlat v
 |---|---|---|
 | INA226 SDA / SCL | GPIO21 / GPIO22 | 3,3 V besleme. Takılınca kendiliğinden görünür |
 | Şönt 50 A / 75 mV | INA226 IN+ / IN− | Kart üstündeki küçük şönt sökülmeli, yoksa akım yanlış çıkar |
-| Sol / sağ kenar sensörü | GPIO18 / GPIO19 | PC817 üzerinden. Bağlayınca `KENAR_TAKILI = true` yapın |
+| Sol / sağ kenar sensörü | GPIO34 / GPIO35 | PC817 üzerinden, harici 10 kΩ pull-up ile. Bağlayınca `KENAR_TAKILI = true` yapın |
 
-Takılı olmayan sensör ekranda "bağlı değil" yazar. Pinler Rev5 yazılım iskeletiyle aynıdır, elektrik şemasıyla teyit edilmelidir.
+Takılı olmayan sensör ekranda "bağlı değil" yazar. Pinler `elektrik/` raporundaki tabloyla aynıdır (31.12.2026'da değişti, bu hâliyle yeniden derlenmedi).
 
 ## Kendiliğinden durduğu haller
 
