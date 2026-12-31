@@ -21,6 +21,7 @@ Güneş enerjisi santrali panellerini su ve rulo fırça ile temizleyen, otonom 
 
 Değerler [`AGENTS.md`](AGENTS.md) tablosunda. Repoda henüz eski tasarıma göre kalan yerler: [`docs/karar_kaydi.md`](docs/karar_kaydi.md), "Rev5'e göre güncellenecek yerler".
 
+- [`Rev5_Guncel_Durum_Raporu.docx`](docs/raporlar/Rev5_Guncel_Durum_Raporu.docx): 31.12.2026 itibarıyla robotun tamamı, hesaplar, şema uyumu ve açık konular
 - [`R4_Tasarim_Raporu.docx`](docs/raporlar/R4_Tasarim_Raporu.docx) (**taslak, teslim edilmedi; konsept puanlarını ekip henüz onaylamadı**): Rev5'in genel anlatımı, konsept seçimi ve şartnameyle karşılaştırma
 - [`docs/proje_gecmisi.md`](docs/proje_gecmisi.md): baştan beri yapılanlar, değişenler ve vazgeçilenler
 - [`istasyon/hidrolik_pano/`](istasyon/hidrolik_pano/): su panosu şeması (Taslak A)
