@@ -20,14 +20,14 @@ H1 = 21.09.2026 (MKT403 güz). B = MKT402 bahar haftaları. Durum: ⬜ yapılaca
 | 3.a | Mekanik CAD: şasi, palet, fırça taşıyıcı; FEM panel yükü | YSY | H9–H14 (16.11–27.12.2026) | ⬜ |
 | 3.b | Elektrik: güç dağıtımı, batarya/BMS, sürücüler, E-stop, kablaj şeması | MET | H9–H13 (16.11–20.12.2026) | ⬜ |
 | 3.c | Gömülü yazılım mimarisi: durum makinesi, sensör sürücüleri, ESP-NOW, watchdog | BBA | H9–H14 (16.11–27.12.2026) | ⬜ |
-| 3.d | İstasyon (V kılavuz, kontaklar, IR işaret, şarj) ve su–pompa–hortum hattı | YTS | H9–H14 (16.11–27.12.2026) | ⬜ |
+| 3.d | Su–pompa–hortum hattı | YTS | H9–H14 (16.11–27.12.2026) | ⬜ |
 | 3.e | BOM v3 ve sipariş listesi | MET, YTS | H13–H14 (14.12–27.12.2026) | ⬜ |
 | **4** | **İMALAT VE TEST (MKT402)** | | | |
 | 4.a | Parça temini, mekanik imalat ve montaj | YSY, YTS | B1–B4 | ⬜ |
 | 4.b | Elektrik/elektronik montajı ve tezgâh testleri | MET, BBA | B2–B5 | ⬜ |
-| 4.c | İstasyon ve su sistemi imalatı | YTS, MET | B3–B6 | ⬜ |
+| 4.c | Su sistemi imalatı | YTS, MET | B3–B6 | ⬜ |
 | 4.d | Yazılım entegrasyonu: önce güvenlik (E-stop, watchdog, kenar), sonra otonomi | BBA, MET | B3–B9 | ⬜ |
-| 4.e | Birleştirme ve testler: tek panel kuru/ıslak, istasyona dönüş, saha testi | Tüm ekip | B6–B12 | ⬜ |
+| 4.e | Birleştirme ve testler: tek panel kuru/ıslak, saha testi | Tüm ekip | B6–B12 | ⬜ |
 | **5** | **DOKÜMANTASYON** | | | |
 | 5.a | Ara raporlar (R1–R4) ve revizyonları | MET (editör), ilgili bölümler sorumlulara | H1–H12 (21.09–13.12.2026) | ⬜ |
 | 5.b | Haftalık toplantı notları, karar kaydı, BOM ve literatür tablolarının güncellenmesi | YTS, MET | H1–B12 | ⬜ |

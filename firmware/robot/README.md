@@ -3,7 +3,7 @@ Robot ana kartı (ESP32-WROOM-32D) yazılımı. Sahip: BBA.
 
 ## Rev5 iskeleti (güncel tasarım, 22.12.2026)
 
-- [`ges_juri_iskelet/ges_juri_iskelet.ino`](ges_juri_iskelet/ges_juri_iskelet.ino): durum makinesi ve ileri yönlü palet hız komutları (Arduino-ESP32 3.x).
+- [`ges_juri_iskelet/ges_juri_iskelet.ino`](ges_juri_iskelet/ges_juri_iskelet.ino): durum makinesi ve palet hız komutları (ileri, geri ve yerinde dönüş; karar #28) (Arduino-ESP32 3.x).
 - [`ESP32_MIMARI_VE_AKIS.md`](ESP32_MIMARI_VE_AKIS.md): görev ayrımı, durum akışı, hata davranışı, dönüş geometrisi.
 
 **Bu kod çalışan robot yazılımı değildir, iskelettir:**

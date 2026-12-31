@@ -1,7 +1,7 @@
 'use strict';
 const KEY='ges.telemetri.local.v1';
 const STATES=['BEKLEMEDE','TEMIZLIYOR','TIRMANIYOR','DONUYOR','SARJ','HATA','ACIL_STOP'];
-const NAMES={BEKLEMEDE:'Beklemede',TEMIZLIYOR:'Temizliyor',TIRMANIYOR:'Tırmanıyor',DONUYOR:'İstasyona dönüyor',SARJ:'Şarj oluyor',HATA:'Hata',ACIL_STOP:'Acil stop'};
+const NAMES={BEKLEMEDE:'Beklemede',TEMIZLIYOR:'Temizliyor',TIRMANIYOR:'Tırmanıyor',DONUYOR:'Geri dönüyor',SARJ:'Şarj oluyor',HATA:'Hata',ACIL_STOP:'Acil stop'};
 const LEVELS={bilgi:'Bilgi',uyari:'Uyarı',kritik:'Kritik'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,7 +15,7 @@ function seed(){
  for(let i=0;i<8;i++){const t=now-(i+1)*4*3600000;gorevler['gorev_'+(i+1)]={bas:t,sure_s:1200+i*120,alan_m2:27+i*3,su_l:5+i*.4,enerji_wh:14+i*2,bitis_nedeni:i===2?'DUR_ISTEGI':'TAMAMLANDI'};}
  const make=(ad,sayac,esik,birim,not)=>({ad,sayac,esik,birim,son_degisim:now-21*86400000,not});
  return {canli:{durum:'BEKLEMEDE',batarya_yuzde:82,batarya_v:13.1,akim_a:.45,sicaklik_bat:26.4,su_litre:15.2,su_dk_kaldi:12.7,sira:3,konum_m:4.2,kir_on:2840,kir_arka:1630,firca_akim_a:0,ts:now},gunluk,gorevler,
- uyarilar:{demo_1:{ts:now-120000,seviye:'bilgi',mesaj:'Yerel demo hazır. Robot ve istasyon bağlı değil.',kod:'DEMO_001'},demo_2:{ts:now-3600000,seviye:'uyari',mesaj:'Nozul/süzgeç bakım sayacı eşiğe yaklaşıyor (örnek).',kod:'BAKIM_020'},demo_3:{ts:now-7200000,seviye:'kritik',mesaj:'Bağlantı kaybı senaryosundan örnek kayıt.',kod:'DEMO_BAGLANTI'},demo_4:{ts:now-86400000,seviye:'bilgi',mesaj:'Örnek temizlik görevi tamamlandı.',kod:'GOREV_BITIS'}},
+ uyarilar:{demo_1:{ts:now-120000,seviye:'bilgi',mesaj:'Yerel demo hazır. Robot bağlı değil.',kod:'DEMO_001'},demo_2:{ts:now-3600000,seviye:'uyari',mesaj:'Nozul/süzgeç bakım sayacı eşiğe yaklaşıyor (örnek).',kod:'BAKIM_020'},demo_3:{ts:now-7200000,seviye:'kritik',mesaj:'Bağlantı kaybı senaryosundan örnek kayıt.',kod:'DEMO_BAGLANTI'},demo_4:{ts:now-86400000,seviye:'bilgi',mesaj:'Örnek temizlik görevi tamamlandı.',kod:'GOREV_BITIS'}},
  bakim:{firca:make('Rulo fırça',37.5,100,'saat','Akım ve ham kir değerlerinin trendi ayrıca izlenir.'),palet:make('Palet kayışları',12.4,50,'km','Enkoder mesafesi esas alınır.'),motor:make('Sürüş motorları',68,500,'saat','Çalışma süresi takip edilir.'),pompa:make('Pompa',42,300,'saat','Depo kartının çalışma sayacı.'),nozul:make('Nozul / süzgeç',18.2,20,'saat','Temizlik sonrası sayaç sıfırlanır.'),batarya:make('Batarya',48,2000,'döngü','LiFePO4 için tahmini başlangıç eşiği.')},komut:{istek:'DUR',ts:now,kim:'yerel-demo'}};
 }
 function validate(x){

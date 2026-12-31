@@ -44,8 +44,4 @@ dialog button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:8px;
 .adim li:first-child{border-top:0}
 .adim b{color:var(--soluk);font-weight:400}.adim .tamam b{color:var(--yesil);font-weight:700}
 .sinir{color:var(--kirmizi);font-weight:700}
-.cizgiV{color:var(--mavi)}.cizgiA{color:var(--sari)}
-#istGrafik svg{display:block;width:100%;height:150px;margin-top:6px}
-#istGrafik text{fill:var(--soluk);font-size:11px}
-#istasyon .satir+.satir{margin-top:8px}
 @media(max-width:380px){nav.alt button{font-size:12px}}

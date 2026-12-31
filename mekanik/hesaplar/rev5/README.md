@@ -30,6 +30,7 @@ Grafik ve CSV çıktıları `sonuclar/` altına yazılır, git'e girmez.
 
 ## Sınırlar
 
+- Hesaplar yalnız ileri hareketi ve yay dönüşü kapsar. Geri gitme ve yerinde dönüş serbest bırakıldı (karar #28), hesabı henüz yok.
 - Motor devri 23,87 rpm kabul edildi. Elektrik raporu (27.12.2026) 200:1, yükte 30 rpm motor öneriyor; nominal torku 3,1 N·m, buradaki 1,709 N·m seçim torkunun üstünde. Hız hesapta 0,08 m/s kaldı.
 - Bunlar hesaptır, ölçüm değildir. Robot tartılmadı; 12,14 kg toplamında cıvata, köşebent, kablo ve kapak yok.
 - r = 32 mm ve v = 0,08 m/s rapordan geri hesap, B = 439 mm plaka zincirinden türetme, L = 400 mm temas boyu kabulüdür.

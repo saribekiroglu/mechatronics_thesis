@@ -32,21 +32,21 @@ Güncel tasarım: **Rev5 (22.12.2026)**. Başlangıç noktasıdır, ekip üyeler
 
 | Konu | Karar |
 |---|---|
-| Boyut / kütle | 600 (boy) × 480 (en) × 190 mm. 12,14 kg **ara toplam** (cıvata, köşebent, kablo, kapak hariç; tartılmadı), hesap üst sınırı 13 kg. ≤ 10 kg hedefi sonraki LiFePO4'lü sürüm içindir |
+| Boyut / kütle | 600 (boy) × 480 (en) × 190 mm (CAD'deki değer; **yükseklik için sınır yok**, #27). 12,14 kg **ara toplam** (cıvata, köşebent, kablo, kapak hariç; tartılmadı), hesap üst sınırı 13 kg. ≤ 10 kg hedefi sonraki LiFePO4'lü sürüm içindir |
 | Şasi | 20×20 sigma profil + Al 5754 levha, 2,78 kg |
 | Panel eğimi | 15° nominal, 20° tasarım üst sınırı |
-| Yürüyüş | 2 × HTD 5M palet (1000-5M kayış), 40 diş kasnak, eksen 400 mm, hedef 0,08 m/s. Motor: 24 V 5840-31ZY 200:1, yükte 30 rpm (elektrik raporu; ≈0,10 m/s eder, hız PWM ile düşürülür). **Enkoder şemada ve pin tablosunda yok, açık konu** |
-| Hareket | Kuru tırmanma, sonra yatay satırlarda ıslak temizlik; yalnız ileri, R = 0,50 m yay dönüş |
+| Yürüyüş | 2 × HTD 5M palet (1000-5M kayış), 40 diş kasnak, eksen 400 mm, hedef 0,08 m/s. Motor: 24 V 5840-31ZY 200:1, yükte 30 rpm (elektrik raporu; ≈0,10 m/s eder, hız PWM ile düşürülür). **Palet kontrolü gerektiriyorsa enkoder olacak; parça ve pin henüz seçilmedi, şemada yok** |
+| Hareket | Kuru tırmanma, sonra yatay satırlarda ıslak temizlik. Geri gitme ve yerinde dönüş serbest (#28); R = 0,50 m yay dönüş mevcut iskeletin ve `webots_rev5`'in varsayılanı |
 | Temizlik | Önde yaylı tek rulo fırça, Ø90 × 450 mm; 120 rpm hedef. Elektrik raporundaki öneri: 5840-31ZY 100:1 (yükte 60 rpm) + CAD'deki 40/20 kasnak (2:1) |
 | Su | Pompa robotta **değil**, depo (prototipte 19 L damacana) yanında. Robotta yalnız 24 V NC selenoid vana + nozul çubuğu. Nozul, debi ve basınç için taslak: `istasyon/hidrolik_pano/` (4 yassı fan, hedef 0,50 L/dk; denenmedi) |
 | Enerji | Prototipte 2 × 12 V 7 Ah seri kuru akü (24 V, 168 Wh); ≈2,30 saat (hesap: 40 W ve %55 kullanım kabulü). Elektrik raporu, üç motor sürekli nominal akımdayken ≈1 saat verir; gerçek akım INA226 ile ölçülecek |
 | Beyin | ESP32-WROOM-32D, 3 × BTS7960B (VCC 3,3 V), valf için D4184; donanım E-stop: K1 + K2 rölesi, Start ile mühürleme. Pin tablosu: `elektrik/` raporu Blok 5. Bağımsız harici watchdog (#22) şemada yok; yalnız ESP32'nin kendi watchdog'u var |
 | Sensörler | Önde 2 × IP67 makaralı limit switch, arkada 1 × Keyence LR-ZB250AN (PC817 izolasyonlu, 0 = güvenli, 1 = DUR; #25, **karar aşamasında**); BNO055 (manyetometresiz), INA226 + 50 A/75 mV şönt. MCP23017 çıkarıldı (#24); LV-N12N/LV-S41 ve CZ kir sensörleri #25 ile çıkarılıyor |
 | Kamera | **Yok.** Kir tespiti sensörleri (CZ) de elektrik şemasında yok (#25) |
-| Haberleşme | Robot ↔ depo/istasyon ESP-NOW, 1 Hz yaşam sinyali, 3 s kayıpta pompa kapanır. Güvenlik işlevleri kablolu |
-| Mobil uygulama | PWA (`uygulama/`), Firebase Realtime Database; istasyon ESP32 telefon hotspot'u üzerinden veri yazar. Veri yapısı: `docs/telemetri.md` |
-| Şarj | Elektrik raporuna göre akü XT60'tan sökülüp 24 V kurşun-asit şarj cihazıyla (28,8–29 V, en çok 1,75 A) şarj edilir. Kontaklı istasyon fikri (#12) şemada yok, **açık konu** |
-| Konum | Yapılandırılmış harita (sıra boyu/modül sayısı), enkoder + IMU, kenarda ve istasyonda sıfırlama |
+| Haberleşme | Robot ↔ depo ESP-NOW, 1 Hz yaşam sinyali, 3 s kayıpta pompa kapanır. Güvenlik işlevleri kablolu |
+| Mobil uygulama | PWA (`uygulama/`), Firebase Realtime Database; bir köprü kartı telefon hotspot'u üzerinden veri yazar (hangi kart olacağı **açık konu**, #26). Veri yapısı: `docs/telemetri.md` |
+| Şarj | Elektrik raporuna göre akü XT60'tan sökülüp 24 V kurşun-asit şarj cihazıyla (28,8–29 V, en çok 1,75 A) şarj edilir. **Şarj istasyonu yok** (#26) |
+| Konum | Yapılandırılmış harita (sıra boyu/modül sayısı), enkoder + IMU, kenarda sıfırlama |
 | Dosyalar | `elektrik/` (KiCad şema, nihai rapor, test kodu), `mekanik/cad/rev5/` (SolidWorks, teknik resim), `docs/raporlar/Sasi_Tasarim_Raporu_Rev5.docx`, `docs/raporlar/R4_Tasarim_Raporu.docx` (taslak, teslim edilmedi), `mekanik/hesaplar/rev5/`, `firmware/robot/` (iskelet), `firmware/simulasyon/webots_rev5/` |
 
 ## Ekip ve sorumluluk alanları
@@ -58,13 +58,13 @@ Sorumluluk alanı "kim bu konuyu en iyi biliyor / kime haber verilmeli" demektir
 | MET | Muhammed Emir Tokaç | **Proje yöneticisi**, elektrik | `docs/`, `elektrik/` |
 | YSY | Yusuf Serdar Yalçıner | Mekanik | `mekanik/` |
 | BBA | Barış Berker Arslan | Gömülü yazılım | `firmware/` |
-| YTS | Yusuf Taha Sarıbekiroğlu | İstasyon, su–pompa, mobil uygulama; esnek (flex) destek | `istasyon/`, `uygulama/`, `bom/`, `literatur/` |
+| YTS | Yusuf Taha Sarıbekiroğlu | Su–pompa, mobil uygulama; esnek (flex) destek | `istasyon/`, `uygulama/`, `bom/`, `literatur/` |
 
 `testler/` ortak alandır.
 
 ## Çalışma kuralları (ajanlar dahil herkes için)
 
-1. **Dal kullan:** İş kendi dalında yapılır (`kisaltma/kisa-aciklama`, örn. `yts/istasyon-v-kilavuz`) ve PR ile birleştirilir. Bu bir onay zorunluluğu değil, herkesin değişikliği görebilmesi içindir; `CODEOWNERS` yalnızca ilgili kişiye bildirim gönderir.
+1. **Dal kullan:** İş kendi dalında yapılır (`kisaltma/kisa-aciklama`, örn. `yts/su-panosu`) ve PR ile birleştirilir. Bu bir onay zorunluluğu değil, herkesin değişikliği görebilmesi içindir; `CODEOWNERS` yalnızca ilgili kişiye bildirim gönderir.
 2. **Başkasının alanında** değişiklik serbesttir; PR'da o kişiyi etiketlemek yeterlidir.
 3. **İkili dosyalar birleştirilemez** (`.docx`, `.xlsx`, `.SLDPRT`, `.SLDASM`, `.SLDDRW`, `.pdf`). Düzenlemeden önce kilitle: `git lfs lock <dosya>`, bitince `git lfs unlock <dosya>`. Kilitli dosyayı düzenleme.
 4. **Tasarım kararı değişiyorsa** `docs/karar_kaydi.md`'ye bir satır ekle (tarih, karar, gerekçe, kim). Bu bir izin süreci değil, ekibin neyin neden değiştiğini görmesi içindir. Eski kararı silme, "geçersiz" diye işaretle.
@@ -81,9 +81,9 @@ Sorumluluk alanı "kim bu konuyu en iyi biliyor / kime haber verilmeli" demektir
 docs/        raporlar (R1–R4, final), karar kaydı, görev listesi, Gantt
 mekanik/     CAD (SolidWorks), teknik resim, hesaplar
 elektrik/    şemalar, güç bütçesi, kablaj
-firmware/    robot/, istasyon/, depo/ – ESP32 kodları
+firmware/    robot/, depo/ – ESP32 kodları
 uygulama/    mobil uygulama (PWA) + Firebase ayarları
-istasyon/    şarj istasyonu ve su–pompa sistemi tasarımı
+istasyon/    su–pompa sistemi tasarımı (klasör adı eskiden kaldı, şarj istasyonu yok)
 bom/         malzeme listesi, sipariş takibi
 literatur/   literatür matrisi, makale PDF'leri (makaleler/), TÜRKPATENT, rakip analizi
 testler/     deney planları ve sonuçları (her deney ayrı klasör: YYYY-AA-GG_konu/)
@@ -100,8 +100,9 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 - Sürtünme ölçülmedi. 12,14 kg ve 15° için gereken μ = 0,432; ıslak cam senaryosu μ = 0,40 bunun altında → rampa testi gerekli.
 - Tam rota yalnız kinematik benzetimde tamamlanıyor. İki fizikli rota denemesi `ACIL_DURUS` ile bitiyor, konum hatası ≈1,36 m.
 - Robot yazılımı iskelettir: çıkışlar kapalı, donanımda denenmedi. `APPROACH = 0,28 m`, R = 0,50 m dönüş için kısa (en az 0,464 m).
-- Şemada palet enkoderi yok ama konum ve hız kontrolü enkodere dayanıyor.
-- Geri manevra ve yerinde dönüş #23'te yasak; #25 ve yeni benzetimler kullanıyor. Ekip kararı bekliyor.
+- Konum ve hız kontrolü enkodere dayanıyor; enkoderin parçası ve pinleri seçilmedi, şemada yer yok.
+- Geri giderken arkayı tek sensör (LR-ZB250AN) görüyor; yerinde dönüşün ıslak camdaki tutunması ölçülmedi.
+- Yükseklik artarsa ağırlık merkezi de yükselir; eğim hesapları 75 mm ağırlık merkezine göredir.
 - Fırça yayı seçilmedi; hesaplanan sürüş seçim torku ≈17,4 kgf·cm (SF = 2).
 - Üst kapak ve sıçrama perdesi tasarımda yok; ıslak fırça panonun önünde.
 - Hortum çekme yükü yönetilmezse motor yetersiz kalıyor.

@@ -12,23 +12,26 @@ Tasarım kararları burada tutulur. Kayıt bir izin süreci değildir; herkes ka
 | 6 | 10.2026 | Pompa robotta (0,57 kg) | – | Ekip | **Geçersiz** → #7 |
 | 7 | 10.2026 | Pompa depo/damacana yanında, basınç şalterli; robotta yalnız NC vana | Emiş yüksekliği sınırı (≈1,8 m) panel yüksekliğinde riskli; robot 0,42 kg hafifler; su kontrolü haberleşmeden bağımsız | Ekip | Geçerli |
 | 8 | 10.2026 | Prototip deposu 19 L damacana | Basit prototip; ≈30–60 m² temizlik yeter | YTS | Geçerli |
-| 9 | 10.2026 | Robot ↔ depo/istasyon ESP-NOW, 1 Hz yaşam sinyali, 3 s kayıpta pompa kapanır | Wi-Fi altyapısız, düşük gecikme; güvenlik kablolu kalır | Ekip | Geçerli |
-| 10 | 10.2026 | Konum: yapılandırılmış harita + enkoder + manyetometresiz IMU, kenarda/istasyonda sıfırlama | Panel sırası sabit dikdörtgen; SLAM gereksiz | Ekip | Geçerli |
+| 9 | 10.2026 | Robot ↔ depo/istasyon ESP-NOW, 1 Hz yaşam sinyali, 3 s kayıpta pompa kapanır | Wi-Fi altyapısız, düşük gecikme; güvenlik kablolu kalır | Ekip | Geçerli – yalnız robot ↔ depo (#26) |
+| 10 | 10.2026 | Konum: yapılandırılmış harita + enkoder + manyetometresiz IMU, kenarda/istasyonda sıfırlama | Panel sırası sabit dikdörtgen; SLAM gereksiz | Ekip | Geçerli – istasyonda sıfırlama kalktı (#26) |
 | 11 | 10.2026 | Şarj: Type-C atölye girişi | – | YTS | **Geçersiz** → #12 |
-| 12 | 10.2026 | Şarj yalnız kontaklı istasyondan (IR işaret + V kılavuz + yaylı kontak, 14,6 V CC/CV); robotta ayrı soket yok | Açık havada soket su/toz alır; otomatik yerleşmede fişe girmek hassas hizalama ister | Ekip | **Kısmen geçersiz** → #22: yalnız 14,6 V CC/CV değeri. Kontaklı istasyon kararı sürüyor; kuru akü için şarj çözümü açık |
+| 12 | 10.2026 | Şarj yalnız kontaklı istasyondan (IR işaret + V kılavuz + yaylı kontak, 14,6 V CC/CV); robotta ayrı soket yok | Açık havada soket su/toz alır; otomatik yerleşmede fişe girmek hassas hizalama ister | Ekip | **Geçersiz** → #26 |
 | 13 | 10.2026 | Ekipteki Keyence sensörler kullanılacak: CZ-V21A + CZ-H35S/H32 kir, LR-ZB250AN ön kenar, LV-S41 + LV-N12N yedek kenar | Elde mevcut, endüstriyel; kir tespiti boşluğunu kapatır | Ekip | Geçerli – kütle/güç etkisi cam testinden sonra hesaplara girecek |
 | 14 | 10.2026 | Strateji: "kuru tırman, ıslak in" | Islak camda tırmanma çekişi yetersiz (oran 0,63) | Ekip | **Geçersiz** → #23 (kuru tırmanma sürüyor, ıslak temizlik yatay satırlarda) |
 | 15 | 18.10.2026 | Mobil uygulama ilk prototipe eklendi (R3'te "kapsam dışı" idi) | Bakım, su ve çalışma takibi; okul tanıtımı | Ekip | Geçerli |
 | 16 | 18.10.2026 | Uygulama PWA (web uygulaması, "Ana Ekrana Ekle"); Apple Developer/App Store yok | Ücretsiz, iPhone + Android, kurulum kolay | YTS | Geçerli |
-| 17 | 18.10.2026 | Veritabanı Firebase Realtime Database; istasyon ESP32 köprü | ESP32 desteği kolay, canlı veri, ücretsiz plan yeterli | Ekip | Geçerli |
+| 17 | 18.10.2026 | Veritabanı Firebase Realtime Database; istasyon ESP32 köprü | ESP32 desteği kolay, canlı veri, ücretsiz plan yeterli | Ekip | **Kısmen geçersiz** → #26: veritabanı sürüyor, köprü kartı yeniden seçilecek |
 | 18 | 18.10.2026 | Prototipte bağlantı telefon hotspot'u (2,4 GHz, sabit kanal); modem/4G yok | Okul ağı ESP32 için sorunlu; tanıtım için yeterli | Ekip | Geçerli – sahada 4G modem gerekebilir |
 | 19 | 18.10.2026 | Su seviyesi damacana tartısıyla (yük hücresi + HX711); isteğe bağlı akış sensörü | Litre cinsinden doğrudan ölçüm | Ekip | Geçerli |
 | 20 | 10.11.2026 | Robot boyutu 500 × 600 mm (önceki 700 × 500 mm), tek rulo fırça | Ekip kararı | Ekip | **Geçersiz** → #21 (tek rulo fırça sürüyor) |
-| 21 | 22.12.2026 | Rev5 mekanik: gövde 600 (boy) × 480 (en) × 190 mm, 12,14 kg ara toplam; 2 × HTD 5M palet, 40 diş kasnak, eksen 400 mm, 0,08 m/s; önde yaylı tek rulo fırça, Ø90 × 450 mm; 15° nominal / 20° üst sınır | Şasi Tasarım Raporu Rev5 (22.12.2026, dört ekip üyesi adına). Fırça çapı ve hesap kabulleri: `mekanik/hesaplar/rev5/` | BBA (Rev5) | Geçerli – kütle tartılmadı; hız ve kasnak yarıçapı geri hesap. ≤ 10 kg hedefi sonraki LiFePO4'lü sürüm için |
-| 22 | 22.12.2026 | Rev5 elektrik: 3 × 24 V, 23,87 rpm sonsuz vidalı motor; prototipte 2 × 12 V 7 Ah seri kuru akü; ESP32-WROOM-32D, 3 × BTS7960B; bağımsız harici watchdog + donanım E-stop | Motor ve akü: Rev5 raporu. Denetleyici ve sürücü: BBA'nın Rev5 brifingi | BBA (Rev5) | Geçerli – elektrik ayrıntısı ve parçalar → #24. Elektrik raporu yürüyüşte 200:1 (yükte 30 rpm), fırçada 100:1 (yükte 60 rpm) motor öneriyor. Bağımsız watchdog şemada yok; şarj çözümü açık |
-| 23 | 22.12.2026 | Rev5 hareket: kuru tırmanma, yatay satırlarda ıslak temizlik; yalnız ileri, R = 0,50 m yay dönüş | BBA'nın Rev5 brifingi; benzetim: `firmware/simulasyon/webots_rev5/` | BBA (Rev5) | Geçerli – yalnız kinematik benzetimde tamamlandı; iki fizikli rota denemesi başarısız, sürtünme ölçülmedi |
+| 21 | 22.12.2026 | Rev5 mekanik: gövde 600 (boy) × 480 (en) × 190 mm, 12,14 kg ara toplam; 2 × HTD 5M palet, 40 diş kasnak, eksen 400 mm, 0,08 m/s; önde yaylı tek rulo fırça, Ø90 × 450 mm; 15° nominal / 20° üst sınır | Şasi Tasarım Raporu Rev5 (22.12.2026, dört ekip üyesi adına). Fırça çapı ve hesap kabulleri: `mekanik/hesaplar/rev5/` | BBA (Rev5) | Geçerli – kütle tartılmadı; hız ve kasnak yarıçapı geri hesap. ≤ 10 kg hedefi sonraki LiFePO4'lü sürüm için. 190 mm artık sınır değil (#27) |
+| 22 | 22.12.2026 | Rev5 elektrik: 3 × 24 V, 23,87 rpm sonsuz vidalı motor; prototipte 2 × 12 V 7 Ah seri kuru akü; ESP32-WROOM-32D, 3 × BTS7960B; bağımsız harici watchdog + donanım E-stop | Motor ve akü: Rev5 raporu. Denetleyici ve sürücü: BBA'nın Rev5 brifingi | BBA (Rev5) | Geçerli – elektrik ayrıntısı ve parçalar → #24. Elektrik raporu yürüyüşte 200:1 (yükte 30 rpm), fırçada 100:1 (yükte 60 rpm) motor öneriyor. Bağımsız watchdog şemada yok (açık not 2) |
+| 23 | 22.12.2026 | Rev5 hareket: kuru tırmanma, yatay satırlarda ıslak temizlik; yalnız ileri, R = 0,50 m yay dönüş | BBA'nın Rev5 brifingi; benzetim: `firmware/simulasyon/webots_rev5/` | BBA (Rev5) | **Kısmen geçersiz** → #28: "yalnız ileri" kısıtı kalktı. Yay dönüş yalnız kinematik benzetimde tamamlandı; iki fizikli rota denemesi başarısız, sürtünme ölçülmedi |
 | 24 | 31.12.2026 | Rev5 elektrik-elektronik ve pano bağlantıları tamamlandı (`elektrik/`): 24 V (2× 12 V 7 Ah seri), F0 30 A + Q1 25/30 A DC kesici, FL-2 50 A/75 mV şönt + INA226 (R100 sökülü, 0,0015 Ω), K1 (24 V 40 A oto röle) + K2 (MY4, 1 sn 100 Ω 5 W ön dolumlu) donanımsal E-Stop/Start mühürleme; 3× BTS7960B (VCC 3,3 V, 1.5KE33A TVS, fırça LPWM=GND), D4184 + 1N5408 valf, XL4015 (1N5819 USB korumalı), BNO055 pusulasız IMU modu; 18 sinyal doğrudan ESP32-WROOM-32D'de (`MCP23017`, `INA219` ve `LR7843` çıkarıldı). Pano: `250×200×110 mm` (tercihen `150 mm`) IP65 ABS + yan duvar PG rakorları; akü kutusu: `190×150×120 mm` | Tüm detay, 88 kablo haritası, 18 GPIO pin tablosu, KiCad şeması ve smoke test kodu `elektrik/` klasöründedir. Yazılım/simülasyon (BBA) ve CAD yerleşim çizimi (YSY) bu ölçü ve bağlantıları baz almalıdır | MET | Geçerli (CAD kutu sığma kontrolü ve pin eşlemesi yapılacak) |
 | 25 | 31.12.2026 | **Sensör & Manevra Güncellemesi (Karar aşamasında):** Ön kenarlar için **2× hafif IP67 uzun makaralı mikro limit switch (NO kontak, PC817 izolasyonlu)**, arka kenar için **1× Keyence LR-ZB250AN (NPN, PC817 izolasyonlu)** elektrik şemasına işlendi. LV-N12N/LV-S41 (LV-N11N ana ünite olmadığı için), CZ renk sensörleri ve Balluff sistemden çıkarıldı | Limit switch ıslak cam ve güneş parlamasından etkilenmez; arka LR-ZB250AN ise satır sonundaki olası **geri adım / geri manevra** senaryosunda arka kenar emniyeti sağlar. Simülasyon (BBA) ve ön/arka braket CAD çizimi (YSY) bu düzene göre değerlendirilmelidir | MET | **Karar aşamasında** – Ekip (BBA, YSY, YTS) bu düzeni görerek simülasyon ve çizim yapacaktır |
+| 26 | 31.12.2026 | Şarj istasyonu projeden tamamen çıkarıldı (kontak, V kılavuz, IR işaret, istasyon kartı). Akü sökülerek şarj edilir | YTS'nin bildirimi; elektrik raporu da böyle kurulu | YTS | Geçerli – su panosu ve damacana sürüyor. Açılan sorular aşağıda |
+| 27 | 31.12.2026 | Robot yüksekliği için sınır yok; 190 mm yalnız CAD'deki mevcut değer | Pano (110–150 mm) ve akü kutusu yer tutuculardan büyük (#24) | YTS | Geçerli |
+| 28 | 31.12.2026 | Geri gitme ve yerinde dönüş yasak değil | Manevra seçimi serbest kalsın; #25 ve yeni benzetimler ikisini de kullanıyor | YTS | Geçerli – kenar güvenliği aynen sürer; tutunma ölçülmedi |
 
 ## Rev5'e göre güncellenecek yerler
 
@@ -38,25 +41,26 @@ Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; R
 |---|---|---|---|
 | Fırça motoru: `mekanik/cad/rev5/` | YSY | CAD'deki 40/20 kasnak 23,87 rpm motorla ≈48 rpm verir | Elektrik raporundaki 100:1 motorla (yükte 60 rpm) aynı kasnak 120 rpm verir. Yay, üst kapak ve sıçrama perdesi çizilmedi. `mekanik/cad/sasi_rev4*` eski tasarımdır |
 | `mekanik/hesaplar/hesaplar_rev3.py`, `hesaplar_rev4.py`, `fig_*.png` | YSY | 20°, 0,15 m/s, 12 V motor, LiFePO4, 8,6–9,3 kg (Rev4) | `mekanik/hesaplar/rev5/`: 15°, 0,08 m/s, 12,14 kg. Hidrolik için taslak `istasyon/hidrolik_pano/`; rüzgâr hesabı Rev5'te yok |
-| Şarj istasyonu: `istasyon/README.md` | YTS, MET | 14,6 V CC/CV LiFePO4 şarj, kontaklı istasyon | **24 V kuru aküyle uyumsuz, bağlanmamalı.** Elektrik raporu: akü sökülür, 24 V kurşun-asit cihazla (28,8–29 V, ≤ 1,75 A) şarj edilir. Kontak ve IR alıcı şemada yok |
-| Pano ve akü kutusu: `mekanik/cad/rev5/` | YSY, MET | Pano yer tutucusu 240×190×90 mm, akü çıplak 151 mm | Pano 250×200×110 mm (tercihen 150), akü kutusu 190×150×120 mm (#24). 110 mm'lik pano aynı yerde robotu 190 mm'nin biraz üstüne çıkarır |
+| Pano ve akü kutusu: `mekanik/cad/rev5/` | YSY, MET | Pano yer tutucusu 240×190×90 mm, akü çıplak 151 mm | Pano 250×200×110 mm (tercihen 150), akü kutusu 190×150×120 mm (#24). 110 mm'lik pano aynı yerde robotu 190 mm'nin biraz üstüne çıkarır; yükseklik sınırı olmadığı için sorun değil (#27), CAD ve ağırlık merkezi güncellenmeli |
 | Malzeme listesi: `bom/GES_Robotu_BOM_v2.xlsx` | YTS, MET | Rev3 parçaları | Akü, motor, sürücü, ESP32, kasnak, kayış, fırça ve şasi parçaları |
 | Kenar algılama | MET, BBA, YSY | CAD ve `webots_rev5` önde 2 Keyence lazer kullanıyor | Önde 2 limit switch, arkada LR-ZB250AN (#25, karar aşamasında). Braketler çizilmedi |
 | Watchdog | MET, BBA | #22: bağımsız harici watchdog | Şemada yok. ESP32'nin kendi watchdog'u var, E-stop rölesi yazılımdan bağımsız. Yeterli olup olmadığına karar verilmeli |
-| Enkoder | MET, BBA | Yazılım iskeleti, benzetimler ve #10 iki palet enkoderi varsayar | Şemada ve 18 sinyalde enkoder yok, yalnız GPIO14 boş |
+| Yay dönüş kısıtı: `firmware/simulasyon/webots_rev5/`, `mekanik/hesaplar/rev5/` | BBA | Benzetim ve MATLAB hesabı yalnız ileri giden yay dönüşünü inceler | Geri gitme ve yerinde dönüş serbest (#28). Mevcut sonuçlar geçerli, yeni manevrayı kapsamaz |
+| Enkoder | MET, BBA | Yazılım iskeleti, benzetimler ve #10 iki palet enkoderi varsayar | Gerekiyorsa olacak; parça ve pinler konuşulacak. Şemada ve 18 sinyalde yok, yalnız GPIO14 boş |
 | Telemetri alanları: `docs/telemetri.md` | YTS, MET | `kir_on`, `kir_arka`, `sicaklik_bat`, `firca_akim_a` | Şemada CZ ve DS18B20 yok; INA226 yalnız toplam akımı ölçer. Bu alanlar boş kalır |
 | Haberleşme kaybı süresi (#9) | BBA, YTS | Depo: 3 s sonra pompa kapanır | Geçerli; benzetimde robot 0,25 s ACK kaybında duruyor. İki süre birlikte tanımlanmalı |
-| Durum adları: `docs/telemetri.md`, `uygulama/public/app.js`, `denemeler/TelemetriDeneme/` | YTS, BBA | BEKLEMEDE, TIRMANIYOR, TEMIZLIYOR, DONUYOR (istasyona dönüş), SARJ, HATA, ACIL_STOP | BEKLEME, KURU_TIRMANMA, YATAY_TEMIZLIK, YAY_DONUS, UST_SATIRA_GECIS, ACIL_DURUS. Eşleme gerekli; istasyona dönüş, şarj ve hata durumu Rev5'te yok |
+| Durum adları: `docs/telemetri.md`, `uygulama/public/app.js`, `denemeler/TelemetriDeneme/` | YTS, BBA | BEKLEMEDE, TIRMANIYOR, TEMIZLIYOR, DONUYOR (geri dönüş), HATA, ACIL_STOP | BEKLEME, KURU_TIRMANMA, YATAY_TEMIZLIK, YAY_DONUS, UST_SATIRA_GECIS, ACIL_DURUS. Eşleme gerekli; geri dönüş ve hata durumu Rev5'te yok |
 | Batarya bakım eşiği: `docs/telemetri.md` | YTS | LiFePO4, 2000 döngü (belgede ve uygulamada notla işaretli) | Kuru akü için eşik belirlenmeli |
 | Rampa deneyi: `testler/README.md` | Ortak | 20° rampa torku | 15° nominal + 20° üst sınır |
 | Raporlar: `docs/raporlar/` | MET | R1–R3 eski tasarımı anlatır | Teslim edilmiş raporlar kayıt olarak kalabilir; yeni raporlar Rev5'i kullanmalı |
 
-## Açık notlar (elektrik, 31.12.2026)
+## Açık notlar (31.12.2026)
 
-Elektrik raporuna uyum sırasında çıkan, ekipçe netleşmesi gereken konular. Karar değildir.
+Netleşmesi gereken konular. Karar değildir.
 
-1. **Palet enkoderi:** Şemada ve pin tablosunda yok, yalnız GPIO14 boş. Hız ve konum kontrolü enkodere dayanıyor (#10). Eklenecek mi, eklenecekse hangi pinlere?
-2. **Bağımsız watchdog (#22):** Şemada yok. K1/K2 rölesi ile ESP32'nin kendi watchdog'u yeterli sayılacak mı?
-3. **Geri manevra:** #23 geri gitmeyi ve yerinde dönmeyi yasaklıyor; #25 ve yeni benzetimler ikisini de kullanıyor. Hangisi geçerli?
-4. **Şarj:** #12'deki kontaklı istasyon şemada yok; rapora göre akü sökülerek şarj ediliyor. İstasyon kontağı sonradan eklenecek mi?
-5. **Pano boyutu:** 110 mm'lik pano robotu 190 mm'nin biraz üstüne çıkarıyor, 150 mm daha da fazla. Yükseklik mi, pano yeri mi değişecek?
+1. **Palet enkoderi:** Paletlerin döndürülmesi için gerekiyorsa kesin olacak. Parça, sayı ve pinler konuşulacak; şemada yok, yalnız GPIO14 boş.
+2. **Bağımsız watchdog (#22):** Şemada yok. K1/K2 rölesi ile ESP32'nin kendi watchdog'u yeterli sayılacak mı? YTS, BBA'ya soracak.
+3. **Uygulamaya veriyi kim yollayacak?** Önceden istasyon ESP32'si köprüydü (#17), istasyon kalktı (#26). Depo kartı bu işi üstlenebilir mi?
+4. **Görev bitince robot nereye gidecek?** İstasyona dönüş kalktı; bitiş yeri ve robotun panelden nasıl alınacağı tanımlı değil.
+
+Kapananlar: geri manevra (#28), istasyon şarjı (#26), pano yüksekliği (#27).
