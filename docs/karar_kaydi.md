@@ -32,7 +32,7 @@ Tasarım kararları burada tutulur. Kayıt bir izin süreci değildir; herkes ka
 | 26 | 31.12.2026 | Şarj istasyonu projeden tamamen çıkarıldı (kontak, V kılavuz, IR işaret, istasyon kartı). Akü sökülerek şarj edilir | YTS'nin bildirimi; elektrik raporu da böyle kurulu | YTS | Geçerli – su panosu ve damacana sürüyor. Açılan sorular aşağıda |
 | 27 | 31.12.2026 | Robot yüksekliği için sınır yok; 190 mm yalnız CAD'deki mevcut değer | Pano (110–150 mm) ve akü kutusu yer tutuculardan büyük (#24) | YTS | Geçerli |
 | 28 | 31.12.2026 | Geri gitme ve yerinde dönüş yasak değil | Manevra seçimi serbest kalsın; #25 ve yeni benzetimler ikisini de kullanıyor | YTS | Geçerli – kenar güvenliği aynen sürer; tutunma ölçülmedi |
-| 29 | 31.12.2026 | Motorlar dahili enkoderli alınacak, ayrı palet enkoderi eklenmeyecek | Hız ve konum kontrolü enkodere dayanıyor (#10); enkoderli motor bunu karşılar | MET | Geçerli – enkoder bağlantısı şemada yok (açık not 1). Elektrik raporunun satın alma satırında "enkoderli" yazmıyor, siparişte belirtilmeli |
+| 29 | 31.12.2026 | Motorlar dahili enkoderli alınacak, ayrı palet enkoderi eklenmeyecek | Hız ve konum kontrolü enkodere dayanıyor (#10); enkoderli motor bunu karşılar | MET | Geçerli – enkoder bağlantısı şemada yok (açık not 1). Alınacak motorun enkoderli olduğunu MET sorup doğruladı |
 
 ## Rev5'e göre güncellenecek yerler
 
