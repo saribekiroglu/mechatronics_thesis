@@ -6,7 +6,7 @@ Sahipler: YTS, MET.
 
 - Her kalemde nerede durduğu, nasıl bağlandığı ve durumu yazar: **KESİN**, **VARSAYIM**, **ÖNERİ** (tasarımda eksikti, eklendi) veya **AÇIK** (seçilmedi).
 - Kodlar (M01, T01, P01, C01…) [3B çizimdeki](https://claude.ai/artifact/AUSs7RfHDakWgr2mWS46Z1) kodlarla aynıdır. Çizim özel bağlantıdır, YTS paylaşınca açılır.
-- Kütleler çizimden ve kataloglardan gelir, tartılmadı. Fiyat yoktur.
+- Kütleler çizimden ve kataloglardan gelir, tartılmadı. Fiyat ve link yalnız "Mağaza linkleri" sayfasındadır: MET'in listesinde olmayan parçalar, 31.12.2026 araması.
 - Karar bekleyen konular "Açık konular" sayfasındadır.
 
 Rev3'e ait eski `GES_Robotu_BOM_v2.xlsx` silindi; gerekirse git geçmişinden alınabilir.
