@@ -229,7 +229,7 @@ L(96, 71, 108, 71, w=.4); blok(108, 65, 28, 12, 'LS1', 'şamandıra'); L(136, 71
 L(108, 60, 97.5, 60, w=.4); ok(96.6, 60, 'l'); T(110, 59, 'PT1 ve FT1 sinyali (5 V ise gerilim bölücüyle 3,3 V)', 2.4)
 T(62, 51.5, 'MOSFET girişinden GND’ye 10 kΩ: kablo koparsa pompa durur.', 2.4); T(62, 48, 'ESP32, LS1’in durumunu da okur (su bitti bilgisi).', 2.4)
 R(12, 13, 178, 27, GRI, .3, None, (4, 2)); T(14, 35.5, 'ROBOT, 24 V', 2.8, 'B', k=GRI)
-blok(16, 18, 40, 13, 'Acil stop hattı', 'watchdog dahil'); L(56, 24.5, 70, 24.5, k=YB, w=.6); blok(70, 18, 26, 13, 'SV1', '24 V vana'); L(96, 24.5, 112, 24.5, w=.6); blok(112, 18, 32, 13, 'LR7843', 'robot ESP32 sürer'); L(144, 24.5, 152, 24.5, 152, 21, w=.6); L(149, 21, 155, 21, w=.5); L(150, 19.8, 154, 19.8, w=.4); L(151, 18.6, 153, 18.6, w=.3)
+blok(16, 18, 40, 13, 'Acil stop hattı', 'K1 rölesi keser'); L(56, 24.5, 70, 24.5, k=YB, w=.6); blok(70, 18, 26, 13, 'SV1', '24 V vana'); L(96, 24.5, 112, 24.5, w=.6); blok(112, 18, 32, 13, 'D4184', 'robot ESP32 sürer'); L(144, 24.5, 152, 24.5, 152, 21, w=.6); L(149, 21, 155, 21, w=.5); L(150, 19.8, 154, 19.8, w=.4); L(151, 18.6, 153, 18.6, w=.3)
 T(158, 24, 'Bobine ters 1N5408', 2.4)
 T(196, 104, 'İki tarafın', 2.8, 'B'); T(196, 100, 'beslemesi ayrı.', 2.8, 'B'); T(196, 94, 'Aralarında yalnız', 2.6); T(196, 90.4, 'hortum ve', 2.6); T(196, 86.8, 'ESP-NOW var.', 2.6)
 c.showPage(); c.save()

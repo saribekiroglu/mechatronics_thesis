@@ -20,7 +20,7 @@ static_assert(sizeof(AP_SIFRE) > 8, "secrets.h: AP_SIFRE en az 8 karakter olmali
 const int CALIS_PIN = 2;                       // kart üstündeki LED
 const int SDA_PIN = 21, SCL_PIN = 22;
 const int KENAR_SOL_PIN = 34, KENAR_SAG_PIN = 35; // elektrik/ pin tablosu; PC817 çıkışı, LOW = panel var
-const bool KENAR_TAKILI = false;               // Keyence sensörler bağlanınca true yapın
+const bool KENAR_TAKILI = false;               // Kenar switch'leri bağlanınca true yapın
 const uint8_t INA_ADRES = 0x40;
 const float SONT_OHM = 0.075f / 50.0f;         // 50 A / 75 mV şönt
 const uint32_t TELEFON_SURE_MS = 3000;         // bu süre telefondan istek gelmezse durur

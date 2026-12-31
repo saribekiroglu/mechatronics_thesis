@@ -24,11 +24,11 @@ Robot ve depo verilerini ESP-NOW ile istasyona yollar; istasyon ESP32 telefon ho
 |---|---|---|
 | `durum` | BEKLEMEDE / TEMIZLIYOR / TIRMANIYOR / DONUYOR / SARJ / HATA / ACIL_STOP | Robot durum makinesi |
 | `batarya_yuzde`, `batarya_v`, `akim_a` | %, V, A | INA226 (akım sayma) |
-| `sicaklik_bat` | °C | DS18B20 |
+| `sicaklik_bat` | °C | DS18B20; elektrik şemasında yok, boş kalır |
 | `su_litre`, `su_dk_kaldi` | L, dk | Damacana tartısı (yük hücresi + HX711); kalan = su / ortalama debi |
 | `sira`, `konum_m` | –, m | Yapılandırılmış harita + enkoder |
-| `kir_on`, `kir_arka` | ham değer | Keyence CZ-V21A (H35S fırça önü, H32 arkası) |
-| `firca_akim_a` | A | Fırça motoru akımı (yıpranma trendi için) |
+| `kir_on`, `kir_arka` | ham değer | Keyence CZ-V21A (H35S fırça önü, H32 arkası). Elektrik şemasında yok (#25), kesinleşirse boş kalır |
+| `firca_akim_a` | A | Fırça motoru akımı (yıpranma trendi için); INA226 yalnız toplam akımı ölçer, ayrı ölçüm yok |
 | `ts` | ms (Unix) | İstasyon saati (NTP) |
 
 ## `istasyon` alanları
