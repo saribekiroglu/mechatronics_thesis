@@ -106,10 +106,10 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 - Yükseklik artarsa ağırlık merkezi de yükselir; eğim hesapları 75 mm ağırlık merkezine göredir.
 - Fırça yayı seçilmedi; hesaplanan sürüş seçim torku (SF = 2) 12,14 kg'da ≈17,4, 17 kg'da ≈23,1 kgf·cm (15°); 17 kg ve 20°'de ≈28,3.
 - Elektrik raporundaki en az 2,12 N·m (≈21,6 kgf·cm) motor şartı 17 kg için düşük kalıyor. Enkoderli motorun torku satıcıdan doğrulanmadı.
-- Üst kapak ve sıçrama perdesi tasarımda yok; ıslak fırça panonun önünde.
+- Üst kapak tasarımda yok. Islak fırça ile pano arasına sıçrama perdesi çizildi (#33, öneri; SolidWorks'te yok, denenmedi).
 - Hortum çekme yükü yönetilmezse motor yetersiz kalıyor.
 - BNO055 üreticide "yeni tasarımlarda önerilmez" durumunda.
 - ZEMZEM pompa değerleri doğrulanmadı; güncel malzeme listesinde yalnız mekanik parçaların bir kısmı için fiyat var.
-- Ayrıntılı çizimde (#30) toplam 13,8 kg çıktı; kablo, hortum, yay ve kapak hariç. 17 kg sınırına ≈3,2 kg pay var, tartılmadı.
+- Ayrıntılı çizimde (#30, #33) toplam 13,9 kg çıktı; kablo, hortum, yay ve kapak hariç. 17 kg sınırına ≈3,1 kg pay var, tartılmadı.
 - 190×150×120 mm akü kutusu Rev5 tepsisine sığmıyor; çizimde kutu 90° çevrildi, tepsi 196 mm'ye genişletildi (öneri).
 - Elektrik panosu (250×200×110–150 mm) ve akü kutusu (190×150×120 mm) CAD'deki yer tutuculardan büyük; sığma kontrolü yapılmadı.

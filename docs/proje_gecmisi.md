@@ -66,6 +66,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 - İş paylaşımı değişti: mekanik YSY'den YTS'ye geçti. Nedeni ve YSY'nin yeni alanı kayıtlı değil.
 - Malzeme listesinde MET'in raporundaki satın alma listesinin esas alınmasına, eski Excel listesinin yeni liste bitince silinmesine karar verildi.
 - Yeni malzeme listesi (`bom/GES_Robotu_BOM_v3_Rev5.xlsx`) ve cıvatasına kadar 3B çizim hazırlandı, eski Excel silindi (#30). Çizimde akü kutusunun Rev5 tepsisine sığmadığı, kütlenin 13,8 kg'a çıktığı ve arka lazerin palete çok yakın olduğu görüldü (çizimdeki lens merkezi paletin ucundan ≈20 mm geride).
+- Bunun üzerine arka lazer braketi 40 mm uzatıldı ve fırça ile pano arasına sıçrama perdesi çizildi (#33, öneri). Kütle 13,9 kg oldu.
 - Ağırlık üst sınırı 13 kg'dan 17 kg'a çıkarıldı (#31). 17 kg'da motorun seçim torku 15°'de ≈23,1, 20°'de ≈28,3 kgf·cm oluyor.
 - Rev3 ve Rev4'e ait hesap, model ve raporlar `arsiv/` klasörüne taşındı (#32). 3B çizim elektrik şemasıyla karşılaştırıldı: 83 parça ve 18 sinyal uyuşuyor, enkoder bağlantısı iki tarafta da eksik.
 
@@ -155,9 +156,9 @@ Hiçbiri ölçüm değildir; sürtünme değerleri kabuldür.
 - **Görev bitince robot nereye gidecek, panelden nasıl alınacak?**
 - **#25 sensör düzeni** karar aşamasında. Kir tespitinin yerine ne geleceği de belli değil.
 - **Sürtünme:** Islak ve kuru camda ölçülmedi. 15° için 0,43 gerekiyor, ıslak cam kabulü 0,40.
-- **Çizilmeyenler:** Fırça yayı, üst kapak, alt yan kapaklar, sıçrama perdesi. Limit switch ve arka lazer braketleri 3B çizimde öneri olarak var, SolidWorks'te yok.
+- **Çizilmeyenler:** Fırça yayı, üst kapak, alt yan kapaklar. Limit switch ve arka lazer braketleri ile sıçrama perdesi 3B çizimde öneri olarak var, SolidWorks'te yok.
 - **Motor torku:** 17 kg için enkoderli motorun nominal torku 15°'de en az ≈23, 20°'de ≈28 kgf·cm olmalı. Satıcıdan doğrulanmadı.
-- **Akü tepsisi, arka lazer mesafesi:** Malzeme listesinin "Açık konular" sayfasında karar bekliyor.
+- **Akü tepsisi:** Malzeme listesinin "Açık konular" sayfasında karar bekliyor.
 
 ## Bu dosya nasıl güncellenir?
 
