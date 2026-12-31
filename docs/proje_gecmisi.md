@@ -66,6 +66,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 - İş paylaşımı değişti: mekanik YSY'den YTS'ye geçti. Nedeni ve YSY'nin yeni alanı kayıtlı değil.
 - Malzeme listesinde MET'in raporundaki satın alma listesinin esas alınmasına, eski Excel listesinin yeni liste bitince silinmesine karar verildi.
 - Yeni malzeme listesi (`bom/GES_Robotu_BOM_v3_Rev5.xlsx`) ve cıvatasına kadar 3B çizim hazırlandı, eski Excel silindi (#30). Çizimde akü kutusunun Rev5 tepsisine sığmadığı, kütlenin 13,8 kg'a çıktığı ve arka lazerin palete 28 mm kaldığı görüldü.
+- Ağırlık üst sınırı 13 kg'dan 17 kg'a çıkarıldı (#31). 17 kg'da motorun seçim torku 15°'de ≈23,1, 20°'de ≈28,3 kgf·cm oluyor.
 
 ## Vazgeçtiklerimiz
 
@@ -77,7 +78,8 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 | Raylı transfer tablası (sıra değiştirmek için) | Robotun kendi dönüşü | Ray ve tabla istemiyor, daha ucuz (R4: tabla için ≈3.450 TL ayrılmıştı). R4 taslağındaki puanlama yakın: 3,45'e 3,30 |
 | 700 × 500 mm, sonra 500 × 600 mm gövde | 600 × 480 mm (#21) | Neden kayıtlı değil; Rev5 raporu yalnız "güncel robot ölçüsü" der |
 | 190 mm yükseklik sınırı | Sınır yok (#27) | Elektrik panosu ve akü kutusu CAD'deki yerlerinden büyük çıktı |
-| ≤ 10 kg hedefi (prototip için) | 12,14 kg, hesap sınırı 13 kg | Ucuz olduğu için seçilen kuru akü ağır. 10 kg hedefi LiFePO4'lü sonraki sürüme kaldı |
+| ≤ 10 kg hedefi (prototip için) | 12,14 kg, hesap sınırı 13 kg, sonra 17 kg (#31) | Ucuz olduğu için seçilen kuru akü ağır. 10 kg hedefi LiFePO4'lü sonraki sürüme kaldı |
+| 13 kg ağırlık sınırı | 17 kg (#31) | Ayrıntılı çizimde robot 13,8 kg çıktı |
 | 0,15 m/s hız | 0,08 m/s | Neden kayıtlı değil |
 | 20° çalışma eğimi | 15° nominal, 20° üst sınır | Neden kayıtlı değil |
 | "Kuru tırman, ıslak in" (#14) | Kuru tırman, yatay satırlarda ıslak temizle (#23) | Kuru tırmanma kaldı, çünkü ıslak camda çekiş yetmiyor. Satırların neden yatay olduğu kayıtlı değil |
@@ -153,7 +155,8 @@ Hiçbiri ölçüm değildir; sürtünme değerleri kabuldür.
 - **#25 sensör düzeni** karar aşamasında. Kir tespitinin yerine ne geleceği de belli değil.
 - **Sürtünme:** Islak ve kuru camda ölçülmedi. 15° için 0,43 gerekiyor, ıslak cam kabulü 0,40.
 - **Çizilmeyenler:** Fırça yayı, üst kapak, alt yan kapaklar, sıçrama perdesi. Limit switch ve arka lazer braketleri 3B çizimde öneri olarak var, SolidWorks'te yok.
-- **Akü tepsisi, arka lazer mesafesi, kütle:** Malzeme listesinin "Açık konular" sayfasında karar bekliyor.
+- **Motor torku:** 17 kg için enkoderli motorun nominal torku 15°'de en az ≈23, 20°'de ≈28 kgf·cm olmalı. Satıcıdan doğrulanmadı.
+- **Akü tepsisi, arka lazer mesafesi:** Malzeme listesinin "Açık konular" sayfasında karar bekliyor.
 
 ## Bu dosya nasıl güncellenir?
 

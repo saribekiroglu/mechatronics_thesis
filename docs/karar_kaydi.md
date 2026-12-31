@@ -34,6 +34,7 @@ Tasarım kararları burada tutulur. Kayıt bir izin süreci değildir; herkes ka
 | 28 | 31.12.2026 | Geri gitme ve yerinde dönüş yasak değil | Manevra seçimi serbest kalsın; #25 ve yeni benzetimler ikisini de kullanıyor | YTS | Geçerli – kenar güvenliği aynen sürer; tutunma ölçülmedi |
 | 29 | 31.12.2026 | Motorlar dahili enkoderli alınacak, ayrı palet enkoderi eklenmeyecek | Hız ve konum kontrolü enkodere dayanıyor (#10); enkoderli motor bunu karşılar | MET | Geçerli – enkoder bağlantısı şemada yok (açık not 1). Alınacak motorun enkoderli olduğunu MET sorup doğruladı |
 | 30 | 31.12.2026 | Güncel malzeme listesi `bom/GES_Robotu_BOM_v3_Rev5.xlsx`; eski `GES_Robotu_BOM_v2.xlsx` silindi | Liste MET'in alım listesine ve Rev5 çizimine dayanıyor; v2 Rev3 parçalarını anlatıyordu | YTS | Geçerli – listede ÖNERİ yazan parçalar (genişletilmiş akü tepsisi, avara ve kol rulmanları, vana braketi, sensör braketleri) henüz karar değildir |
+| 31 | 31.12.2026 | Robotun ağırlık üst sınırı 13 kg'dan 17 kg'a çıkarıldı | Ayrıntılı çizim 13,8 kg çıktı (#30) ve kablo, hortum, yay, kapak daha eklenecek | YTS | Geçerli – motor seçim torku (SF = 2) 15°'de 23,1, 20°'de 28,3 kgf·cm olur; elektrik raporundaki en az 2,12 N·m (≈21,6 kgf·cm) şartı düşük kalır (MET). Hesap: `mekanik/hesaplar/rev5/README.md`. Webots tırmanma denemeleri 13 kg'a kadardır |
 
 ## Rev5'e göre güncellenecek yerler
 

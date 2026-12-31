@@ -1,4 +1,4 @@
-%% GES robotu Rev5: 10 / 12 / 12.14 / 13 kg, 0-25 derece duyarlilik
+%% GES robotu Rev5: 10 / 12 / 12.14 / 13 / 17 kg, 0-25 derece duyarlilik
 % Bagimsiz script. Yalniz temel MATLAB; ek toolbox gerekmez.
 % Firca + hortum + ivme iceren cikis, uygulanacak guvenli rota degildir.
 clearvars; close all; clc;
@@ -33,8 +33,8 @@ disp(nominal);
 expected12=[117.72 30.47 113.71 103.71 3.11 44.98 .85 1.69 0.434];
 tolerances=[0.005*ones(1,8) 0.0005];
 assert(all(abs(rows(2,2:10)-expected12)<=tolerances),'12 kg kontrolu basarisiz.');
-assert(all(abs(rows(:,9)-[1.465708;1.693344;1.709278;1.807162])<1e-6),'Rev5 tork tablosu uyusmuyor.');
-assert(all(abs(rows(:,10)-[0.459345;0.433709;0.432261;0.424110])<1e-6),'Tutunma tablosu uyusmuyor.');
+assert(all(abs(rows(:,9)-[1.465708;1.693344;1.709278;1.807162;2.262433])<1e-6),'Rev5 tork tablosu uyusmuyor.');
+assert(all(abs(rows(:,10)-[0.459345;0.433709;0.432261;0.424110;0.397756])<1e-6),'Tutunma tablosu uyusmuyor.');
 omega=v/r; n=omega*60/(2*pi);
 Tb=Fb*0.045; Pb=Tb*(120*2*pi/60);
 muBare=tand(15); Kbare=0.40/muBare;
@@ -50,7 +50,7 @@ fprintf('omega=%.2f rad/s; n=%.2f rpm; Tb=%.3f Nm; 2Tb=%.3f Nm; Pb=%.2f W\n',ome
 fprintf('Yalin: mu=%.6f; K=%.6f. Fren kabuluyla durus=%.2f mm.\n',muBare,Kbare,1000*sStop);
 fprintf('Rev5: 21 mm tarihsel rapor referansi; yeni hizla hesap %.2f mm. Fren a=0.20 ise %.1f mm.\n',1000*sStop,1000*sUsingMotionAccel);
 fprintf('L=%.3f m, B=%.3f m. Pivot yasagi rota kuralidir; bu 1B model pivotu kanitlamaz.\n',L,B);
-colors=lines(4); labels={'10 kg hedef','12 kg nominal','12.14 kg Rev5 ara toplam','13 kg ust sinir'};
+colors=lines(numel(masses)); labels={'10 kg hedef','12 kg nominal','12.14 kg Rev5 ara toplam','13 kg eski sinir','17 kg ust sinir'};
 f=figure('Color','w','Position',[80 80 1250 430]);
 if isprop(f,'Theme'), f.Theme='light'; end
 subplot(1,3,1); hold on;

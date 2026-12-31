@@ -32,7 +32,7 @@ Güncel tasarım: **Rev5 (22.12.2026)**. Başlangıç noktasıdır, ekip üyeler
 
 | Konu | Karar |
 |---|---|
-| Boyut / kütle | 600 (boy) × 480 (en) × 190 mm (CAD'deki değer; **yükseklik için sınır yok**, #27). 12,14 kg **ara toplam** (cıvata, köşebent, kablo, kapak hariç; tartılmadı), hesap üst sınırı 13 kg. ≤ 10 kg hedefi sonraki LiFePO4'lü sürüm içindir |
+| Boyut / kütle | 600 (boy) × 480 (en) × 190 mm (CAD'deki değer; **yükseklik için sınır yok**, #27). 12,14 kg **ara toplam** (cıvata, köşebent, kablo, kapak hariç; tartılmadı), hesap üst sınırı **17 kg** (#31, önceden 13). ≤ 10 kg hedefi sonraki LiFePO4'lü sürüm içindir |
 | Şasi | 20×20 sigma profil + Al 5754 levha, 2,78 kg |
 | Panel eğimi | 15° nominal, 20° tasarım üst sınırı |
 | Yürüyüş | 2 × HTD 5M palet (1000-5M kayış), 40 diş kasnak, eksen 400 mm, hedef 0,08 m/s. Motor: 24 V 5840-31ZY 200:1, yükte 30 rpm (elektrik raporu; ≈0,10 m/s eder, hız PWM ile düşürülür). Motorlar **dahili enkoderli** alınacak, ayrı palet enkoderi yok (#29); **enkoder kabloları şemada ve pin tablosunda yok, açık konu** |
@@ -96,18 +96,19 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 
 ## Açık riskler (bilgi amaçlı)
 
-- 12,14 kg ara toplamdır; satın alınan parçaların kütleleri tahmin. 13 kg sınırına 0,86 kg pay kalıyor.
+- 12,14 kg ara toplamdır; satın alınan parçaların kütleleri tahmin. Üst sınır 17 kg (#31).
 - Sürtünme ölçülmedi. 12,14 kg ve 15° için gereken μ = 0,432; ıslak cam senaryosu μ = 0,40 bunun altında → rampa testi gerekli.
 - Tam rota yalnız kinematik benzetimde tamamlanıyor. İki fizikli rota denemesi `ACIL_DURUS` ile bitiyor, konum hatası ≈1,36 m.
 - Robot yazılımı iskelettir: çıkışlar kapalı, donanımda denenmedi. `APPROACH = 0,28 m`, R = 0,50 m dönüş için kısa (en az 0,464 m).
 - Konum ve hız kontrolü enkodere dayanıyor; motorlar enkoderli alınacak (#29) ama enkoder bağlantısı şemada yok. A/B okumak 4 pin ister, yalnız GPIO14 boş.
 - Geri giderken arkayı tek sensör (LR-ZB250AN) görüyor; yerinde dönüşün ıslak camdaki tutunması ölçülmedi.
 - Yükseklik artarsa ağırlık merkezi de yükselir; eğim hesapları 75 mm ağırlık merkezine göredir.
-- Fırça yayı seçilmedi; hesaplanan sürüş seçim torku ≈17,4 kgf·cm (SF = 2).
+- Fırça yayı seçilmedi; hesaplanan sürüş seçim torku (SF = 2) 12,14 kg'da ≈17,4, 17 kg'da ≈23,1 kgf·cm (15°); 17 kg ve 20°'de ≈28,3.
+- Elektrik raporundaki en az 2,12 N·m (≈21,6 kgf·cm) motor şartı 17 kg için düşük kalıyor. Enkoderli motorun torku satıcıdan doğrulanmadı.
 - Üst kapak ve sıçrama perdesi tasarımda yok; ıslak fırça panonun önünde.
 - Hortum çekme yükü yönetilmezse motor yetersiz kalıyor.
 - BNO055 üreticide "yeni tasarımlarda önerilmez" durumunda.
 - ZEMZEM pompa değerleri doğrulanmadı; güncel malzeme listesinde yalnız mekanik parçaların bir kısmı için fiyat var.
-- Ayrıntılı çizimde (#30) toplam 13,8 kg çıktı; kablo, hortum, yay ve kapak hariç. 13 kg hesap sınırının üstünde, tartılmadı.
+- Ayrıntılı çizimde (#30) toplam 13,8 kg çıktı; kablo, hortum, yay ve kapak hariç. 17 kg sınırına ≈3,2 kg pay var, tartılmadı.
 - 190×150×120 mm akü kutusu Rev5 tepsisine sığmıyor; çizimde kutu 90° çevrildi, tepsi 196 mm'ye genişletildi (öneri).
 - Elektrik panosu (250×200×110–150 mm) ve akü kutusu (190×150×120 mm) CAD'deki yer tutuculardan büyük; sığma kontrolü yapılmadı.

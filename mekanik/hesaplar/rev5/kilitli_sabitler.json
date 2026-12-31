@@ -5,7 +5,7 @@
     "m_nominal_kg": 12,
     "m_range_kg": [
       10,
-      13
+      17
     ],
     "g_m_s2": 9.81,
     "theta_nom_deg": 15,
@@ -58,7 +58,8 @@
       10,
       12,
       12.14,
-      13
+      13,
+      17
     ],
     "brush_width_m": 0.45,
     "theta_design_max_deg": 20,
@@ -122,6 +123,7 @@
     "mu_required": 0.4322609878820142
   },
   "provenance": [
+    "Upper mass limit raised from 13 to 17 kg by decision #31 (31.12.2026); all other values are from the source report. 13 kg is kept only for comparison.",
     "12.14 kg is an incomplete CAD/purchased-part mass budget; fasteners, brackets, wires and cover excluded. Not a weighed finished robot.",
     "r=32 mm and v=0.08 m/s are report back-calculations, not a measured selection; exact HTD radius is 31.831 mm.",
     "B=439 mm derives from 398 mm frame + two 3 mm inner plates + 35 mm gap. Symmetric plate/gap interpretation must be checked in CAD; no direct B dimension in source.",
