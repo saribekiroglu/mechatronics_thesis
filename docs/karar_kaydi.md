@@ -64,7 +64,7 @@ Rev5 güncel tasarımdır. Aşağıdaki yerler henüz eski tasarıma göredir; R
 
 Netleşmesi gereken konular. Karar değildir.
 
-1. **Enkoder bağlantısı:** Motorlar enkoderli alınacak (#29). İki yürüyüş motorunun A/B sinyali 4 pin ister, yalnız GPIO14 boş. Hangi pinlere bağlanacak, beslemesi ve sinyal seviyesi (ESP32 en çok 3,3 V) nasıl olacak?
+1. **Enkoder bağlantısı:** Motorlar enkoderli alınacak (#29). İki yürüyüş motorunun A/B sinyali 4 pin ister, yalnız GPIO14 boş. Pinleri, beslemeyi ve sinyal seviyesini (ESP32 en çok 3,3 V) MET ayarlayacak; o zamana kadar boş bırakılır.
 2. **Bağımsız watchdog (#22):** Şemada yok. K1/K2 rölesi ile ESP32'nin kendi watchdog'u yeterli sayılacak mı? YTS, BBA'ya soracak.
 3. **Uygulamaya veriyi kim yollayacak?** Önceden istasyon ESP32'si köprüydü (#17), istasyon kalktı (#26). Depo kartı bu işi üstlenebilir mi?
 4. **Görev bitince robot nereye gidecek?** İstasyona dönüş kalktı; bitiş yeri ve robotun panelden nasıl alınacağı tanımlı değil.

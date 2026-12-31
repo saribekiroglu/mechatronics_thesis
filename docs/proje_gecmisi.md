@@ -152,7 +152,7 @@ Hiçbiri ölçüm değildir; sürtünme değerleri kabuldür.
 
 ## Hâlâ açık olanlar
 
-- **Enkoder bağlantısı:** Motorlar enkoderli gelecek, ama kabloları şemada yok. 4 pin gerekiyor, 1 pin boş.
+- **Enkoder bağlantısı:** Motorlar enkoderli gelecek, ama kabloları şemada yok. 4 pin gerekiyor, 1 pin boş. MET ayarlayacak.
 - **Bağımsız watchdog:** Yeterli olup olmadığı BBA'ya sorulacak.
 - **Uygulamaya veriyi hangi kart yollayacak?** İstasyon kartı kalktı.
 - **Görev bitince robot nereye gidecek, panelden nasıl alınacak?**
