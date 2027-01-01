@@ -72,8 +72,9 @@ m12=Bent('M12','Sıçrama perdesi',1,1.5,[(-160,83),(-178.5,83),(-178.5,170),(-1
  [(0,10,x+160,5.5,5.5,'tabla') for x in(90,-90)]+[(1,25,200,20,20,'hortum')],mal='Al 5754-H111, 1,5 mm',geo='m12')
 k05=Bent('K05','Arka sensör braketi',1,3,[(300,61),(300,82),(340,82),(340,112)],-1,52,
  [(0,9,x+26,5.5,3,'travers, '+pre) for x in(-18,18)]+[(2,z-82,x+26,3.4,3,'sensör M3, '+pre) for x,z in geo.LH],mal=ALM3,geo='k05')
-s05=Bent('S05','Nozul çubuğu kelepçesi',2,2,[(-300,134),(-300,100.8),(-281,100.8)],1,18,[(0,8,9,5.5,5.5,'ön bar')],mal='Al 5754-H111, 2 mm',geo='s05')
+s05=Flat('S05','Nozul borusu taşıyıcı plakası',2,3,[(0,0),(50,0),(50,52),(0,52)],
+ [H(25+d,10,5.5,nt='ön bar') for d in(-16,16)]+[H(25,39,8.5,nt='boru kelepçesi, M8')],mal=ALM3,geo='s05')
 k01=Bent('K01','Ön sensör braketi',2,3,[(202,116),(202,142),(238,142)],-1,20,
  [(0,10,11,5.5,5.5,'ön bar, HAVŞA Ø10,4×90° (bükümün iç tarafından)')]+[(1,18,y+299,3.4,3.4,'switch tutucu') for y in(-295,-287)],mal=ALM3,geo='k01',pair=True,bcsk=[(0,10,11)])
-FL=[m01,m02,m06,f03]; BN=[m08,m12,m07,k05,s05,k01]
+FL=[m01,m02,m06,f03,s05]; BN=[m08,m12,m07,k05,k01]
 GRUP2=[m01,m02,m06,f03,m08,m12]; BEK=[m07,k01,k05,s05]

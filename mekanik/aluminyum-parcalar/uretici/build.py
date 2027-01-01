@@ -49,7 +49,7 @@ def bekleyen(s):
     page_bent(s,m07,.5,.4,40,205,200,133,'1:2 / 1:2,5',g3,RED,'1',['KARAR BEKLİYOR: genişlik 196 mm, akü kutusu yan çevrildiği için. Kutu alınıp ölçülmeden kesilmeyecek.',bk,kk],[('h',96,299,82,9),('h',118,277,22,-9),('v',22,82,96,-8)],iso=(365,205,75,55),ty=112,ny=98); s.c.showPage()
     page_bent(s,k01,1,1,45,185,190,178,'1:1',g3,RED,A,['KARAR BEKLİYOR: ön kenar sensörü düzeni (karar #25) kesinleşmedi.','Açınım iki parçada da AYNI, büküm yönü ters: bu görünüşte SOL parçanın kulağı sana doğru, SAĞ parçanınki arkaya bükülür. Perspektif SAĞ parçayı gösterir.','Havşa iki parçada da bükümün İÇ tarafından açılır.',bk,kk],[('h',202,238,142,8),('v',116,142,202,-9)],iso=(350,200,70,60),ty=125,ny=112); s.c.showPage()
     page_bent(s,k05,1,1,45,185,185,170,'1:1',g3,RED,'1',['KARAR BEKLİYOR: arka kenar sensörü düzeni (karar #25) kesinleşmedi.','Delikler büküme yakın. Lazerde Ø3 ön delik açılır, bükümden sonra yazan çapa getirilir.',bk,kk],[('h',300,343,82,8),('v',61,82,300,-9),('v',79,112,343,9)],iso=(355,205,70,65),ty=125,ny=108); s.c.showPage()
-    page_bent(s,s05,2,2,45,165,190,155,'2:1',g3,RED,'2 (aynı)',['KARAR BEKLİYOR: nozul ve nozul borusu seçilmedi.',bk,kk],[('h',-300,-281,100.8,-9),('v',100.8,134,-300,-9)],iso=(350,190,60,70),ty=120,ny=100); s.c.showPage()
+    s05.ty=125; page_flat(s,s05,1.5,90,175,'1,5:1',g3,RED,'2 (aynı)',['ÖLÇÜ BEKLİYOR: nozul gövdesi ve M8 somunlu kelepçe alınıp ölçülmeden kesilmeyecek. Ölçü tutarsa 2. tur lazer siparişine eklenecek.','Düz sac, büküm yok. İki parça aynı.',kk],iso=(330,170,90,60),ny=110); s.c.showPage()
 for f,fn in((D1+'/2_lazer_ve_bukum/Lazer_ve_bukum_cizimleri.pdf',lazer),(D2+'/Bekleyen_cizimler_KESME.pdf',bekleyen)): s=Sheet(f); fn(s); s.c.save()
 # ---- DXF + STEP
 def dxf(p,f):

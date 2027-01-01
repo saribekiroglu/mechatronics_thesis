@@ -14,7 +14,7 @@ def tab(rows,w,head='#17496b'):
     t=Table([[P(x,TH) for x in rows[0]]]+[[P(x,T_) for x in r] for r in rows[1:]],colWidths=[x*U for x in w],repeatRows=1)
     t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),C.HexColor(head)),('GRID',(0,0),(-1,-1),.4,C.HexColor('#b8c0c6')),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),3),('BOTTOMPADDING',(0,0),(-1,-1),4)])); return t
 def li(*x): return [Paragraph(t,L,bulletText='•') for t in x]
-def foot(c,d): c.setFont('S',7.5); c.setFillGray(.4); c.drawString(18*U,9*U,'GES robotu Rev5, alüminyum parçalar, 31.12.2026'); c.drawRightString(192*U,9*U,str(d.page))
+def foot(c,d): c.setFont('S',7.5); c.setFillGray(.4); c.drawString(18*U,9*U,'GES robotu Rev5, alüminyum parçalar, 01.01.2027'); c.drawRightString(192*U,9*U,str(d.page))
 def doc(f,t,S): SimpleDocTemplate(O+f,pagesize=A4,leftMargin=18*U,rightMargin=18*U,topMargin=11*U,bottomMargin=13*U,title=t,author='GES robotu').build(S,onFirstPage=foot,onLaterPages=foot)
 # ================= MALZEME =================
 doc('2_Alinacak_malzeme_listesi.pdf','Alınacak malzeme listesi',[P('Alınacak malzeme listesi',H1),
@@ -27,7 +27,7 @@ tab([['Malzeme','Ne kadar','Ne için','Alırken bak'],
 P('B. Sacı kendin alma, lazerciye bırak (2. tur)',H2),
 P('Lazerci sacı kendi stoğundan keser, sen yalnız parçanın parasını verirsin. Kendin alırsan tam tabaka almak zorunda kalabilirsin. Yine de malzeme senden istenirse:'),
 tab([['Sac (Al 5754-H111)','En az parça','Çıkacak parçalar','Net ağırlık'],
-['3 mm','630 × 420 mm','M01 × 2, M02 × 2, M08 × 2','0,90 kg'],['1,5 mm','420 × 420 mm','M06, M12','0,59 kg'],['5 mm','140 × 80 mm','F03 × 2','0,06 kg'],['2 mm (bekliyor)','340 × 230 mm','M07','0,33 kg']],[42,36,60,36]),
+['3 mm','630 × 420 mm (S05 de girerse 630 × 480)','M01 × 2, M02 × 2, M08 × 2','0,90 kg'],['1,5 mm','420 × 420 mm','M06, M12','0,59 kg'],['5 mm','140 × 80 mm','F03 × 2','0,06 kg'],['2 mm (bekliyor)','340 × 230 mm','M07','0,33 kg']],[42,36,60,36]),
 P('Hepsi 5754-H111 olsun. H111 bükümde çatlama riski düşük olan hâlidir. Bulunmazsa ne diyeceğin rehberde yazıyor.'),
 P('C. Saclar kesilmeden önce eline alman gerekenler',H2),
 P('Delikler bu parçalara göre. Çizim katalog ölçüsüyle yapıldı, satıcıdan satıcıya değişebilir. Ölçüp öyle kestireceğiz.'),
@@ -37,18 +37,19 @@ tab([['Parça','Adet','Neyi ölçeceksin','Çizimdeki değer','Etkilediği parç
 ['KFL08 flanşlı yatak','2','İki delik arası','36 mm, Ø5 cıvata','M01'],
 ['F688ZZ rulman','6','Dış çap','Ø16','M02, F03'],
 ['Elektrik panosu','1','Dış taban ölçüsü','250 × 200 mm','M06'],
+['Nozul gövdesi ve 1/2 inç M8 somunlu kelepçe','1 + 1','Gövdenin tuttuğu boru çapı, ağzın boru eksenine uzaklığı, kelepçenin M8 somunu','Boru Ø20, ağız 65 mm aşağıda','S05 (bekliyor)'],
 ['Akü kutusu','1','Dış taban ölçüsü','190 × 150 mm','M07 (bekliyor)']],[38,15,47,42,32]),
 P('D. Alüminyum değil ama aynı tornacıya yaptırılır',H2),
 tab([['Malzeme','Ne kadar','Kesim'],['Ø8 krom kaplı mil (h6)','1 m. Net 641 mm','T04 tahrik mili 2 × 64 mm, F05 fırça mili 1 × 482 mm. F02 (31 mm) fırça kasnağı seçilince kesilir']],[50,40,84]),
 P('T04’ü palet motoru ve kaplin eline gelmeden kestirme. Mil sertse demir testeresi kesmez, taşlama diski ister.'),
-P('E. Bunları şimdi alma',H2)]+li('<b>S03 nozul çubuğu, S05 kelepçesi:</b> nozul seçilmedi. Çizimdeki Ø10 boruya normal nozul dişi sığmıyor, önce nozul gövdesi seçilecek.','<b>S02 vana braketi:</b> vana eline gelince ölçüsü belli olur.','<b>S09 hortum kelepçesi:</b> yaptırma. Hortum çapı belli olunca lastikli P kelepçe almak daha kolay, önerim bu.','<b>M10 köşebent (8 adet):</b> yaptırılmıyor, 20×20 profil için hazır alınıyor.'))
+P('E. Bunları şimdi alma',H2)]+li('<b>S05 nozul borusu plakası (2 adet):</b> nozul gövdesi ve kelepçe ölçülünce lazer siparişine eklenir. Nozul borusu (S03) artık PVC, ustaya gitmiyor.','<b>S02 vana braketi:</b> vana eline gelince ölçüsü belli olur.','<b>S09 hortum kelepçesi:</b> yaptırma. Hortum çapı belli olunca lastikli P kelepçe almak daha kolay, önerim bu.','<b>M10 köşebent (8 adet):</b> yaptırılmıyor, 20×20 profil için hazır alınıyor.'))
 # ================= REHBER =================
 doc('3_Kestirme_ve_ustaya_anlatma_rehberi.pdf','Kestirme rehberi',[P('Kestirme ve ustaya anlatma rehberi',H1),
 P('Üç dükkâna gideceksin: <b>sigma profilci</b>, <b>tornacı</b> ve <b>lazer kesim + abkant büküm</b> yapan yer. Dosyalar buna göre ayrıldı.'),
 P('Sıra',H2),
 tab([['Adım','Ne yapacaksın','Dosya'],
 ['1. Şimdi','Profili kestir, M05’in iki ucuna diş açtır. Ara boruları tornacıya ver.','1_profil_ve_boru'],
-['2. Aynı anda','Motorları, KFL08 yatağı, F688ZZ rulmanı ve panoyu sipariş et.','Malzeme listesi, C bölümü'],
+['2. Aynı anda','Motorları, KFL08 yatağı, F688ZZ rulmanı, panoyu, bir nozul gövdesini ve kelepçesini sipariş et.','Malzeme listesi, C bölümü'],
 ['3. Parçalar gelince','Şablonu <b>%100 ölçekle</b> yazdır, 100 mm çizgisini cetvelle kontrol et, motoru ve yatağı üstüne koy. Kumpasla da ölç. Tutmayan ölçüyü bana yaz, çizimi ve DXF’i yenileyeyim.','4_Olcu_sablonu'],
 ['4. Hepsi tutunca','Bütün sacı <b>tek siparişte</b> lazerciye ver. Tek tek gönderirsen her seferinde ayrı açılış parası istenebilir. O güne kadar karar çıkarsa bekleyen parçaları da aynı siparişe ekleriz.','2_lazer_ve_bukum'],
 ['5. Saclar gelince','Rulman yuvalarını tornacıya raybalat, havşaları açtır.','Aynı PDF, M01, M02, F03']],[28,104,42]),
@@ -89,7 +90,7 @@ P('Kestirmeden önce karar bekleyenler',H2),
 P('Bunlar <b>BEKLEYEN_kestirme</b> klasöründe, kırmızı başlıkla. Ustaya verme.')]+li(
 '<b>M07 akü tepsisi:</b> akü kutusu yan çevrildiği için 196 mm oldu. Senin onayın ve kutunun gerçek ölçüsü lazım.',
 '<b>K01 ve K05 sensör braketleri:</b> kenar sensörü düzeni (karar #25) kesinleşmedi.',
-'<b>S05 nozul kelepçesi:</b> nozul seçilmedi.')+[
+'<b>S05 nozul borusu plakası:</b> artık düz sac, 3 mm. Bir nozul gövdesi ve kelepçe alıp ölçünce lazer siparişine ekleriz.')+[
 P('M12 sıçrama perdesi benim önerim. İstemezsen lazerciye verirken listeden çıkar. T09 ve F10 burçları da öneri, Rev5 çiziminde yoktu.'),
 P('Fırça yayının bağlanacağı yer de belli değil. Yay seçilince M01 ve F03’e birer delik gerekebilir, sonradan matkapla açılır.'),
 P('Eski SolidWorks dosyalarını (repodaki R5-01 … R5-11) ustaya verme, ölçüleri bu çizimlerle aynı değil.'),
@@ -106,5 +107,5 @@ s.hdim(x-36,x+10,y-14,y-27,'46'); s.vdim(y-14,y+14,x+10,x+26,'28'); s.para(112,2
 s.text(112,192,'Ölçtüğüm: ....... × .......   mil Ø .......',3)
 y=140; s.text(15,160,'2. KFL08 yatak',3.6,'B'); s.lw(.3); s.slot(x-10.5,y,x+10.5,y,27); cr(x-18,y,5.2);cr(x+18,y,5.2);cr(x,y,8); s.hdim(x-18,x+18,y,y-20,'36'); s.para(112,148,'Yatağı üstüne koy, iki cıvata deliği çakışmalı. Gövde şekli yaklaşıktır, önemli olan delik arası.',3,82); s.text(112,130,'Ölçtüğüm: .......',3)
 y=85; s.text(15,103,'3. F688ZZ rulman',3.6,'B'); cr(x,y,16); s.text(x+11,y-1,'Ø16',3.2); s.para(112,92,'Dış çapını kumpasla ölç (flanşı değil, gövdeyi). Ø16 çıkmalı. Kâğıt bunun için yeterince hassas değil.',3,82); s.text(112,75,'Ölçtüğüm: .......',3)
-s.text(15,55,'4. Kutular',3.6,'B'); s.text(15,47,'Elektrik panosu dış taban (çizimde 250 × 200):  ....... × .......',3); s.text(15,39,'Akü kutusu dış taban (çizimde 190 × 150 × 120):  ....... × ....... × .......',3); s.text(15,24,'Farklı çıkan ölçüyü yaz, çizim ve DXF ona göre yenilensin.',3,'B')
+s.text(15,55,'4. Kutular',3.6,'B'); s.text(15,47,'Elektrik panosu dış taban (çizimde 250 × 200):  ....... × .......',3); s.text(15,39,'Akü kutusu dış taban (çizimde 190 × 150 × 120):  ....... × ....... × .......',3); s.text(15,31,'Nozul gövdesi:  boru Ø .......   ağız, boru ekseninden ....... mm aşağıda (çizimde Ø20 ve 65)',3); s.text(15,21,'Farklı çıkan ölçüyü yaz, çizim ve DXF ona göre yenilensin.',3,'B')
 s.c.showPage(); s.c.save()
