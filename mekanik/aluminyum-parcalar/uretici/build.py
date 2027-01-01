@@ -19,7 +19,7 @@ def tube(s,x,y,L,d,di,k,name,adet,tol):
 def profil(s):
     s.frame('P-01','Sigma profil kesim listesi','20×20 sigma, kanal 6','6 parça, listeye bak','1:3 / 2:1',g1,GRN); k=1/3
     y=255
-    for no,ad,L,n,nt in(('M03','Yan kiriş',480,2,'iki uç düz kesim, delik yok'),('M04','Travers',358,3,'üçü birbirine eşit olacak (fark en çok 0,1)'),('M05','Ön bar',398,1,'İKİ UÇTA göbek deliğine M5 diş, en az 20 mm derin')):
+    for no,ad,L,n,nt in(('M03','Yan kiriş',480,2,'iki uç düz kesim, delik yok'),('M04','Travers',358,3,'üçü birbirine eşit olacak (fark en çok 0,1)'),('M05','Ön bar',398,1,'İKİ UÇTA M5 diş, en az 20 mm derin (not 3’e bak)')):
         s.text(20,y,f'{no}  {ad}',4,'B'); s.text(78,y,f'{n} adet',4,'B'); s.text(108,y,nt,3); yy=y-14; s.lw(.45); s.c.rect(20*U,yy*U,L*k*U,20*k*U); s.lw(.15); [s.line(20,yy+20*k*f,20+L*k,yy+20*k*f) for f in(.345,.655)]
         if no=='M05':
             s.lw(.2,(0,0,0),(1.2,.6))
@@ -27,7 +27,7 @@ def profil(s):
             s.text(23+L*k,yy+2,'M5 × 20 derin (iki uç)',3,'B')
         s.hdim(20,20+L*k,yy,yy-7,f'{L} ±0,2'); y-=46
     sigma(s,330,215,2.4); s.hdim(330-24,330+24,215-24,215-34,'20'); s.vdim(191,239,306,297,'20'); s.text(330,246,'Kesit',3.4,'B',al='c'); s.lw(.13); s.line(332,217,362,232); s.text(363,231,'göbek deliği Ø4,2',2.9); s.text(363,226.5,'(M5 diş için)',2.9); s.text(363,247,'kanal ağzı 6 mm',2.9); s.lw(.13); s.line(330,239,362,247.5)
-    s.notes(232,165,175,['Boylar tam kesilecek. Testere payını siz ekleyin; bitmiş boy yazan ölçüdür.','Uçlar profile dik, 90° ±0,5°. Kesimden sonra çapak alınacak, kanal içinde talaş kalmayacak.','M05: M5 kılavuz için göbek deliği Ø4,2 olmalı. Profilin göbek deliği Ø5 veya daha büyükse M5 diş tutmaz; diş açmadan müşteriye haber verin.','Toplam net boy: 2 × 480 + 3 × 358 + 1 × 398 = 2432 mm. 3 metrelik tek boydan çıkar.'])
+    s.notes(232,165,175,['Boylar tam kesilecek. Testere payını siz ekleyin; bitmiş boy yazan ölçüdür.','Uçlar profile dik, 90° ±0,5°. Kesimden sonra çapak alınacak, kanal içinde talaş kalmayacak.','M05: M5 kılavuz için göbek deliği Ø4,2 olmalı. Delik Ø5 ise (M6’ya göre profil) M5 diş tutmaz; M5 Helicoil (yay dişli burç) takın.','Toplam net boy: 2 × 480 + 3 × 358 + 1 × 398 = 2432 mm. 3 metrelik tek boydan çıkar.'])
     s.text(20,105,'3 m boydan kesim sırası',3.4,'B'); x=20; kk_=190/3000
     s.lw(.3)
     for nm,L in(('M03',480),('M03',480),('M05',398),('M04',358),('M04',358),('M04',358)): s.c.rect(x*U,92*U,L*kk_*U,8*U); s.text(x+L*kk_/2,95,nm,2.7,al='c'); s.text(x+L*kk_/2,87.5,str(L),2.6,al='c'); x+=(L+3)*kk_
