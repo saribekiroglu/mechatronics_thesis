@@ -59,7 +59,7 @@ for p in geo.PARTS:
 cl=wc.max_row
 # siparis ozeti
 S=[('M5×8 bombe başlı',['c01','c03','c05','c07','c09','c26','c28'],{}),('M5×8 havşa başlı',['c45'],{}),('M5×10 bombe başlı',['c46'],{}),('M5×12 bombe başlı',['c25'],{}),('M5×20 havşa başlı',['c11'],{}),('M5×20 inox',['c24'],{}),('M5×25 havşa başlı',['c15'],{}),('M5×50 bombe başlı',['c12'],{}),('M5 T somun (kanal 6)',['c02','c04','c06','c08','c10','c27'],{}),('M5 fiberli somun',['c13','c16','c24','c25'],{}),('M5 pul',['c05','c46','c14','c24','c25'],{}),('M5 contalı pul',['c24'],{}),
-('M8×55 bombe başlı',['c19'],{}),('M8×50 bombe başlı',['c22'],{}),('M8 fiberli somun',['c20'],{}),('M8 pul',['c21'],{}),
+('M8×55 bombe başlı',['c19'],{}),('M8×50 bombe başlı',['c22'],{}),('M8×12 bombe başlı',['c48'],{}),('M8 fiberli somun',['c20'],{}),('M8 pul',['c21'],{}),
 ('M4×10 bombe başlı',['c17'],{}),('M4×12 bombe başlı',['c35'],{}),('M4×16 bombe başlı',['c18'],{}),('M4×20 setuskur',['c23'],{}),('M4×30 bombe başlı',None,2),('M4×20 bombe başlı (makara aksı)',None,2),('M4 fiberli somun (kol ve vana)',['c34','c35'],{}),('M4×40, M4×25, M4×12 (pano içi, somunlu)',['c43'],{}),
 ('M3×8 bombe başlı (sensör ve plaket üstü)',None,8),('M3×8 havşa başlı (plaket altı)',None,6),('M3×6 bombe başlı',None,6),('M3×6 havşa başlı',None,6),('M3×10 bombe başlı',['c30'],{}),('M3×12 bombe başlı, pul ve somunlu',['c40'],{}),('M3×35 silindir başlı',['c44'],{}),('M3 pirinç insert',['c31'],{}),('M3 aralık 60 mm',['c37'],{}),('M3 aralık 10 mm',['c41'],{}),('M3 aralık 3 mm',['c39'],{}),('M2×25 + somun',['c32'],{}),('M4 somun DIN 934 (kasnak)',['c47'],{})]
 add(wc,['']*5); add(wc,[None,'Boya göre toplam (sipariş için)',None,'Nereden',None],bold=True,fill=SB)
@@ -84,7 +84,7 @@ wd=sheet('Robot dışı',['Malzeme','Adet','Özellik','Ne için','Kaynak'],[36,9
 for d in data.DIS: add(wd,d)
 wa=sheet('Açık konular',['Tür','Konu','Durum','Kim'],[16,38,95,14],'Listeyi yaparken çıkan konular')
 for d in data.ACIK: add(wa,d)
-wl=sheet('Mağaza linkleri',['Kod','Parça','Adet','Mağaza','Birim (TL, KDV dahil)','Tutar (TL)','Durum','Link','Not'],[13,36,11,20,14,12,22,60,58],'Emir’in listesinde olmayan parçaların linkleri','31.12.2026’da arandı. Fiyat ve stok değişebilir; kargo dahil değil.')
+wl=sheet('Mağaza linkleri',['Kod','Parça','Adet','Mağaza','Birim (TL, KDV dahil)','Tutar (TL)','Durum','Link','Not'],[13,36,11,20,14,12,22,60,58],'Emir’in listesinde olmayan parçaların linkleri','31.12.2026 ve 01.01.2027’de arandı. Fiyat ve stok değişebilir; kargo dahil değil.')
 for k,a,n,m,f,d,u,o in data.LINK:
     q=add(wl,[k,a,n,m,f,'',d,u,o])
     if f!='': wl.cell(q,6,f'=C{q}*E{q}'); wl.cell(q,5).number_format=wl.cell(q,6).number_format='#,##0.00'
@@ -103,7 +103,7 @@ def put(r,v,b=False,sz=11):
     for i,x in enumerate(v,1):
         c=w0.cell(r,i,x); c.font=Font(name=F,size=sz,bold=b); c.alignment=Alignment(wrap_text=True,vertical='top',horizontal='left')
 w0['A1']='GES temizleme robotu Rev5: malzeme listesi'; w0['A1'].font=Font(name=F,size=16,bold=True,color='1F3A5F')
-w0['A2']='31.12.2026. Elektrik tarafı Emir’in alım listesinden, mekanik tarafı Rev5 çiziminden.'
+w0['A2']='01.01.2027. Elektrik tarafı Emir’in alım listesinden, mekanik tarafı Rev5 çiziminden.'
 PL="'Parça listesi'!"; CV="'Cıvata ve somun'!"
 D=[('Kalem (çizilen parça)',f"=COUNT({PL}K5:K{last})",'Cıvatalar hariç'),('Cıvata ve ara parça kalemi',f"=COUNT({CV}E5:E{cl})",''),('Parça toplamı, adet',f"=SUMPRODUCT(ISNUMBER({PL}K5:K{last})*1,{PL}C5:C{last})" if 0 else f"=SUMIFS({PL}C5:C{last},{PL}K5:K{last},\">0\")",'Çizilen parçalar, yedekler hariç'),('Cıvata, somun, pul, adet',f"=SUM({CV}C5:C{cl})",'Pul ve somunuyla yazılan setler tek sayıldı'),('Çizimdeki kütle (kg)',f"=ROUND((SUM({PL}K5:K{last})+SUM({CV}E5:E{cl}))/1000,1)",'Kablo, hortum, yay ve üst kapak yok. Tartılmadı')]
 w0.page_setup.orientation='landscape'; w0.page_setup.fitToWidth=1; w0.page_setup.fitToHeight=0; w0.sheet_properties.pageSetUpPr.fitToPage=True

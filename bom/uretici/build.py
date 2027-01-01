@@ -19,5 +19,5 @@ for p in PARTS:
 A=[a for a in A if 'fmil' not in a]
 A.append('}')
 open(R+'main.asm.txt','w').write('\n'.join(A)+'\n')
-json.dump({"title":"Rev5 tüm parçalar","reason":""},open(R+'change.json','w'),ensure_ascii=False)
+json.dump({"title":"Nozullar kelepçeli gövdeye geçti","reason":"Ø10 boruya nozul dişi açılamıyor."},open(R+'change.json','w'),ensure_ascii=False)
 print(len(PARTS),'parca', sum(p.adet for p in PARTS),'adet')

@@ -72,6 +72,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 - Üretime geçiş hazırlandı: ustaya verilecek alüminyum çizimleri (`mekanik/aluminyum-parcalar/`), 3D baskı dosyaları (`mekanik/3d-baski/`) ve yapım planı (`docs/raporlar/Yapim_Plani.docx`). Hiçbir parça henüz üretilmedi.
 - Ağırlık üst sınırı 13 kg'dan 17 kg'a çıkarıldı (#31). 17 kg'da motorun seçim torku 15°'de ≈23,1, 20°'de ≈28,3 kgf·cm oluyor.
 - Rev3 ve Rev4'e ait hesap, model ve raporlar `arsiv/` klasörüne taşındı (#32). 3B çizim elektrik şemasıyla karşılaştırıldı: 83 parça ve 18 sinyal uyuşuyor, enkoder bağlantısı iki tarafta da eksik.
+- Nozullar için kelepçeli ilaçlama gövdesi seçildi (01.01.2027, #36). Nozul borusu 20 mm PVC oldu, fırçanın önüne ve yukarı taşındı.
 
 ## Vazgeçtiklerimiz
 
@@ -100,6 +101,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 | Arkadaki fırça (Rev4) | Öndeki fırça | Tek ön fırça kararı; panoya temiz alan kalıyor |
 | 12 V vana | 24 V vana | Robot 24 V'a geçti |
 | 1–2 L/dk nozul seti | 4 küçük yassı fan nozul, hedef 0,50 L/dk | Eski set hedef debinin üstünde kalıyordu. Yeni nozullar denenmedi |
+| Ø10 alüminyum nozul borusu, 1/8 inç dişli nozul | Ø20 PVC boru, kelepçeli nozul gövdesi (#36) | Ø10 borunun eti diş açmaya yetmiyor |
 | YF-S201 akış sensörü | YF-S401 (taslak) | YF-S201 ancak 1 L/dk'dan sonra ölçüyor, bizim debiyi göremez |
 
 ### Elektrik ve kontrol
