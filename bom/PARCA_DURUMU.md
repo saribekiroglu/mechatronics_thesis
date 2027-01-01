@@ -31,8 +31,8 @@ Yusuf kelepçeli gövdeyi seçti. Boru çapı, malzemesi ve yerleşim Claude'un 
 |---|---|
 | Kesin, imalata hazırlanabilir | M01, M02, M03, M04, M05, M09, P03, T04, F05 |
 | Öneri: Rev5'te yoktu, itiraz gelmezse yapılır | M12, K05, K01, S02, S09, T09, F10 |
-| Parça eline gelince ölç, sonra deldir | S05 (nozul gövdesi ve kelepçe), M08 (motor delikleri katalogdan), M06 (pano ve vana delikleri), F03 (Ø16 delik, seçilen rulmana göre) |
-| **Karar bekliyor, kestirme** | M07 akü tepsisi (Emir'in kutusu için 136 yerine 196 mm), Y02 üst kapak (tasarımı yok), F02 fırça tahrik mili (kasnak seçimine bağlı) |
+| Parça eline gelince ölç, sonra deldir | M07 akü tepsisi (196 mm, karar #37; kutu ölçülünce kesilir), S05 (nozul gövdesi ve kelepçe), M08 (motor delikleri katalogdan), M06 (pano ve vana delikleri), F03 (Ø16 delik, seçilen rulmana göre) |
+| **Karar bekliyor, kestirme** | Y02 üst kapak (tasarımı yok), F02 fırça tahrik mili (kasnak seçimine bağlı) |
 
 K01 ve K05 kenar sensörü düzenine (karar #25) bağlı. O karar değişirse bu ikisi de değişir.
 
