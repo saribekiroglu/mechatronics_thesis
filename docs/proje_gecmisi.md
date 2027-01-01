@@ -73,6 +73,7 @@ Tasarım **Rev5**. Paletli robot kuru camda yukarı çıkar, sonra yatay satırl
 - Ağırlık üst sınırı 13 kg'dan 17 kg'a çıkarıldı (#31). 17 kg'da motorun seçim torku 15°'de ≈23,1, 20°'de ≈28,3 kgf·cm oluyor.
 - Rev3 ve Rev4'e ait hesap, model ve raporlar `arsiv/` klasörüne taşındı (#32). 3B çizim elektrik şemasıyla karşılaştırıldı: 83 parça ve 18 sinyal uyuşuyor, enkoder bağlantısı iki tarafta da eksik.
 - Nozullar için kelepçeli ilaçlama gövdesi seçildi (01.01.2027, #36). Nozul borusu 20 mm PVC oldu, fırçanın önüne ve yukarı taşındı.
+- Akü tepsisinin 196 mm olması kararlaştırıldı, akü kutusu yan çevrildi (01.01.2027, #37).
 
 ## Vazgeçtiklerimiz
 
@@ -163,7 +164,6 @@ Hiçbiri ölçüm değildir; sürtünme değerleri kabuldür.
 - **Sürtünme:** Islak ve kuru camda ölçülmedi. 15° için 0,43 gerekiyor, ıslak cam kabulü 0,40.
 - **Çizilmeyenler:** Fırça yayı, üst kapak, alt yan kapaklar. Limit switch ve arka lazer braketleri ile sıçrama perdesi 3B çizimde öneri olarak var, SolidWorks'te yok.
 - **Motor torku:** 17 kg için enkoderli motorun nominal torku 15°'de en az ≈23, 20°'de ≈28 kgf·cm olmalı. Satıcıdan doğrulanmadı.
-- **Akü tepsisi:** Malzeme listesinin "Açık konular" sayfasında karar bekliyor.
 
 ## Bu dosya nasıl güncellenir?
 

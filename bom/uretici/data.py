@@ -6,7 +6,7 @@ m03|20×20 sigma profil, 480 mm|Gövdenin sol ve sağ kenarı, boydan boya|Trave
 m04|20×20 sigma profil, 358 mm|İki yan kirişin arasında: arka, orta, ön|Köşebentlerle yan kirişe|İmal|KESİN|R5-04 çizimi|0
 m05|20×20 sigma profil, 398 mm, uçlarda M5 diş|En önde, fırçanın üstünde|İki uçtan M5×20 havşa başlı cıvatayla iç plakaya|İmal|KESİN|R5-05 çizimi|0
 m06|Al 5754, 1,5 mm, 396×274 mm|Çerçevenin üstü, panonun altı|8 × M5×8 ve T somunla çerçeveye|İmal|KESİN|R5-08 çizimi; pano ve vana delikleri öneri|0
-m07|Al 5754, 2 mm büküm. Çizimde 136 mm geniş, burada 196 mm|Arka ve orta traversin arasına asılı|4 × M5×8 ve T somunla traverslere|İmal|ÖNERİ|R5-06; Emir'in akü kutusu sığsın diye genişletildi|0
+m07|Al 5754, 2 mm büküm. Çizimde 136 mm geniş, burada 196 mm|Arka ve orta traversin arasına asılı|4 × M5×8 ve T somunla traverslere|İmal|KESİN|R5-06; 196 mm genişlik karar #37. Gerçek kutu ölçülmeden kesilmez|0
 m08|Al 5754, 3 mm büküm|Palet motorlarının önünde, kirişin altında|Her biri 2 × M5×8 ile kirişe, 4 × M4 ile motora|İmal|KESİN|R5-07 çizimi; motor deliği 4 × M4 kataloğa göre|0
 m09|Ø10/5,5 × 35 mm alüminyum boru|İç ve dış plaka arasında, yan başına 3|İçinden M5×50 cıvata geçer|İmal|KESİN|R5-09 çizimi|0
 m10|2020 profil için, 2 delikli alüminyum|Yan kiriş ile travers birleşimleri|Her biri 2 × M5×8 ve T somunla|Alınacak|KESİN|Rev5 kütle tablosu; tip VARSAYIM|0
@@ -46,7 +46,7 @@ s11|1/2 inç (20–24 mm), M8 somunlu, kauçuklu (trifonlu)|Nozul borusunun iki 
 s08|1/2 inç çabuk bağlantı|Arkada, sol kirişin üstünde|Kelepçeyle kirişe|Alınacak|ÖNERİ|Yerden gelen hortum buraya takılır|0
 s09|Al 5754, 3 mm|Sol kirişin arka üstünde|M5×8 ve T somunla kirişe|İmal|ÖNERİ|Hortum çekince yükü şasi alsın diye|0
 a01|12 V 7 Ah kuru akü, F2 (6,3 mm) uç, ≈2,1 kg/adet (BT1, BT2)|Arkada, akü kutusunun içinde|Köpük ve kayışla sabit, seri bağlı (24 V)|Alınacak|KESİN|Emir 1|0
-a02|190×150×120 mm ABS|Arkada, akü tepsisinin içinde, 90° çevrilmiş|4 × M5×12 ile tepsiye|Alınacak|KESİN|Emir 58; yönü öneri|0
+a02|190×150×120 mm ABS|Arkada, akü tepsisinin içinde, 90° çevrilmiş|4 × M5×12 ile tepsiye|Alınacak|KESİN|Emir 58; yönü karar #37|0
 a03|Kutuyla gelir|Akü kutusunun üstünde|Kutunun kendi vidaları|Alınacak|KESİN|Emir 58|0
 a04|5 mm köpük levha|Akü kutusunun tabanı ve yanları|Araya sıkışır|Alınacak|KESİN|Emir 69|0
 a05|25 mm geniş|İki akünün üstünden|Kutuya sabit|Alınacak|KESİN|Emir 69|0
@@ -196,7 +196,7 @@ K2=[('2.01','F5 çıkışı','XL4015 IN+','Kırmızı 20 AWG',''),('2.02','XL401
 ENC=[('Motor pini','Renk (katalog)','İşi','Nereye'),('1','Beyaz','Motor M2','Sürücü M−'),('2','Mavi','Enkoder VCC','3,3 V barası (X6), öneri'),('3','Yeşil','Enkoder B','ESP32, pin seçilmedi'),('4','Sarı','Enkoder A','ESP32, pin seçilmedi'),('5','Siyah','Enkoder GND','Lojik GND barası (X5)'),('6','Kırmızı','Motor M1','Sürücü M+')]
 DIS=[('Akü şarj cihazı','1','24 V kurşun-asit, 28,8–29 V, en çok 1,75 A','Akü robottan sökülüp şarj edilir','Emir 2'),('Kademeli matkap ucu','1','Rakor ve buton delikleri','Pano hazırlığında','Emir 73'),('Pompa, 19 L damacana, su panosu','1 set','istasyon/hidrolik_pano taslağı','Yerde, robotun dışında','Hidrolik pano taslağı'),('Depo–robot hortumu','1','Boyu panel sırasına göre seçilecek','Yerden robotun arkasına','AÇIK')]
 ACIK=[
-('Karar gerekli','Akü kutusu Rev5’e sığmıyor','Traversler arası 165 mm, kutu 190 mm. Çizimde kutuyu 90° çevirdim ve tepsiyi 136 mm’den 196 mm’ye genişlettim.','Yusuf'),
+('Ölçülecek','Akü kutusunun gerçek ölçüsü','Yusuf 196 mm tepsiyi onayladı (karar #37). Kutu 90° çevrildi; enine her yanda 3 mm, boyuna her yanda 2,5 mm boşluk kalıyor. Pay küçük, bu yüzden tepsi kutu alınıp ölçüldükten sonra kesilecek.','Yusuf'),
 ('Bilgi','Arka lazer braketi uzatıldı','Lens merkezi artık paletin arka ucundan ≈60 mm geride, önceden ≈20 mm idi. Sensör gövdenin arkasından ≈58 mm taşıyor, çarpmaya dikkat.','Yusuf'),
 ('Bilgi','Sıçrama perdesi eklendi','Fırça ile pano arasında 1,5 mm sac. Üst kapak hâlâ yok.','Yusuf'),
 ('Karar gerekli','Fırça yayı ve üst kapak','İkisi de seçilmedi, çizimde yok.','Yusuf'),
