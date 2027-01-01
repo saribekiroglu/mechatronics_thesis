@@ -77,4 +77,4 @@ s05=Flat('S05','Nozul borusu taşıyıcı plakası',2,3,[(0,0),(50,0),(50,52),(0
 k01=Bent('K01','Ön sensör braketi',2,3,[(202,116),(202,142),(238,142)],-1,20,
  [(0,10,11,5.5,5.5,'ön bar, HAVŞA Ø10,4×90° (bükümün iç tarafından)')]+[(1,18,y+299,3.4,3.4,'switch tutucu') for y in(-295,-287)],mal=ALM3,geo='k01',pair=True,bcsk=[(0,10,11)])
 FL=[m01,m02,m06,f03,s05]; BN=[m08,m12,m07,k05,k01]
-GRUP2=[m01,m02,m06,f03,m08,m12]; BEK=[m07,k01,k05,s05]
+GRUP2=[m01,m02,m06,f03,m08,m07,m12]; BEK=[k01,k05,s05]
