@@ -235,7 +235,7 @@ LINK=[
 ('T11','Silikon levha 3 mm, 1 × 0,25 m',1,'Hepsiburada','','Stokta, fiyat okunamadı','https://www.hepsiburada.com/demiriz-silikon-levha-seffaf-3-mm-en-1-mt-boy-0-25-mt-pm-HBC00006IU9X2','25 mm şeritlere kesilir. Boyu 1 m, palet çevresi biraz daha uzun olabilir, ekli yapıştırılır.'),
 ('F04','Rulo fırça Ø90 × 450',1,'Fırça Market','','Teklif alınacak','https://fircamarket.com.tr/kategori/silindir-fircasarma/','Ölçüye göre yapıyorlar, çizim istiyorlar'),
 ('S10','Kelepçeli ilaçlama memesi',4,'Zirai Parça',80.00,'Sepete eklenebiliyor','https://www.ziraiparca.com/ilaclama-makinasi-kelepceli-ilaclama-memesi','ÖNCE SOR: boru çapı 20 mm mi, delik Ø7 mi, damla kesicisi var mı. Sayfada yazmıyor.'),
-('S10','Stoperli ve kelepçeli meme (Holder)',4,'Tarım Burada',395.62,'Stok yazmıyor','https://www.tarimburada.com/urun/holder-stoperli-ve-kelepceli-ilaclama-meme','Yedek seçenek. Boru çapı yazmıyor, sor.'),
+('S10','Stoperli ve kelepçeli meme (Holder)',4,'Tarım Burada','','Sayfada 395,62 TL','https://www.tarimburada.com/urun/holder-stoperli-ve-kelepceli-ilaclama-meme','Yedek seçenek. Boru çapı yazmıyor, sor.'),
 ('S10','Tam karşılığı (örnek, yurt dışı)',4,'Sprayer Depot','','Sayfada 2,98 $','https://www.sprayerdepot.com/products/qj17560a-20mm-nyb-single-nozzle-body','QJ17560A-20mm. Başlık, conta ve uç ayrı.'),
 ('S04','Nozul ucu 95° 0050 (örnek)',4,'Kleen-Rite','','Yurt dışı','https://kleen-ritecorp.com/p-70201-spraying-systems-tpu950050-brass-unijet-spray-tip-018-in-orifice.aspx','TPU950050, delik 0,46 mm.'),
 ('S04','Yelpaze nozul ucu, yerli',4,'Ce-Tek Nozzle','','Teklif alınacak','https://www.ce-teknozzle.com/duz-yelpaze-atisli-nozul','Dişli değil, ilaçlama başlığına oturan 95° 0050 uç iste.'),
