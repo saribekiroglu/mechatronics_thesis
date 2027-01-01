@@ -113,5 +113,5 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 - BNO055 üreticide "yeni tasarımlarda önerilmez" durumunda.
 - ZEMZEM pompa değerleri doğrulanmadı; güncel malzeme listesinde yalnız mekanik parçaların bir kısmı için fiyat var.
 - Ayrıntılı çizimde (#30, #33, #36) toplam ≈14,3 kg çıktı; kablo, hortum, yay ve kapak hariç. 17 kg sınırına ≈2,7 kg pay var, tartılmadı.
-- 190×150×120 mm akü kutusu Rev5 tepsisine sığmıyor; çizimde kutu 90° çevrildi, tepsi 196 mm'ye genişletildi (öneri).
+- 190×150×120 mm akü kutusu Rev5 tepsisine sığmıyor; kutu 90° çevrildi, tepsi 196 mm'ye genişletildi (#37). Yanlarda 2,5–3 mm pay var, gerçek kutu ölçülmeli.
 - Elektrik panosu (250×200×110–150 mm) ve akü kutusu (190×150×120 mm) CAD'deki yer tutuculardan büyük; sığma kontrolü yapılmadı.

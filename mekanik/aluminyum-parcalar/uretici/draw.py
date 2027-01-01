@@ -68,7 +68,7 @@ class Sheet:
         s.text(x+3,y+29,ad,5,'B'); s.text(x+131,y+28,no,7,'B')
         def cell(a,b,l,t,h=3.3,f='B'): s.text(x+a,y+b+7.6,l,2.1,col=(.35,.35,.35)); s.text(x+a,y+b+2.4,t,h,f)
         cell(3,12,'MALZEME',mal,3 if len(mal)<24 else 2.5); cell(67,12,'ADET',adet,3.2 if len(adet)<24 else 2.4); cell(131,12,'ÖLÇEK',olcek)
-        cell(3,0,'TOLERANS (yazılmayan)','ISO 2768-m, ölçüler mm',2.6); cell(67,0,'PROJE','GES robotu, Rev5',2.8); cell(131,0,'TARİH','01.01.2027' if no=='S05' else '31.12.2026')
+        cell(3,0,'TOLERANS (yazılmayan)','ISO 2768-m, ölçüler mm',2.6); cell(67,0,'PROJE','GES robotu, Rev5',2.8); cell(131,0,'TARİH','01.01.2027' if no in('S05','M07') else '31.12.2026')
         s.c.setFillColorRGB(*col); s.c.rect(10*U,280*U,400*U,7*U,fill=1,stroke=0); s.text(13,281.9,grup,3.2,'B',col=(1,1,1))
     def iso(s,b,x,y,w,h,flat=False):
         v=b.val(); O0=cq.Vector(0,0,0)
