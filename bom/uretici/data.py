@@ -36,11 +36,13 @@ f10|Ø12/8,5 × 25 mm|Sağ kol mafsalında, plaka ile kol arasında|M8×50 cıva
 f11|Ø8/4,5 × 5 mm, PETG|Fırça motoru ile iç plaka arasında|M4×16 cıvatalar içinden geçer|3B baskı|ÖNERİ|CAD'deki 5 mm boşluk; 2 yedek basılacak|2
 s01|24 V DC, normalde kapalı, 0 bar'da çalışan, 1/2 inç (YV1)|Tablanın önünde, panonun önünde|Brakete, elektriği R6 rakorundan|Alınacak|KESİN|Emir 19; yeri öneri|0
 s02|Al 5754, 2,5 mm|Vananın altında|2 × M4×12 ile tablaya|İmal|ÖNERİ|Çizimde yok|0
-s03|Ø10 mm, 380 mm|Ön barın altında, fırçanın üstünde|2 kelepçeyle ön bara|İmal|AÇIK|1/8 inç nozul dişi bu ince boruya açılamaz. Nozul gövdesiyle birlikte seçilecek|0
-s04|Yassı fan, 95°, 0050|Nozul çubuğunun altında, 112,5 mm arayla|Bağlantı gövdesi seçilmedi (S03)|Alınacak|VARSAYIM|Hidrolik pano taslağı; denenmedi|0
-s05|2 mm sac, 18 mm geniş|Ön barın ön yüzünde|M5×8 ve T somunla ön bara|İmal|AÇIK|Boru çapına bağlı (S03)|0
-s06|Ø10 boru için|Nozul çubuğunun iki ucunda|Geçme|Alınacak|AÇIK|Boru çapına bağlı (S03)|0
-s07|Ø10 boruya hortum girişi|Nozul çubuğunun ortasında, arka yüzde|Vidalı|Alınacak|AÇIK|Boru çapına bağlı (S03)|0
+s03|PVC-U Ø20 × 1,5 mm (PN16), 2 × 200 mm. Altta her boruda 2 × Ø7 delik|Ön barın önünde, fırçanın üstünde|S07’ye yapıştırılır, 2 kelepçeyle plakalara|İmal|ÖNERİ|Karar #36. Yapıştırıcıdan önce kuru dizip delikleri aynı yöne getir|0
+s04|Yassı fan uç, 95°, 0050, diş yok, başlığa oturur (örnek: TPU950050)|Nozul gövdesinin altında, camdan 90 mm, 112,5 mm arayla|Gövdenin çeyrek tur başlığıyla|Alınacak|VARSAYIM|Hidrolik pano taslağı; denenmedi|0
+s05|Al 5754, 3 mm düz levha, 50 × 52 mm, bükümsüz|Ön barın ön yüzünde, x = ±112,5|2 × M5×8 ve T somunla ön bara|İmal|ÖNERİ|Karar #36; eski bükümlü kelepçenin yerine|0
+s06|PVC-U, Ø20 yapıştırma|Nozul borusunun iki ucunda|PVC yapıştırıcıyla|Alınacak|ÖNERİ|Karar #36|0
+s07|PVC-U TE, 20 mm yapıştırma, ortası 1/2 inç iç diş|Nozul borusunun ortasında, ağzı arkaya|Borulara PVC yapıştırıcıyla|Alınacak|ÖNERİ|Karar #36|0
+s10|20 mm boru için kelepçeli, damla kesicili, çeyrek tur başlıklı; boruda Ø7 delik ister (örnek: TeeJet QJ17560A-20mmX7, Arag 402 20 mm)|Nozul borusunda, 112,5 mm arayla|Boruya kelepçelenir, memesi Ø7 deliğe girer|Alınacak|ÖNERİ|Karar #36. Dış ölçü üretici tablosundan yaklaşık; ağzın boru eksenine 65 mm olması VARSAYIM|0
+s11|1/2 inç (20–24 mm), M8 somunlu, kauçuklu (trifonlu)|Nozul borusunun iki yerinde, x = ±112,5|M8×12 ile S05 plakasına|Alınacak|ÖNERİ|Karar #36|0
 s08|1/2 inç çabuk bağlantı|Arkada, sol kirişin üstünde|Kelepçeyle kirişe|Alınacak|ÖNERİ|Yerden gelen hortum buraya takılır|0
 s09|Al 5754, 3 mm|Sol kirişin arka üstünde|M5×8 ve T somunla kirişe|İmal|ÖNERİ|Hortum çekince yükü şasi alsın diye|0
 a01|12 V 7 Ah kuru akü, F2 (6,3 mm) uç, ≈2,1 kg/adet (BT1, BT2)|Arkada, akü kutusunun içinde|Köpük ve kayışla sabit, seri bağlı (24 V)|Alınacak|KESİN|Emir 1|0
@@ -138,8 +140,9 @@ c47|DIN 934, kasnaktaki yuvalara girer, setuskur buna tutunur|
 c24|Paslanmaz A2 cıvata, contalı pul, alt pul ve somun. Biri şasi topraklaması (X7)|
 c25|DIN 7380 + pul + DIN 985|
 c26|DIN 7380, bombe başlı|
-c27|M5, kanal 6 mm. 2 arka braket, 2 nozul, 1 hortum|
-c28|DIN 7380, bombe başlı. 2 nozul, 1 hortum|
+c27|M5, kanal 6 mm. 2 arka braket, 4 nozul plakası, 1 hortum|
+c28|DIN 7380, bombe başlı. 4 nozul plakası, 1 hortum|
+c48|DIN 7380, bombe başlı. Plakanın arkasından kelepçenin somununa girer|
 c29|DIN 7380, bombe başlı|
 c30|DIN 7380, bombe başlı|
 c31|M3 sıcak pres insert|
@@ -175,9 +178,12 @@ X=[
 ('w13','Kablo bağı','50','Cırt','Pano içi ve şasi boyunca','Yapışkanlı tabana','Alınacak','KESİN','Emir 54'),
 ('w14','Yapışkanlı kablo tabanı','15','Vidalanabilir','Pano içi, tabla, kirişler','Yapışkan','Alınacak','KESİN','Emir 55'),
 ('w15','Spiral kablo kılıfı','1 m','Kablo demeti','Tablanın altı','Sarılır','Alınacak','KESİN','Emir 56'),
-('h01','Su hortumu, robot üstü','≈1 m','1/2 inçten Ø10’a redüksiyonla','Arkadaki bağlantıdan vanaya, vanadan nozul çubuğuna','Kelepçe','Alınacak','AÇIK','Çap ve boy seçilmedi'),
+('h01','Su hortumu, robot üstü','≈1 m','1/2 inç (iç çap ≈13 mm)','Arkadaki bağlantıdan vanaya, vanadan nozul çubuğuna','Kelepçe','Alınacak','ÖNERİ','Çap karar #36 ile 1/2 inç, boy VARSAYIM'),
 ('h02','Hortum kelepçesi','4','Hortum çapına göre','Hortum uçları','Vidalı','Alınacak','VARSAYIM','Her hortum ucuna bir tane'),
 ('h03','Vana rekoru, 1/2 inç dişten hortuma','2','Pirinç veya plastik','Vananın iki ağzı','Teflon bant','Alınacak','ÖNERİ','Çizimde vana ağzı var, rekor yok'),
+('h05','Hortum rekoru, 1/2 inç dış dişten hortuma, dirsek','1','Plastik veya pirinç','S07’nin arka ağzı','Teflon bant','Alınacak','ÖNERİ','Karar #36; çizimde yok'),
+('h06','PVC-U yapıştırıcı ve temizleyici','1','Basınçlı boru için','S03, S06, S07 ekleri','Sürülür','Alınacak','ÖNERİ','Karar #36'),
+('h07','Nozul süzgeci, 100 mesh','4','Gövdenin içine oturan tip','Her nozulun arkasında','Başlığın altında','Alınacak','ÖNERİ','Nozul deliği 0,46 mm; panodaki süzgeç de 100 mesh'),
 ('h04','Teflon bant','1','PTFE','Bütün su dişleri','Sarılır','Alınacak','ÖNERİ',''),
 ('y01','Fırça yayı','2','Kuvveti hesaplanıp seçilecek','Fırça kolu ile iç plaka arasında, sol ve sağ','Tutturma yeri tasarlanacak','Alınacak','AÇIK','Rev5 raporunda seçilmedi'),
 ('y02','Üst kapak','1','Malzeme seçilmedi','Robotun üstü','Tasarlanacak','İmal','AÇIK','Tasarımda yok'),
@@ -194,14 +200,15 @@ ACIK=[
 ('Bilgi','Arka lazer braketi uzatıldı','Lens merkezi artık paletin arka ucundan ≈60 mm geride, önceden ≈20 mm idi. Sensör gövdenin arkasından ≈58 mm taşıyor, çarpmaya dikkat.','Yusuf'),
 ('Bilgi','Sıçrama perdesi eklendi','Fırça ile pano arasında 1,5 mm sac. Üst kapak hâlâ yok.','Yusuf'),
 ('Karar gerekli','Fırça yayı ve üst kapak','İkisi de seçilmedi, çizimde yok.','Yusuf'),
-('Karar gerekli','Nozul borusu ve bağlantısı','Çizimdeki Ø10 boruya 1/8 inç nozul dişi açılamıyor. Nozul gövdesi (kelepçeli veya T parçalı) ile boru birlikte seçilmeli. S03, S04, S05, S06 ve S07 buna bağlı.','Yusuf'),
+('Ölçülecek','Nozul gövdesinin gerçek ölçüsü','Karar #36 ile kelepçeli gövde ve 20 mm boru seçildi. Bir tane alınıp üç şey ölçülecek: 20 mm boruya oturması, meme deliği (Ø7 mi), ağzın boru eksenine mesafesi (çizimde 65 mm). Ağız camdan en az 66 mm yukarıda kalmalı, yani bu mesafe en çok 89 mm olabilir. Damla kesici 0,5–0,7 barda açılır ve biraz basınç yer, pano ayarı (1,8 bar) su denemesinde buna göre düzeltilir. Türkiye’deki ilanlar boru çapını yazmıyor.','Yusuf'),
+('Ölçülecek','Hazır gelen nozul ucu takılmaz','İlaçlama memeleri çoğu zaman tarla ucuyla gelir (ör. 110-02). O uç bizim hesaptakinin yaklaşık dört katı su verir. 95° 0050 uç ve ona uyan başlık ayrıca alınacak.','Yusuf'),
 ('Bilgi','Ön sensör braketi değişti','R5-11 çizimindeki hâliyle bükülemiyordu. Flanş üste alındı.','Yusuf'),
 ('Bilgi','Ön kenar sensörü yeniden çizildi','Eski çizimde kol switch’e hiç değmiyordu ve tekerlek yalnız ≈2 mm düşebiliyordu. Yeni kolda switch’e basan pim var, tekerlek 10 mm düşebiliyor. 20 mm’lik panel arasında ≈2 mm iner, switch’in bırakması için ≈4 mm gerekir. Switch’in gerçek kol ölçüsüyle denenmeli.','Yusuf'),
 ('Karar gerekli','Fırça kayışı tipi','Rev5 kasnak çaplarını veriyor, kayış adımını vermiyor. HTD-3M ise ≈276 mm, GT2 ise ≈246 mm.','Yusuf'),
 ('Sorulacak','Enkoder pinleri','İki palet enkoderi 4 pin istiyor, ESP32’de yalnız GPIO14 boş. Kablo için rakor da ayrılmadı; panonun sağ duvarında yer var.','Emir'),
 ('Sorulacak','Motorun dişli oranı ve torku','Bir üreticinin enkoderli 5840-31ZY kataloğunda 200:1 ve 100:1 yok, 212:1 ve 106:1 var. 212:1 için önerilen yük 15 kgf·cm; 17 kg sınırıyla (karar #31) 2 kat payla 15°’de 23,1, 20°’de 28,3 kgf·cm gerekiyor. Elektrik raporundaki en az 2,12 N·m (≈21,6 kgf·cm) şartı bu yüzden düşük kalıyor; rapor 200:1 modeli 32 kgf·cm kabul ediyor. Alınacak enkoderli motorun kendi tork değeri satıcıdan istenmeli.','Emir'),
 ('Sorulacak','Kenar sensörleri (karar #25)','Önde 2 switch, arkada Keyence düzeni hâlâ karar aşamasında.','Ekip'),
-('Bilgi','Rev5’te eksik olup eklenenler','Avara ve kol rulmanları, fırça motoru kaplini, mil kilidi, vana braketi, nozul kelepçesi. Hepsi listede ÖNERİ yazıyor.','Yusuf'),
+('Bilgi','Rev5’te eksik olup eklenenler','Avara ve kol rulmanları, fırça motoru kaplini, mil kilidi, vana braketi, nozul taşıyıcısı. Hepsi listede ÖNERİ yazıyor.','Yusuf'),
 ('Bilgi','Bombe başlı cıvata çarpan yerler','KFL08, ön bar uçları ve iç plakanın ön ucu. Buralarda havşa başlı cıvata yazdım.','Yusuf'),
 ('Bilgi','Sağ kablo deliği boş','Tablada iki Ø32 delik var, listede bir bilezik. Sağdaki kullanılmayacaksa kapatılmalı.','Yusuf'),
 ('Karar gerekli','SolidWorks dosyaları eski','Akü tepsisi, fırça kolu delikleri, tabla ve plaka delikleri çizimde değişti, repodaki R5 teknik resimlerine işlenmedi. Lazer kesime göndermeden önce güncellenmeli.','Yusuf'),
@@ -218,19 +225,24 @@ LINK=[
 ('T02','Rijit kaplin 8×8',3,'Robotus',248.16,'Stokta','https://www.robotus.net/3d-yazici-kaplin-8mmx8mm-rijit-kaplin','Dış ölçü sayfada yok, satıcıya sor (çizimde Ø20 × 20). Robolink’teki 144 TL’lik Ø20 × 25 tükenmiş.'),
 ('T10','Palet kayışı 1000-5M, 25 mm',2,'Anka Rulman',1174.33,'Stokta','https://ankarulman.com.tr/1000-5m-triger-kayis-25-mm-genislik/','Sayfa yalnız 5M diyor. HTD profil olduğunu sor.'),
 ('M10','Köşebent 20×20, kanal 6',8,'Rultek',9.00,'Stokta','https://rultekonline.com/urun/20x20-genis-kose-baglanti-kanal-6/','7,50 TL + KDV. Delik çapı sayfada yok, M5 geçmeli.'),
-('C02–C27','T somun M5, kanal 6',47,'Rultek',9.12,'Stokta','https://rultekonline.com/urun/t-kanal-somunu-kanal-6/','7,60 TL + KDV. M5 seçeneğini işaretle. Sayfada “6 adet” yazıyor, fiyat tane mi paket mi sor.'),
-('C01–C28','M5×8 bombe başlı, paslanmaz',43,'paslanmazcivata.ist',3.31,'Stokta','https://www.paslanmazcivata.ist/urun/m5-paslanmaz-bombe-bas-alyan-imbus-civata-cesitleri-din7380-5x8','M5×10, 12, 20, 50 aynı üründe seçenek. Çok alınca birim fiyat düşüyor.'),
+('C02–C27','T somun M5, kanal 6',49,'Rultek',9.12,'Stokta','https://rultekonline.com/urun/t-kanal-somunu-kanal-6/','7,60 TL + KDV. M5 seçeneğini işaretle. Sayfada “6 adet” yazıyor, fiyat tane mi paket mi sor.'),
+('C01–C28','M5×8 bombe başlı, paslanmaz',45,'paslanmazcivata.ist',3.31,'Stokta','https://www.paslanmazcivata.ist/urun/m5-paslanmaz-bombe-bas-alyan-imbus-civata-cesitleri-din7380-5x8','M5×10, 12, 20, 50 aynı üründe seçenek. Çok alınca birim fiyat düşüyor.'),
 ('C17–C35','M4 bombe başlılar',18,'paslanmazcivata.ist','','Fiyata bakılmadı','https://www.paslanmazcivata.ist/urun/m4-paslanmaz-bombe-bas-alyan-imbus-civata-cesitleri-din7380','Boylar “Cıvata ve somun” sayfasında'),
-('C19, C22','M8 bombe başlılar',3,'paslanmazcivata.ist','','Fiyata bakılmadı','https://www.paslanmazcivata.ist/urun/m8-paslanmaz-bombe-bas-alyan-imbus-civata-cesitleri-din7380','M8×55 bulunmayabilir, sor'),
+('C19, C22, C48','M8 bombe başlılar',5,'paslanmazcivata.ist','','Fiyata bakılmadı','https://www.paslanmazcivata.ist/urun/m8-paslanmaz-bombe-bas-alyan-imbus-civata-cesitleri-din7380','M8×55 bulunmayabilir, sor'),
 ('C11, C15, C45','M5 havşa başlılar',8,'paslanmazcivata.ist','','Fiyata bakılmadı','https://www.paslanmazcivata.ist/kategori/paslanmaz-havsa-bas-imbus-civata','2 × M5×8, 2 × M5×20, 4 × M5×25'),
 ('C13, C16…','Fiberli somunlar','M4, M5, M8','paslanmazcivata.ist','','Fiyata bakılmadı','https://www.paslanmazcivata.ist/kategori/din985-paslanmaz-fiberli-somun',''),
 ('C14, C21…','Pullar','M5, M8','paslanmazcivata.ist','','Fiyata bakılmadı','https://www.paslanmazcivata.ist/kategori/paslanmaz-pul',''),
 ('T11','Silikon levha 3 mm, 1 × 0,25 m',1,'Hepsiburada','','Stokta, fiyat okunamadı','https://www.hepsiburada.com/demiriz-silikon-levha-seffaf-3-mm-en-1-mt-boy-0-25-mt-pm-HBC00006IU9X2','25 mm şeritlere kesilir. Boyu 1 m, palet çevresi biraz daha uzun olabilir, ekli yapıştırılır.'),
-('S04','Yelpaze nozul',4,'Ce-Tek Nozzle','','Teklif alınacak','https://www.ce-teknozzle.com/duz-yelpaze-atisli-nozul','95°, 0050 boyut, 1/8 inç sor. 1–2 adet numune veriyorlar.'),
-('S04','Nozulun tam karşılığı (örnek)',4,'Spraying Systems','','Teklif alınacak','https://portal.spray.com/en-us/products/h1-8vv-950050','H1/8VV-950050, pirinç, 1/8 inç NPT'),
 ('F04','Rulo fırça Ø90 × 450',1,'Fırça Market','','Teklif alınacak','https://fircamarket.com.tr/kategori/silindir-fircasarma/','Ölçüye göre yapıyorlar, çizim istiyorlar'),
-('S07, H03','1/2 inç – 10 mm hortum rekoru',2,'CNC Otomasyon','','Sayfa okunamadı','https://www.cncotomasyon.com/urun/1-2-x-10-mm-hortum-pnomatik-duz-rekor-pc-10-1-2','10 mm hortum seçilirse'),
-('S06','Kör tapa 10 mm',2,'Hepsiburada','','Fiyat okunamadı','https://www.hepsiburada.com/moonstar-hava-hortum-pnomatik-kor-tipa-10mm-pp-10-pm-HB00000TL0W4','Hortum rekorunu kapatır, boruya doğrudan takılmaz. Ø10 boru için uygunluğuna bakılmalı.'),
+('S10','Kelepçeli ilaçlama memesi',4,'Zirai Parça',80.00,'Sepete eklenebiliyor','https://www.ziraiparca.com/ilaclama-makinasi-kelepceli-ilaclama-memesi','ÖNCE SOR: boru çapı 20 mm mi, delik Ø7 mi, damla kesicisi var mı. Sayfada yazmıyor.'),
+('S10','Stoperli ve kelepçeli meme (Holder)',4,'Tarım Burada',395.62,'Stok yazmıyor','https://www.tarimburada.com/urun/holder-stoperli-ve-kelepceli-ilaclama-meme','Yedek seçenek. Boru çapı yazmıyor, sor.'),
+('S10','Tam karşılığı (örnek, yurt dışı)',4,'Sprayer Depot','','Sayfada 2,98 $','https://www.sprayerdepot.com/products/qj17560a-20mm-nyb-single-nozzle-body','QJ17560A-20mm. Başlık, conta ve uç ayrı.'),
+('S04','Nozul ucu 95° 0050 (örnek)',4,'Kleen-Rite','','Yurt dışı','https://kleen-ritecorp.com/p-70201-spraying-systems-tpu950050-brass-unijet-spray-tip-018-in-orifice.aspx','TPU950050, delik 0,46 mm.'),
+('S04','Yelpaze nozul ucu, yerli',4,'Ce-Tek Nozzle','','Teklif alınacak','https://www.ce-teknozzle.com/duz-yelpaze-atisli-nozul','Dişli değil, ilaçlama başlığına oturan 95° 0050 uç iste.'),
+('S11','1/2 inç M8 somunlu trifonlu kelepçe',2,'Düzgider',15.60,'Stoka bakılmadı','https://www.duzgider.com.tr/urun/1-2-dg2-m8-somunlu-trifonlu-kelepce',''),
+('S07','PVC-U düz TE 20 mm',1,'Sulama Burada','','Fiyata bakılmadı','https://www.sulamaburada.com/urun/uh-pvc-pn16-yapistirma-muflu-te','Ortası dişli 20 × 1/2 TE bulursan onu al. Bulamazsan düz TE + alttaki adaptör aynı işi görür.'),
+('S07','İç dişli adaptör, 20 mm – 1/2 inç',1,'Orfa','','Fiyata bakılmadı','https://www.orfa.com.tr/urun/nozbart-pvc-u-yapistirma-muflu-ic-disli-adaptor-o20mm-1-2','Yalnız düz TE alınırsa gerekir.'),
+('S03, S06','PVC-U boru ve kör tapa 20 mm, PN16','1 m, 2','–','','Aranmadı','','Sulama ve havuz malzemecisinde bulunur, TE ile aynı yerden iste.'),
 ('S08','Hızlı hortum bağlantısı 1/2 inç',1,'Koçtaş','','Fiyat okunamadı','https://www.koctas.com.tr/hozelock-hortum-konnektoru-1-2-5-8/p/2000028236','Hozelock konnektör, 1/2–5/8'),
 ('F06','Fırça kasnağı büyük, HTD-3M 40 diş',1,'Anka Rulman',304.45,'Stokta','https://ankarulman.com.tr/40-3m-09-al-triger-disli-kasnak/','ÖNCE KARAR: 38,2 mm dış çap çizimdekiyle uyuyor ama 9 mm kayış ister (çizimde 6). Delik çapı yazmıyor.'),
 ('F07','Fırça kasnağı küçük, 20 diş',1,'–','','Bulunamadı','','Kayış tipi seçilince aranacak'),

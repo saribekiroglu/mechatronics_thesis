@@ -107,11 +107,11 @@ R1 Literatür – H4 (18.10) · R2 Problem tanımı – H5 (25.10) · R3 Proje p
 - Fırça yayı seçilmedi; hesaplanan sürüş seçim torku (SF = 2) 12,14 kg'da ≈17,4, 17 kg'da ≈23,1 kgf·cm (15°); 17 kg ve 20°'de ≈28,3.
 - Elektrik raporundaki en az 2,12 N·m (≈21,6 kgf·cm) motor şartı 17 kg için düşük kalıyor. Enkoderli motorun torku satıcıdan doğrulanmadı.
 - Üst kapak tasarımda yok. Islak fırça ile pano arasına sıçrama perdesi çizildi (#33, öneri; SolidWorks'te yok, denenmedi).
-- Nozul çubuğunun Ø10 borusuna 1/8 inç nozul dişi açılamıyor; boru ve nozul bağlantısı seçilmedi.
+- Nozullar 20 mm PVC boruya kelepçelenen ilaçlama gövdesiyle bağlanacak (#36). Gövde alınıp ölçülmedi, boru çapı uyumu ve püskürtme denenmedi; ön uç ≈37 mm uzadı.
 - Ön kenar sensörünün kolu yeniden çizildi (#35), gerçek switch'le denenmedi; ayarı yanlışsa kenarı kaçırabilir.
 - Hortum çekme yükü yönetilmezse motor yetersiz kalıyor.
 - BNO055 üreticide "yeni tasarımlarda önerilmez" durumunda.
 - ZEMZEM pompa değerleri doğrulanmadı; güncel malzeme listesinde yalnız mekanik parçaların bir kısmı için fiyat var.
-- Ayrıntılı çizimde (#30, #33) toplam ≈14 kg çıktı; kablo, hortum, yay ve kapak hariç. 17 kg sınırına ≈3 kg pay var, tartılmadı.
+- Ayrıntılı çizimde (#30, #33, #36) toplam ≈14,3 kg çıktı; kablo, hortum, yay ve kapak hariç. 17 kg sınırına ≈2,7 kg pay var, tartılmadı.
 - 190×150×120 mm akü kutusu Rev5 tepsisine sığmıyor; çizimde kutu 90° çevrildi, tepsi 196 mm'ye genişletildi (öneri).
 - Elektrik panosu (250×200×110–150 mm) ve akü kutusu (190×150×120 mm) CAD'deki yer tutuculardan büyük; sığma kontrolü yapılmadı.
