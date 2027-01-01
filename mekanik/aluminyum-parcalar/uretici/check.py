@@ -38,6 +38,7 @@ def mine(p,final=True):
 if __name__=='__main__':
     print('acinim M07',m07.L,'(elle 312.84)')
     for p in FL:
+        if p.geo=='s05': continue
         e=re.search(r'o = (.*) }',G[p.geo].f[0])[1]; g=shape(e); m=mine(p)
         # simetri farki: geo'yu parca eksenine tasi
         if p.geo=='m01': g2=affinity.affine_transform(g,[-1,0,0,1,296,-14])
@@ -45,6 +46,9 @@ if __name__=='__main__':
         elif p.geo=='m06': g2=affinity.affine_transform(g,[1,0,0,-1,198,94])
         else: g2=None
         print(p.id,'alan',round(g.area,2),round(m.area,2),'fark', round(g2.symmetric_difference(m).area,3) if g2 is not None else '')
+    import geo   # S05 rects() biciminde yazili, dogrudan degerlerle karsilastir
+    g5=sorted((round(x-112.5+25,2),z-116,5.5) for x,z in geo.NK if x>0)+[(25,geo.PK[0][1]-116,8.5)]
+    print('S05 delik', [q[:3] for q in s05.holes]==[(float(a),b,e) for a,b,e in g5], g5)
     for p in BN:
         e=re.search(r'o = (.*) }',G[p.geo].f[0])[1]; g=shape(e); pts,_=p.section(); m=Polygon(pts); x,y=g.bounds[0],0
         print(p.id,'kesit',round(g.area,2),round(m.area,2),'fark',round(g.symmetric_difference(m).area,3),'bounds',g.bounds,m.bounds,'acinim %.2f x %g'%(p.L,p.width))
